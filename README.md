@@ -16,8 +16,10 @@ pip install -r requirements.txt
 python3 build.py
 ```
 
-## Hosting (Cloudflare Workers, static assets)
+## Hosting (Cloudflare Pages)
 
-- `wrangler.jsonc` tells Cloudflare to serve the `dist/` folder.
-- Cloudflare build settings: build command empty, deploy command `npx wrangler deploy`.
-- Every push to `main` deploys automatically.
+- Build command: *(leave empty)*. `dist/` is committed already built.
+- Build output directory: `dist`
+- `dist/404.html` is served automatically for missing pages.
+
+Every push to `main` deploys automatically.
