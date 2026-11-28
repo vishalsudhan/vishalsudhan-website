@@ -238,7 +238,7 @@ def home(r):
 </div>
 <ol class="st-list">{stages_html}</ol>
 </div>
-<div class="wrap">{delivery(r)}{hook(r, "Not sure which stage you are at?", "Answer eight quick questions and get a recommendation in two minutes.", "Take the AI readiness check", f"{r}ai-readiness-check.html")}</div>
+<div class="wrap">{hook(r, "Not sure which stage you are at?", "Answer eight quick questions and get a recommendation in two minutes.", "Take the AI readiness check", f"{r}ai-readiness-check.html")}</div>
 </section>
 
 <section class="band dark"><div class="wrap">
@@ -340,7 +340,7 @@ def l3_page(l1, g, it):
 <div class="cards4">{"".join(f'<div class="card plain"><span class="node sm"></span><p class="strong">{E(x)}</p></div>' for x in it["get"])}</div>
 {hook(r, f"Get a scoped plan for {it['title']}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", f"{r}book-a-call.html?topic={it['slug']}", light=False)}</div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
-{delivery(r)}
+
 <div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div></div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related services</h2><p>Services that are often combined with {E(it["title"])}.</p></div><a class="link" href="{r}expertise/{l1["slug"]}.html">All {E(l1["title"])} {ARROW}</a></div><div class="cards4">{rel}</div></div></section>
 {cta(r, f"Talk about {it['title']}")}'''
@@ -382,7 +382,7 @@ def area_page(a):
 {hook(r, f"Get a scoped plan for {a['title']}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", bk, light=False)}</div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How I approach it</h2></div><ol class="steps">{steps}</ol>
 <div class="sec-head row mt"><div><h2>Services that put this into practice</h2><p>Where {E(a["title"].lower() if a["title"] != "AI Automation" else a["title"])} turns into delivered work.</p></div><a class="link" href="{r}expertise.html">All services {ARROW}</a></div><div class="cards4">{svc_cards}</div>
-{delivery(r)}
+
 <div class="split svc-faq"><div><h2>{E(a["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(area_faq(a))}</div></div></div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related expertise</h2><p>Disciplines that are often combined with {E(a["title"].lower() if a["title"] != "AI Automation" else a["title"])}.</p></div><a class="link" href="{r}consulting.html">All core expertise {ARROW}</a></div><div class="cards4 c3">{rel_cards}</div>
 <div class="others"><p class="hook-t">Explore other expertise</p><div class="ind-links">{others}</div></div></div></section>
