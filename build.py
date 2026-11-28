@@ -115,6 +115,22 @@ def crumbs_ld(items):
 def faq_ld(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
+WC_URL = "https://www.webcastle.qa"
+def link_webcastle(doc):
+    """Link every visible 'WebCastle' mention in the body to webcastle.qa (skips head, scripts, existing links)."""
+    head, sep, body = doc.partition("<body>")
+    parts = re.split(r"(<[^>]+>)", body)
+    skip = 0  # depth inside <a>, <script>, <style>, <title>
+    for i, s in enumerate(parts):
+        if s.startswith("<"):
+            t = re.match(r"</?\s*([a-zA-Z0-9]+)", s)
+            if t and t.group(1).lower() in ("a", "script", "style", "title", "button", "label", "option"):
+                if s.startswith("</"): skip = max(0, skip - 1)
+                elif not s.endswith("/>"): skip += 1
+        elif not skip and "WebCastle" in s:
+            parts[i] = re.sub(r"\bWebCastle\b", f'<a class="wc-link" href="{WC_URL}" target="_blank" rel="noopener">WebCastle</a>', s)
+    return head + sep + "".join(parts)
+
 def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website", img="assets/og-image.jpg", prio="0.7", lastmod="2026-11-27", preload=None, sticky=True, index=True):
     depth = path.count("/")
     r = "../" * depth
@@ -169,7 +185,7 @@ def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website"
 </html>'''
     p = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w").write(doc)
+    open(p, "w").write(link_webcastle(doc))
 
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
@@ -467,7 +483,7 @@ def about(r):
     return f'''<section class="phero dark"><div class="wrap ab-hero"><div>{crumbs(r,[("Home","index.html"),("About",None)])}<h1>About Vishal Sudhan</h1><p class="lead">AI-first digital transformation consultant in Doha, Qatar, with experience consulting 250+ brands globally. I help owners and managing directors turn systems, data and AI into measurable growth.</p><div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free call</a><a class="btn btn-o" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">LinkedIn</a></div></div><img class="ab-portrait" src="{r}assets/vishal-hero-c.jpg" width="960" height="1200" alt="Vishal Sudhan, digital transformation consultant in Doha"></div></section>
 <section class="band"><div class="wrap split">
 <div><h2>In short</h2><p class="big">{E(BIO)}</p></div>
-<div class="panel"><h3>At a glance</h3><ul class="facts"><li><span>Experience</span>250+ brands consulted globally</li><li><span>Based in</span>Doha, Qatar</li><li><span>Serving</span>Qatar and the GCC</li><li><span>Role</span>Director, Qatar &amp; GCC, WebCastle</li><li><span>Focus</span>AI, automation, systems, platforms</li><li><span>Languages</span>English, Malayalam</li><li><span>Education</span>B.Tech and MBA, MG University</li><li><span>Origin</span>Kerala, India</li></ul><a class="li-link dk-t" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}View my LinkedIn profile</a></div>
+<div class="panel"><h3>At a glance</h3><ul class="facts"><li><span>Experience</span>250+ brands consulted globally</li><li><span>Based in</span>Doha, Qatar</li><li><span>Serving</span>Qatar and the GCC</li><li><span>Role</span><div>Director, Qatar &amp; GCC, WebCastle</div></li><li><span>Focus</span>AI, automation, systems, platforms</li><li><span>Languages</span>English, Malayalam</li><li><span>Education</span>B.Tech and MBA, MG University</li><li><span>Origin</span>Kerala, India</li></ul><a class="li-link dk-t" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}View my LinkedIn profile</a></div>
 </div></section>
 <section class="band dark"><div class="wrap split">
 <div><h2>My story</h2><p class="big">I grew up in Kerala and now work from Doha, helping businesses across Qatar and the GCC get real value from technology.</p><p>Over the years I have seen the same pattern: businesses buy software and tools, but the manual work, missed calls and scattered data remain. So I start with an honest audit, fix the process, and recommend AI only where it earns its place. I also build my own products with an AI-first workflow, which keeps my advice practical.</p></div>
