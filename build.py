@@ -353,7 +353,7 @@ def area_faq(a):
     low = lambda s: s[0].lower() + s[1:]
     return [(f"What is {a['title'].lower() if a['title'] != 'AI Automation' else a['title']} consulting?", " ".join(a["intro"]))] + a["faq"] + [
         (f"What do I get from {a['title']} consulting?", "Typical deliverables include " + ", ".join(low(x) for x in a["get"][:-1]) + " and " + low(a["get"][-1]) + "."),
-        ("Who delivers the build work?", "I lead the consulting and stay your single point of contact. Build work is delivered by WebCastle's engineering team, and I remain accountable for the outcome."),
+        ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
         ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins.")]
 
 def area_page(a):
