@@ -90,7 +90,7 @@ def footer(r):
 {cols}
 <div><p class="fh">Company</p><ul><li><a href="{r}consulting.html">Core Expertise</a></li><li><a href="{r}virtual-cdo.html">Virtual CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
 </div>
-<div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a></span></div>
+<div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a></span></div>
 </footer>'''
 
 SITEMAP = []
@@ -633,7 +633,7 @@ def check(r):
 def sitemap_page(r):
     L = lambda items: "<ul>" + "".join(f'<li><a href="{r}{u}">{E(t)}</a></li>' for t, u in items) + "</ul>"
     col = lambda title, items, href=None: f'<div class="sm-col"><h2>{f"<a href={chr(34)}{r}{href}{chr(34)}>{E(title)}</a>" if href else E(title)}</h2>{L(items)}</div>'
-    main = [("Home", "index.html"), ("Core Expertise", "consulting.html"), ("Services", "expertise.html"), ("Virtual CDO", "virtual-cdo.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html")]
+    main = [("Home", "index.html"), ("Core Expertise", "consulting.html"), ("Services", "expertise.html"), ("Virtual CDO", "virtual-cdo.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html"), ("Terms of Use", "terms.html")]
     cols = col("Main pages", main)
     cols += col("Core expertise", [(a["title"], f'consulting/{a["slug"]}.html') for a in AREAS], "consulting.html")
     for l1 in EXPERTISE:
@@ -652,6 +652,20 @@ def privacy(r):
 <h2>Your messages</h2><p>Messages you send are used only to reply to you and discuss your enquiry. They are not sold or shared for marketing.</p>
 <h2>Contact</h2><p>For any privacy question, email <a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a>.</p>
 <p class="small">Last updated November 2026.</p></div></section>'''
+
+def terms(r):
+    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Terms",None)])}<h1>Terms of Use</h1><p class="lead">The terms that apply when you use this website.</p></div></section>
+<section class="band"><div class="wrap prose">
+<h2>About this website</h2><p>This website is operated by Vishal Sudhan, a digital transformation consultant based in Doha, Qatar. By using it, you agree to these terms.</p>
+<h2>Information, not advice</h2><p>The articles, guides, checklists and tools on this site, including the AI readiness check, are general information. They are not professional, legal, financial or technical advice for your specific situation. Please get advice suited to your business before acting on them.</p>
+<h2>Engagements</h2><p>Any consulting, audit, advisory or delivery work is agreed separately in a written proposal or contract. That agreement, not this website, sets out the scope, fees, timelines and responsibilities for the work.</p>
+<h2>Third-party services and links</h2><p>This site links to services run by others, such as Calendly for bookings, WhatsApp for messages, LinkedIn and WebCastle. Those services have their own terms and privacy policies, and I am not responsible for their content or how they operate.</p>
+<h2>Intellectual property</h2><p>The text, design, logo and images on this site belong to Vishal Sudhan unless stated otherwise. You are welcome to share links to any page. Please do not copy or republish content without permission. Testimonials are published with the permission of the people who gave them.</p>
+<h2>Accuracy</h2><p>I keep the content on this site accurate and up to date, but I cannot guarantee it is always complete or current. Content may change at any time without notice.</p>
+<h2>Limitation of liability</h2><p>To the extent permitted by law, I am not liable for any loss or damage arising from the use of this website or reliance on its content.</p>
+<h2>Governing law</h2><p>These terms are governed by the laws of the State of Qatar.</p>
+<h2>Changes and contact</h2><p>These terms may be updated from time to time; the date below shows the latest version. For any question, email <a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a>.</p>
+<p class="small">Last updated November 2026. See also the <a href="{r}privacy.html">Privacy</a> page.</p></div></section>'''
 
 def svc_name(it):
     return SEO_NAMES.get(it["slug"], it["title"])
@@ -721,6 +735,7 @@ def build():
     page("ai-readiness-check.html", "Free AI Readiness Check for Businesses | Vishal Sudhan", "Answer eight questions to see where AI and automation would pay off first in your business. Free, two minutes.", check, prio="0.8", seo=("Free AI readiness check for businesses in Qatar", "Find out where AI agents, automation and better data would pay off first in your business. " + AREAS_TXT),
          ld=[crumbs_ld([("Home", "index.html"), ("AI Readiness Check", "ai-readiness-check.html")])])
     page("sitemap.html", "Sitemap | Vishal Sudhan", "A list of every page on vishalsudhan.com: core expertise, services, insights and more.", sitemap_page, prio="0.3")
+    page("terms.html", "Terms of Use | Vishal Sudhan", "The terms that apply when you use vishalsudhan.com.", terms, prio="0.2")
     page("privacy.html", "Privacy | Vishal Sudhan", "How this website handles your information.", privacy, prio="0.2")
     page("404.html", "Page not found | Vishal Sudhan", "The page you are looking for does not exist.", notfound, index=False)
     # robots, sitemap, llms
