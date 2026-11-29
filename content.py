@@ -6,7 +6,7 @@ SITE = {
     "city": "Doha, Qatar",
     "phone": "+974 7121 1903",
     "phone_wa": "97471211903",
-    "email": "mail@webcastle.qa",
+    "email": "connect@vishalsudhan.com",
     # Final website address (used for Google, sitemaps and AI search). Change when the domain is confirmed.
     "url": "https://vishalsudhan.com",
     "linkedin": "https://www.linkedin.com/in/vishalsudhan/",
