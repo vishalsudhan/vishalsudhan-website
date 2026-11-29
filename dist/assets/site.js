@@ -183,3 +183,63 @@
     });
   }
 }
+
+// Google Analytics (GA4), loaded only after consent, plus contact click tracking
+{
+  const id = (document.querySelector('meta[name="ga-id"]') || {}).content;
+  const KEY = 'vs-consent';
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const put = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  let loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  const load = () => {
+    if (loaded || !id) return;
+    loaded = true;
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', id, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(s);
+  };
+  const track = (name, params) => { if (loaded) gtag('event', name, Object.assign({ page_path: location.pathname }, params || {})); };
+
+  let banner;
+  const hide = () => { if (banner) { banner.remove(); banner = null; } };
+  const show = () => {
+    if (banner || !id) return;
+    banner = document.createElement('div');
+    banner.className = 'cookie';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Cookie consent');
+    const priv = (document.querySelector('a[href$="privacy.html"]') || {}).getAttribute ? document.querySelector('a[href$="privacy.html"]').getAttribute('href') : 'privacy.html';
+    banner.innerHTML = '<p>I use analytics cookies to understand which pages help visitors most. <a href="' + priv + '">Privacy</a></p><div class="cookie-b"><button type="button" class="btn btn-w" data-c="1">Accept</button><button type="button" class="btn btn-o" data-c="0">Decline</button></div>';
+    banner.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      if (b.dataset.c === '1') { put('granted'); load(); }
+      else { put('denied'); if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' }); }
+      hide();
+    });
+    document.body.appendChild(banner);
+  };
+
+  const choice = get();
+  if (choice === 'granted') load();
+  else if (!choice) show();
+
+  document.addEventListener('click', (e) => {
+    const cs = e.target.closest('[data-cookie-settings]');
+    if (cs) { e.preventDefault(); show(); return; }
+    const a = e.target.closest('a'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    const label = { link_text: (a.textContent || '').trim().slice(0, 60) };
+    if (h.includes('calendly.com')) track('calendly_click', label);
+    else if (h.includes('wa.me')) track('whatsapp_click', label);
+    else if (h.startsWith('mailto:')) track('email_click', label);
+    else if (h.startsWith('tel:')) track('phone_click', label);
+    else if (h.includes('linkedin.com')) track('linkedin_click', label);
+    else if (h.includes('webcastle.qa')) track('webcastle_click', label);
+  });
+  document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) track('book_form_send', { method: 'whatsapp' }); }, true);
+}

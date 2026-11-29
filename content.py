@@ -11,6 +11,7 @@ SITE = {
     "url": "https://vishalsudhan.com",
     "linkedin": "https://www.linkedin.com/in/vishalsudhan/",
     "calendly": "https://calendly.com/vishalsudhan",
+    "ga_id": "G-Z5QGTLED85",
 }
 
 # Search-friendly names for service pages (used in page titles)

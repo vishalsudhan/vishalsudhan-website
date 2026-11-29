@@ -90,7 +90,7 @@ def footer(r):
 {cols}
 <div><p class="fh">Company</p><ul><li><a href="{r}consulting.html">Core Expertise</a></li><li><a href="{r}virtual-cdo.html">Virtual CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
 </div>
-<div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a></span></div>
+<div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
 </footer>'''
 
 SITEMAP = []
@@ -149,6 +149,7 @@ def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website"
 <link rel="canonical" href="{url}">
 <meta name="author" content="{E(SITE["name"])}">
 <meta name="theme-color" content="#111111">
+<meta name="ga-id" content="{SITE.get("ga_id", "")}">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="{E(SITE["name"])}">
 <meta property="og:title" content="{E(title)}">
@@ -646,7 +647,8 @@ def sitemap_page(r):
 def privacy(r):
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Privacy",None)])}<h1>Privacy</h1><p class="lead">How this website handles your information.</p></div></section>
 <section class="band"><div class="wrap prose">
-<h2>What this site collects</h2><p>This is a static website. It does not use tracking cookies and does not store the information you type into its forms.</p>
+<h2>What this site collects</h2><p>This is a static website. It does not store the information you type into its forms.</p>
+<h2>Analytics and cookies</h2><p>With your permission, this site uses Google Analytics to understand how visitors use it: which pages are read, how people arrive, and which contact options they use (such as booking a call or opening WhatsApp). Google Analytics sets cookies and processes this data under Google's own privacy policy. IP addresses are anonymised.</p><p>Analytics only runs if you select Accept on the cookie banner. If you decline, no analytics cookies are set. You can change your choice at any time with the <a href="#" data-cookie-settings>Cookie settings</a> link at the bottom of every page.</p>
 <h2>Forms and messages</h2><p>The Book a Call form and AI readiness check run in your browser. When you choose to send, your own WhatsApp or email app opens with the message ready; nothing is sent until you send it there.</p>
 <h2>Booking a call</h2><p>Call bookings are handled by Calendly, a third-party scheduling service. When you book, Calendly collects the details you enter under its own privacy policy, and shares them with me so I can prepare for the call.</p>
 <h2>Your messages</h2><p>Messages you send are used only to reply to you and discuss your enquiry. They are not sold or shared for marketing.</p>
