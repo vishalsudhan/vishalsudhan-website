@@ -131,7 +131,7 @@ def link_webcastle(doc):
             parts[i] = re.sub(r"\bWebCastle\b", f'<a class="wc-link" href="{WC_URL}" target="_blank" rel="noopener">WebCastle</a>', s)
     return head + sep + "".join(parts)
 
-def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website", img="assets/og-image.jpg", prio="0.7", lastmod="2026-11-27", preload=None, sticky=True, index=True):
+def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website", img="assets/og-image.jpg", prio="0.7", lastmod="2026-11-30", preload=None, sticky=True, index=True):
     depth = path.count("/")
     r = "../" * depth
     url = abs_url(path)
@@ -540,6 +540,14 @@ def load_articles():
         arts.append(dict(services=svcs, slug=os.path.basename(f)[:-3], title=meta["title"], seo_title=meta.get("seo_title", ""), summary=meta["summary"], topic=meta["topic"],
                          industries=inds, date=d, date_txt=f"{d.day} {d.strftime('%B %Y')}", mins=max(3, round(words / 200)),
                          featured=meta.get("featured") == "true", body=html_body, toc=toc))
+    # Only publish articles whose date has arrived (Qatar time); a daily rebuild publishes the rest on schedule.
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date()
+    live = {a["slug"] for a in arts if a["date"] <= today}
+    arts = [a for a in arts if a["slug"] in live]
+    # Links to not-yet-published articles become plain text until they go live.
+    for a in arts:
+        a["body"] = re.sub(r'<a href="(?:\.\./insights/)?([a-z0-9-]+)\.html">(.*?)</a>',
+                           lambda m: m.group(0) if m.group(1) in live or not os.path.exists(os.path.join(os.path.dirname(__file__), "insights", m.group(1) + ".md")) else m.group(2), a["body"])
     arts.sort(key=lambda a: a["date"], reverse=True)
     return arts
 

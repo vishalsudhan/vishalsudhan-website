@@ -4,7 +4,7 @@ summary: A clear request for proposal is the cheapest insurance against a failed
 topic: Strategy
 industries: Retail & E-commerce, Trading & Distribution, All industries
 services: rfp-advisory, erp-implementation, gap-analysis, system-study
-date: 2026-11-08
+date: 2026-12-28
 ---
 
 ## Why the RFP decides the project

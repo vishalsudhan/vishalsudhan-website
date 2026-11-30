@@ -4,7 +4,7 @@ summary: Your website may look fine and still be quietly losing enquiries from c
 topic: Systems & Audits
 industries: Retail & E-commerce, Real Estate, All industries
 services: web-audits, websites, seo, geo
-date: 2026-11-14
+date: 2026-11-30
 ---
 
 ## A good-looking website is not the same as a working one

@@ -5,7 +5,7 @@ summary: You do not need a complex BI project to run a business in Qatar or the 
 topic: Data & BI
 industries: Retail & E-commerce, Real Estate, Hospitality
 services: bi-dashboards, data-strategy, erp-implementation
-date: 2026-10-27
+date: 2027-01-11
 ---
 
 ## Why most owners fly blind

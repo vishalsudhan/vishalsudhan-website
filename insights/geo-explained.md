@@ -4,7 +4,7 @@ summary: Generative engine optimisation is about being mentioned and described c
 topic: SEO & AI Search
 industries: Hospitality, Healthcare, All industries
 services: geo, aeo, seo, web-audits
-date: 2026-11-02
+date: 2026-12-14
 ---
 
 ## A new place where customers ask for recommendations

@@ -5,7 +5,7 @@ summary: A practical guide to voice and WhatsApp AI agents for businesses in Qat
 topic: AI & Automation
 industries: Healthcare, Exchange & Remittance, Hospitality
 services: ai-agents, workflow-automation, crm-implementation, ai-consulting
-date: 2026-11-20
+date: 2026-11-30
 featured: true
 ---
 

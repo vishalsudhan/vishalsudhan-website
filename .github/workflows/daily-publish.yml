@@ -1,0 +1,31 @@
+name: Daily rebuild (publishes scheduled articles)
+
+on:
+  schedule:
+    - cron: "5 21 * * *"   # 00:05 Qatar time (21:05 UTC), every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "Vishal Sudhan"
+          git config user.email "connect@vishalsudhan.com"
+          git add -A dist
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Daily rebuild: publish scheduled content"
+            git push
+          fi
