@@ -69,7 +69,7 @@ def seo_block(r, seo):
     h, t = seo
     return f'''<section class="seo-band" aria-label="About this page"><div class="wrap seo-in"><h2>{E(h)}</h2><p>{E(t)} <a href="{r}book-a-call.html">Book a free consultation</a>.</p></div></section>'''
 
-AREAS_TXT = "I work with businesses in Doha, Lusail, Al Rayyan and Al Wakrah, and across the GCC including Saudi Arabia, the UAE, Kuwait, Bahrain and Oman."
+AREAS_TXT = "I work with businesses in Doha, Lusail, Al Rayyan and Al Wakrah, across the GCC including Saudi Arabia, the UAE, Kuwait, Bahrain and Oman, and with clients worldwide, remotely."
 
 def delivery(r, light=True):
     t = " dark-t" if light else ""
@@ -84,7 +84,7 @@ def footer(r):
         "</ul></div>" for l1 in EXPERTISE)
     return f'''<footer class="ft">
 <div class="wrap ft-grid">
-<div class="ft-about">{logo_svg(32)}<p>{E(SITE["role"])}, based in {E(SITE["city"])} and working across the GCC.</p>
+<div class="ft-about">{logo_svg(32)}<p>{E(SITE["role"])}, based in {E(SITE["city"])} and working with clients worldwide.</p>
 <p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a><br><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p>
 <a class="li-link" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}Connect on LinkedIn</a></div>
 {cols}
@@ -95,6 +95,7 @@ def footer(r):
 
 SITEMAP = []
 GEO_AREAS = ["Qatar", "Saudi Arabia", "United Arab Emirates", "Kuwait", "Bahrain", "Oman"]
+AREA_SERVED = [{"@type": "Country", "name": c} for c in GEO_AREAS] + [{"@type": "Place", "name": "Worldwide"}]
 
 def abs_url(path):
     return SITE["url"] + "/" + ("" if path == "index.html" else path)
@@ -237,9 +238,9 @@ def home(r):
     return f'''
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
-<p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])} · {E(SITE["city"])}</p>
+<p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])} · Based in Doha, working worldwide</p>
 <h1>Turn your systems, data and AI into measurable growth.</h1>
-<p class="lead">I help businesses across Qatar and the GCC see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
+<p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
 <p class="trust">250+ brands consulted globally · Free 30-minute call</p>
 </div>
@@ -330,7 +331,7 @@ def svc_faq(it):
         (f"What does {it['title']} involve?", it["intro"]),
         (f"When does a business need {it['title']}?", "Common signs include: " + "; ".join(low(s) for s in it["signs"]) + "."),
         (f"What do I get from {it['title']}?", "Typical deliverables include " + ", ".join(low(x) for x in it["get"][:-1]) + " and " + low(it["get"][-1]) + "."),
-        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with businesses across Qatar and the GCC, mostly remotely, with on-site workshops where they help."),
+        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
         ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
     ]
 
@@ -484,7 +485,7 @@ def about(r):
     return f'''<section class="phero dark"><div class="wrap ab-hero"><div>{crumbs(r,[("Home","index.html"),("About",None)])}<h1>About Vishal Sudhan</h1><p class="lead">AI-first digital transformation consultant in Doha, Qatar, with experience consulting 250+ brands globally. I help owners and managing directors turn systems, data and AI into measurable growth.</p><div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free call</a><a class="btn btn-o" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">LinkedIn</a></div></div><img class="ab-portrait" src="{r}assets/vishal-hero-c.jpg" width="960" height="1200" alt="Vishal Sudhan, digital transformation consultant in Doha"></div></section>
 <section class="band"><div class="wrap split">
 <div><h2>In short</h2><p class="big">{E(BIO)}</p></div>
-<div class="panel"><h3>At a glance</h3><ul class="facts"><li><span>Experience</span>250+ brands consulted globally</li><li><span>Based in</span>Doha, Qatar</li><li><span>Serving</span>Qatar and the GCC</li><li><span>Role</span><div>Director, Qatar &amp; GCC, WebCastle</div></li><li><span>Focus</span>AI, automation, systems, platforms</li><li><span>Languages</span>English, Malayalam</li><li><span>Education</span>B.Tech and MBA, MG University</li><li><span>Origin</span>Kerala, India</li></ul><a class="li-link dk-t" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}View my LinkedIn profile</a></div>
+<div class="panel"><h3>At a glance</h3><ul class="facts"><li><span>Experience</span>250+ brands consulted globally</li><li><span>Based in</span>Doha, Qatar</li><li><span>Serving</span>Clients worldwide, from Doha</li><li><span>Role</span><div>Director, Qatar &amp; GCC, WebCastle</div></li><li><span>Focus</span>AI, automation, systems, platforms</li><li><span>Languages</span>English, Malayalam</li><li><span>Education</span>B.Tech and MBA, MG University</li><li><span>Origin</span>Kerala, India</li></ul><a class="li-link dk-t" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}View my LinkedIn profile</a></div>
 </div></section>
 <section class="band dark"><div class="wrap split">
 <div><h2>My story</h2><p class="big">I grew up in Kerala and now work from Doha, helping businesses across Qatar and the GCC get real value from technology.</p><p>Over the years I have seen the same pattern: businesses buy software and tools, but the manual work, missed calls and scattered data remain. So I start with an honest audit, fix the process, and recommend AI only where it earns its place. I also build my own products with an AI-first workflow, which keeps my advice practical.</p></div>
@@ -696,7 +697,7 @@ def build():
            "description": "AI-first digital transformation consulting in Doha, Qatar, by a consultant with experience across 250+ brands globally: system study, software audits, AI agents, automation, BI dashboards, ERP and CRM implementation, websites, SEO, AEO and GEO.",
            "url": U + "/", "image": U + "/assets/og-image.jpg", "logo": U + "/assets/icon-512.png", "telephone": SITE["phone"], "email": SITE["email"],
            "address": {"@type": "PostalAddress", "addressLocality": "Doha", "addressCountry": "QA"},
-           "areaServed": [{"@type": "Country", "name": c} for c in GEO_AREAS], "founder": P, "priceRange": "$$",
+           "areaServed": AREA_SERVED, "founder": P, "priceRange": "$$",
            "knowsLanguage": ["en", "ml"]}
     web = {"@type": "WebSite", "@id": U + "/#website", "url": U + "/", "name": SITE["name"], "publisher": P, "inLanguage": "en"}
     home_t = "AI & Digital Transformation Consultant in Doha, Qatar | Vishal Sudhan"
@@ -710,12 +711,12 @@ def build():
     for l1, g, it in all_items():
         n = svc_name(it)
         svc = {"@type": "Service", "name": n, "serviceType": it["title"], "description": it["intro"], "provider": P,
-               "areaServed": [{"@type": "Country", "name": c} for c in GEO_AREAS], "url": abs_url(f'expertise/{it["slug"]}.html')}
+               "areaServed": AREA_SERVED, "url": abs_url(f'expertise/{it["slug"]}.html')}
         page(f'expertise/{it["slug"]}.html', (f'{n} in Qatar & GCC | Vishal Sudhan' if len(n) < 30 else f'{n} in Qatar | Vishal Sudhan'), (it["tagline"] + " " + it["intro"])[:150].rsplit(" ", 1)[0] + "…",
              l3_page(l1, g, it), "expertise", prio="0.8", seo=(f"{n} in Qatar", f"Looking for {it['title'].lower() if it['title'][:2] not in ('AI','AE','GE','SE','ER','CR','BI','RF') else it['title']} in Qatar? {it['tagline']} " + AREAS_TXT),
              ld=[svc, faq_ld(svc_faq(it)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (l1["title"], f'expertise/{l1["slug"]}.html'), (it["title"], f'expertise/{it["slug"]}.html')])])
     page("virtual-cdo.html", "Virtual CDO Services in Qatar | Vishal Sudhan", "A part-time Chief Digital Officer for growing businesses in Qatar and the GCC: digital roadmap, vendor management, project oversight and AI adoption.",
-         cdo, "virtual-cdo.html", prio="0.9", seo=("Virtual CDO and fractional Chief Digital Officer services in Qatar", "A Virtual CDO gives growing businesses in Qatar senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Virtual CDO (fractional Chief Digital Officer)", "provider": P, "areaServed": [{"@type": "Country", "name": c} for c in GEO_AREAS]}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Virtual CDO", "virtual-cdo.html")])])
+         cdo, "virtual-cdo.html", prio="0.9", seo=("Virtual CDO and fractional Chief Digital Officer services in Qatar", "A Virtual CDO gives growing businesses in Qatar senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Virtual CDO (fractional Chief Digital Officer)", "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Virtual CDO", "virtual-cdo.html")])])
     for c in CASE_STUDIES:
         page(f'case-studies/{c["slug"]}.html', f'{c["result"]} | Case Study', c["challenge"][:155], case_page(c), "case-studies.html", prio="0.7")
     page("case-studies.html", "Digital Transformation Case Studies in Qatar | Vishal Sudhan", "Digital transformation, AI and automation projects for businesses in Qatar and the GCC by Vishal Sudhan.", cases, seo=("Digital transformation case studies from Qatar", "Real projects in AI agents, automation, systems and digital platforms for businesses in Qatar and the GCC. " + AREAS_TXT), active="case-studies.html", ld=[crumbs_ld([("Home", "index.html"), ("Case Studies", "case-studies.html")])], prio="0.6")
@@ -734,12 +735,12 @@ def build():
          ld=[{"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": a["title"], "url": abs_url(f'consulting/{a["slug"]}.html')} for i, a in enumerate(AREAS)]}, crumbs_ld([("Home", "index.html"), ("Core Expertise", "consulting.html")])], prio="0.8")
     for a in AREAS:
         svc = {"@type": "Service", "name": a["h1"], "serviceType": a["title"], "description": a["tagline"], "provider": P,
-               "areaServed": [{"@type": "Country", "name": c} for c in GEO_AREAS], "url": abs_url(f'consulting/{a["slug"]}.html')}
+               "areaServed": AREA_SERVED, "url": abs_url(f'consulting/{a["slug"]}.html')}
         page(f'consulting/{a["slug"]}.html', f'{a["h1"]} | Vishal Sudhan', (a["tagline"] + " " + a["intro"][0])[:155].rsplit(" ", 1)[0] + "…",
              area_page(a), "consulting", prio="0.8", seo=(a["h1"], f'{a["title"]} consulting for businesses in Qatar and the GCC. {a["tagline"]} ' + AREAS_TXT),
              ld=[svc, faq_ld(area_faq(a)), crumbs_ld([("Home", "index.html"), ("Core Expertise", "consulting.html"), (a["title"], f'consulting/{a["slug"]}.html')])])
     page("about.html", "About Vishal Sudhan | Digital Transformation Consultant, Doha", "Vishal Sudhan is Director for Qatar and the GCC at WebCastle and an AI-first digital transformation consultant based in Doha.",
-         about, "about.html", seo=("Vishal Sudhan, digital transformation consultant in Doha", "Vishal Sudhan is an AI-first digital transformation consultant based in Doha and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. " + AREAS_TXT), ld=[{"@type": "ProfilePage", "mainEntity": P}, person_ld(), crumbs_ld([("Home", "index.html"), ("About", "about.html")])], prio="0.8")
+         about, "about.html", seo=("Vishal Sudhan, digital transformation consultant in Doha", "Vishal Sudhan is an AI-first digital transformation consultant based in Doha and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He works with clients in Qatar, across the GCC and worldwide, mostly remotely. " + AREAS_TXT), ld=[{"@type": "ProfilePage", "mainEntity": P}, person_ld(), crumbs_ld([("Home", "index.html"), ("About", "about.html")])], prio="0.8")
     page("book-a-call.html", "Book a Free Consultation | Vishal Sudhan, Doha", "Book a free 30-minute call about AI, automation, systems or digital growth for your business in Qatar or the GCC.", book, sticky=False, prio="0.9",
          ld=[crumbs_ld([("Home", "index.html"), ("Book a Call", "book-a-call.html")])])
     page("ai-readiness-check.html", "Free AI Readiness Check for Businesses | Vishal Sudhan", "Answer eight questions to see where AI and automation would pay off first in your business. Free, two minutes.", check, prio="0.8", seo=("Free AI readiness check for businesses in Qatar", "Find out where AI agents, automation and better data would pay off first in your business. " + AREAS_TXT),
@@ -754,8 +755,8 @@ def build():
         f"Sitemap: {U}/sitemap.xml\n")
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{E(u)}</loc><lastmod>{m}</lastmod><priority>{p}</priority></url>\n" for u, m, p in SITEMAP) + "</urlset>\n")
-    llms = [f"# {SITE['name']}", "", f"> {SITE['name']} is an AI-first digital transformation consultant based in Doha, Qatar, and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He helps businesses in Qatar and the GCC with system studies, software and platform audits, AI agents and business automation, BI dashboards and data strategy, ERP and CRM implementation, e-commerce, mobile apps, websites, SEO, AEO and GEO. He also offers a Virtual CDO (fractional Chief Digital Officer) service.", "",
-            f"Contact: WhatsApp {SITE['phone']}, email {SITE['email']}. Languages: English and Arabic. Area served: Qatar, Saudi Arabia, UAE, Kuwait, Bahrain, Oman.", "", "## Services", ""]
+    llms = [f"# {SITE['name']}", "", f"> {SITE['name']} is an AI-first digital transformation consultant based in Doha, Qatar, and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He helps businesses in Qatar, across the GCC and worldwide with system studies, software and platform audits, AI agents and business automation, BI dashboards and data strategy, ERP and CRM implementation, e-commerce, mobile apps, websites, SEO, AEO and GEO. He also offers a Virtual CDO (fractional Chief Digital Officer) service.", "",
+            f"Contact: WhatsApp {SITE['phone']}, email {SITE['email']}. Languages: English and Malayalam. Area served: Qatar, Saudi Arabia, UAE, Kuwait, Bahrain, Oman, and clients worldwide (remote).", "", "## Services", ""]
     for l1 in EXPERTISE:
         llms.append(f"### {l1['title']}")
         for _, _, it in [(l1, g, it) for g in l1["groups"] for it in g["items"]]:
