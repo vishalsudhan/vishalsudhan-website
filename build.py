@@ -39,7 +39,7 @@ def mobile_menu(r):
         acc += f'<details><summary>{E(l1["title"])}</summary><div class="mm-in">{inner}</div></details>'
     return acc
 
-NAV = [("Virtual CDO", "virtual-cdo.html"), ("Case Studies", "case-studies.html"), ("Insights", "insights.html"), ("About", "about.html")]
+NAV = [("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Insights", "insights.html"), ("About", "about.html")]
 
 def header(r, active):
     nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if active==h else ""}>{t}</a>' for t, h in NAV)
@@ -88,7 +88,7 @@ def footer(r):
 <p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a><br><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p>
 <a class="li-link" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}Connect on LinkedIn</a></div>
 {cols}
-<div><p class="fh">Company</p><ul><li><a href="{r}consulting.html">Core Expertise</a></li><li><a href="{r}virtual-cdo.html">Virtual CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
+<div><p class="fh">Company</p><ul><li><a href="{r}consulting.html">Core Expertise</a></li><li><a href="{r}fractional-cdo.html">Fractional CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
 </div>
 <div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
 </footer>'''
@@ -266,9 +266,9 @@ def home(r):
 </div></section>
 
 <section class="band"><div class="wrap split">
-<div><p class="kicker dk">Virtual CDO</p><h2>Senior digital leadership, without a full-time executive.</h2>
+<div><p class="kicker dk">Fractional CDO</p><h2>Senior digital leadership, without a full-time executive.</h2>
 <p>A part-time Chief Digital Officer who sets your digital roadmap, manages vendors and keeps projects delivering, for a monthly fee instead of a C-level salary.</p>
-<div class="btns"><a class="btn btn-k" href="{r}virtual-cdo.html">Explore Virtual CDO</a><a class="btn btn-line" href="{r}book-a-call.html?topic=virtual-cdo">Book a CDO intro call</a></div></div>
+<div class="btns"><a class="btn btn-k" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-line" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
 <ul class="ticks big-t"><li>Digital strategy and annual roadmap</li><li>Vendor selection and management</li><li>Project oversight and reporting to leadership</li><li>AI adoption and data governance</li><li>Team coaching and hiring support</li></ul>
 </div></section>
 
@@ -456,24 +456,24 @@ def cdo(r):
     tiers = [("Advisory", "For owners who want a senior sounding board.", ["Monthly strategy session", "Roadmap review and priorities", "Vendor and proposal reviews", "WhatsApp access for quick decisions"]),
              ("Part-time CDO", "For businesses running several digital projects.", ["Regular days each month on your business", "Owns the digital roadmap and budget plan", "Manages vendors and project delivery", "Monthly report to leadership"]),
              ("Transformation lead", "For a major change such as ERP, CRM or AI rollout.", ["Leads the programme end to end", "Runs governance and steering meetings", "Change management and training", "Hands over to your team at the end"])]
-    t = "".join(f'<div class="tier"><h3>{E(n)}</h3><p>{E(d)}</p><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul><p class="price">Pricing on request</p><a class="btn btn-k" href="{r}book-a-call.html?topic=virtual-cdo">Discuss this option</a></div>' for n, d, L in tiers)
+    t = "".join(f'<div class="tier"><h3>{E(n)}</h3><p>{E(d)}</p><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul><p class="price">Pricing on request</p><a class="btn btn-k" href="{r}book-a-call.html?topic=fractional-cdo">Discuss this option</a></div>' for n, d, L in tiers)
     inds = "".join(f'<a href="{r}industries/{d["slug"]}.html">{E(d["name"])}</a>' for d in INDUSTRY_PAGES)
     tm = TESTIMONIALS[0] if TESTIMONIALS else None
-    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Virtual CDO",None)])}<p class="kicker">Fractional Chief Digital Officer</p><h1>Virtual CDO</h1><p class="lead">Senior digital leadership for growing businesses in Doha and the GCC, backed by WebCastle's delivery team, without the cost of a full-time executive.</p>
-<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic=virtual-cdo">Book a CDO intro call</a><a class="btn btn-o" href="https://wa.me/{SITE['phone_wa']}">WhatsApp me</a></div></div></section>
+    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Fractional CDO",None)])}<p class="kicker">Fractional Chief Digital Officer (CDO)</p><h1>Fractional CDO</h1><p class="lead">Senior digital leadership for growing businesses in Doha, the GCC and worldwide, also known as a Virtual CDO, backed by WebCastle's delivery team, without the cost of a full-time executive.</p>
+<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a><a class="btn btn-o" href="https://wa.me/{SITE['phone_wa']}">WhatsApp me</a></div></div></section>
 <section class="band"><div class="wrap split">
-<div><h2>What is a Virtual CDO?</h2><p class="big">A Virtual CDO is a part-time Chief Digital Officer. You get an experienced leader who owns your digital roadmap, manages technology vendors, oversees projects and guides AI and data adoption, for a monthly fee instead of a full-time C-level salary.</p></div>
-<div class="panel"><h3>Signs you need a Virtual CDO</h3><ul class="ticks dark-t"><li>Several digital projects run without one owner</li><li>Vendors drive decisions instead of your business goals</li><li>You are planning an ERP, CRM, app or AI investment</li><li>Digital spend keeps growing without clear results</li><li>Leadership wants simple reporting on digital progress</li></ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{r}book-a-call.html?topic=virtual-cdo">Talk it through on a free call</a></div>
+<div><h2>What is a Fractional CDO?</h2><p class="big">A Fractional CDO is a part-time Chief Digital Officer. You get an experienced leader who owns your digital roadmap, manages technology vendors, oversees projects and guides AI and data adoption, for a monthly fee instead of a full-time C-level salary.</p></div>
+<div class="panel"><h3>Signs you need a Fractional CDO</h3><ul class="ticks dark-t"><li>Several digital projects run without one owner</li><li>Vendors drive decisions instead of your business goals</li><li>You are planning an ERP, CRM, app or AI investment</li><li>Digital spend keeps growing without clear results</li><li>Leadership wants simple reporting on digital progress</li></ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{r}book-a-call.html?topic=fractional-cdo">Talk it through on a free call</a></div>
 </div></section>
-<section class="band dark"><div class="wrap"><div class="sec-head"><h2>Virtual CDO vs full-time CDO vs agency</h2><p>How the options compare for a growing business.</p></div>
-<div class="scroll"><table class="cmp-t"><thead><tr><th></th><th class="hl">Virtual CDO</th><th>Full-time CDO</th><th>Agency</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>What a Virtual CDO does, month by month</h2></div><div class="cards3">{ph}</div></div></section>
+<section class="band dark"><div class="wrap"><div class="sec-head"><h2>Fractional CDO vs full-time CDO vs agency</h2><p>How the options compare for a growing business.</p></div>
+<div class="scroll"><table class="cmp-t"><thead><tr><th></th><th class="hl">Fractional CDO</th><th>Full-time CDO</th><th>Agency</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>What a Fractional CDO does, month by month</h2></div><div class="cards3">{ph}</div></div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>Three ways to engage</h2><p>Start at the level that fits today and change as you grow.</p></div><div class="tiers">{t}</div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it starts</h2></div><ol class="steps"><li><b>1</b><span>Free intro call about your goals</span></li><li><b>2</b><span>Two-week discovery of systems, projects and spend</span></li><li><b>3</b><span>Roadmap and engagement plan agreed</span></li><li><b>4</b><span>Monthly leadership, delivery and reporting</span></li></ol>
 <div class="sec-head mt"><h2>Who it is for</h2><p>Owner-led and growing businesses in Qatar and the GCC, typically with several digital projects, systems or vendors to manage.</p></div></div></section>
 {f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>''' if tm else ""}
-<section class="band"><div class="wrap split svc-faq nob"><div><h2>Virtual CDO: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(CDO_FAQ)}</div></div></section>
-{cta(r, "Is a Virtual CDO right for your business?", light=False)}'''
+<section class="band"><div class="wrap split svc-faq nob"><div><h2>Fractional CDO: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(CDO_FAQ)}</div></div></section>
+{cta(r, "Is a Fractional CDO right for your business?", light=False)}'''
 
 def about(r):
     tl = "".join(f'<li><span class="tl-p">{fill(p)}</span><div><h3>{fill(ro)}</h3>{f'<p class="tl-o">{fill(o)}</p>' if o else ""}<p>{fill(n)}</p></div></li>' for p, ro, o, n in TIMELINE)
@@ -613,7 +613,7 @@ def book(r):
 <form class="form" data-book novalidate>
 <div class="f2"><label>Your name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label></div>
 <div class="f2"><label>Email<input name="email" type="email" autocomplete="email"></label><label>Phone or WhatsApp<input name="phone" autocomplete="tel"></label></div>
-<label>What would you like to discuss?<select name="topic"><option value="">Not sure yet</option><option value="virtual-cdo">Virtual CDO</option>{opts}</select></label>
+<label>What would you like to discuss?<select name="topic"><option value="">Not sure yet</option><option value="fractional-cdo">Fractional CDO</option>{opts}</select></label>
 <label>Message<textarea name="msg" rows="4" placeholder="A few lines about your goals or challenge"></textarea></label>
 <p class="err" data-err hidden>Please add your name so I know who to reply to.</p>
 <div class="btns"><button class="btn btn-k" type="submit">Send on WhatsApp</button><a class="btn btn-line" data-mail href="mailto:{SITE["email"]}">Send by email</a></div>
@@ -643,7 +643,7 @@ def check(r):
 def sitemap_page(r):
     L = lambda items: "<ul>" + "".join(f'<li><a href="{r}{u}">{E(t)}</a></li>' for t, u in items) + "</ul>"
     col = lambda title, items, href=None: f'<div class="sm-col"><h2>{f"<a href={chr(34)}{r}{href}{chr(34)}>{E(title)}</a>" if href else E(title)}</h2>{L(items)}</div>'
-    main = [("Home", "index.html"), ("Core Expertise", "consulting.html"), ("Services", "expertise.html"), ("Virtual CDO", "virtual-cdo.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html"), ("Terms of Use", "terms.html")]
+    main = [("Home", "index.html"), ("Core Expertise", "consulting.html"), ("Services", "expertise.html"), ("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html"), ("Terms of Use", "terms.html")]
     cols = col("Main pages", main)
     cols += col("Core expertise", [(a["title"], f'consulting/{a["slug"]}.html') for a in AREAS], "consulting.html")
     for l1 in EXPERTISE:
@@ -715,8 +715,8 @@ def build():
         page(f'expertise/{it["slug"]}.html', (f'{n} in Qatar & GCC | Vishal Sudhan' if len(n) < 30 else f'{n} in Qatar | Vishal Sudhan'), (it["tagline"] + " " + it["intro"])[:150].rsplit(" ", 1)[0] + "…",
              l3_page(l1, g, it), "expertise", prio="0.8", seo=(f"{n} in Qatar", f"Looking for {it['title'].lower() if it['title'][:2] not in ('AI','AE','GE','SE','ER','CR','BI','RF') else it['title']} in Qatar? {it['tagline']} " + AREAS_TXT),
              ld=[svc, faq_ld(svc_faq(it)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (l1["title"], f'expertise/{l1["slug"]}.html'), (it["title"], f'expertise/{it["slug"]}.html')])])
-    page("virtual-cdo.html", "Virtual CDO Services in Qatar | Vishal Sudhan", "A part-time Chief Digital Officer for growing businesses in Qatar and the GCC: digital roadmap, vendor management, project oversight and AI adoption.",
-         cdo, "virtual-cdo.html", prio="0.9", seo=("Virtual CDO and fractional Chief Digital Officer services in Qatar", "A Virtual CDO gives growing businesses in Qatar senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Virtual CDO (fractional Chief Digital Officer)", "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Virtual CDO", "virtual-cdo.html")])])
+    page("fractional-cdo.html", "Fractional CDO (Chief Digital Officer) in Qatar | Vishal Sudhan", "A part-time Chief Digital Officer for growing businesses in Qatar and the GCC: digital roadmap, vendor management, project oversight and AI adoption.",
+         cdo, "fractional-cdo.html", prio="0.9", seo=("Fractional CDO and Virtual CDO services in Qatar", "A Fractional CDO, also called a Virtual CDO, gives growing businesses in Qatar senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Fractional CDO (Fractional Chief Digital Officer)", "alternateName": "Virtual CDO", "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Fractional CDO", "fractional-cdo.html")])])
     for c in CASE_STUDIES:
         page(f'case-studies/{c["slug"]}.html', f'{c["result"]} | Case Study', c["challenge"][:155], case_page(c), "case-studies.html", prio="0.7")
     page("case-studies.html", "Digital Transformation Case Studies in Qatar | Vishal Sudhan", "Digital transformation, AI and automation projects for businesses in Qatar and the GCC by Vishal Sudhan.", cases, seo=("Digital transformation case studies from Qatar", "Real projects in AI agents, automation, systems and digital platforms for businesses in Qatar and the GCC. " + AREAS_TXT), active="case-studies.html", ld=[crumbs_ld([("Home", "index.html"), ("Case Studies", "case-studies.html")])], prio="0.6")
@@ -749,13 +749,14 @@ def build():
     page("terms.html", "Terms of Use | Vishal Sudhan", "The terms that apply when you use vishalsudhan.com.", terms, prio="0.2")
     page("privacy.html", "Privacy | Vishal Sudhan", "How this website handles your information.", privacy, prio="0.2")
     page("404.html", "Page not found | Vishal Sudhan", "The page you are looking for does not exist.", notfound, index=False)
+    open(os.path.join(OUT, "_redirects"), "w").write("/virtual-cdo.html /fractional-cdo.html 301\n/virtual-cdo /fractional-cdo.html 301\n")
     # robots, sitemap, llms
     open(os.path.join(OUT, "robots.txt"), "w").write(
         "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {a}\nAllow: /\n\n" for a in ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) +
         f"Sitemap: {U}/sitemap.xml\n")
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{E(u)}</loc><lastmod>{m}</lastmod><priority>{p}</priority></url>\n" for u, m, p in SITEMAP) + "</urlset>\n")
-    llms = [f"# {SITE['name']}", "", f"> {SITE['name']} is an AI-first digital transformation consultant based in Doha, Qatar, and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He helps businesses in Qatar, across the GCC and worldwide with system studies, software and platform audits, AI agents and business automation, BI dashboards and data strategy, ERP and CRM implementation, e-commerce, mobile apps, websites, SEO, AEO and GEO. He also offers a Virtual CDO (fractional Chief Digital Officer) service.", "",
+    llms = [f"# {SITE['name']}", "", f"> {SITE['name']} is an AI-first digital transformation consultant based in Doha, Qatar, and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He helps businesses in Qatar, across the GCC and worldwide with system studies, software and platform audits, AI agents and business automation, BI dashboards and data strategy, ERP and CRM implementation, e-commerce, mobile apps, websites, SEO, AEO and GEO. He also offers a Fractional CDO (fractional Chief Digital Officer) service.", "",
             f"Contact: WhatsApp {SITE['phone']}, email {SITE['email']}. Languages: English and Malayalam. Area served: Qatar, Saudi Arabia, UAE, Kuwait, Bahrain, Oman, and clients worldwide (remote).", "", "## Services", ""]
     for l1 in EXPERTISE:
         llms.append(f"### {l1['title']}")
@@ -763,7 +764,7 @@ def build():
             llms.append(f"- [{svc_name(it)}]({abs_url('expertise/' + it['slug'] + '.html')}): {it['tagline']}")
         llms.append("")
     llms += ["## Core expertise", ""] + [f"- [{a['title']}]({abs_url('consulting/' + a['slug'] + '.html')}): {a['tagline']}" for a in AREAS] + [""]
-    llms += ["## Other pages", "", f"- [Virtual CDO]({abs_url('virtual-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
+    llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
     llms += [f"- [{a['title']}]({abs_url('insights/' + a['slug'] + '.html')}): {a['summary']}" for a in ARTS]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms) + "\n")
     n = sum(len(fs) for _, _, fs in os.walk(OUT))

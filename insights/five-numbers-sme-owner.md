@@ -58,4 +58,4 @@ Once the daily habit is in place, you will naturally ask deeper questions: which
 
 ## The takeaway
 
-Five numbers, seen every morning, change how a business is run. They turn instinct into informed decisions and make problems visible while there is still time to act. If you want help choosing yours, a [Virtual CDO](../virtual-cdo.html) or a short [digital transformation](../consulting/digital-transformation.html) roadmap is a good place to start.
+Five numbers, seen every morning, change how a business is run. They turn instinct into informed decisions and make problems visible while there is still time to act. If you want help choosing yours, a [Fractional CDO](../fractional-cdo.html) or a short [digital transformation](../consulting/digital-transformation.html) roadmap is a good place to start.

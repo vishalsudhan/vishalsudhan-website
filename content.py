@@ -174,7 +174,7 @@ FAQ = [
   ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
   ("Can your AI agents speak Arabic?", "Yes. Voice and WhatsApp agents can work in Arabic and English, and switch based on the customer."),
   ("How do engagements usually start?", "With a short call, then a fixed-scope audit or system study. That gives you a clear plan before any larger investment."),
-  ("What is a Virtual CDO?", "A part-time Chief Digital Officer: senior digital leadership for your business without the cost of a full-time executive."),
+  ("What is a Fractional CDO?", "A part-time Chief Digital Officer: senior digital leadership for your business without the cost of a full-time executive."),
 ]
 
 INSIGHTS = [
@@ -286,14 +286,14 @@ INDUSTRY_PAGES = [
            ("Can orders from WhatsApp go straight into our ERP?", "Yes, with the WhatsApp Business API and an integration, orders can be captured and created in your system without re-typing.")]},
 ]
 
-# ---------- Virtual CDO ----------
+# ---------- Fractional CDO ----------
 CDO_FAQ = [
-    ("What is a Virtual CDO?", "A Virtual CDO is a part-time Chief Digital Officer. You get senior leadership for your digital roadmap, technology vendors, data and AI adoption, without hiring a full-time executive."),
-    ("How is a Virtual CDO different from an IT consultant?", "An IT consultant usually delivers one project. A Virtual CDO owns your digital direction over time: setting priorities, managing vendors, reporting to leadership and making sure projects deliver business results."),
-    ("How much does a Virtual CDO cost?", "It depends on the engagement level and the time involved each month. Pricing is shared after a short call, and is a fraction of the cost of a full-time C-level hire."),
+    ("What is a Fractional CDO?", "A Fractional CDO, sometimes called a Virtual CDO, is a part-time Chief Digital Officer. You get senior leadership for your digital roadmap, technology vendors, data and AI adoption, without hiring a full-time executive."),
+    ("How is a Fractional CDO different from an IT consultant?", "An IT consultant usually delivers one project. A Fractional CDO owns your digital direction over time: setting priorities, managing vendors, reporting to leadership and making sure projects deliver business results."),
+    ("How much does a Fractional CDO cost?", "It depends on the engagement level and the time involved each month. Pricing is shared after a short call, and is a fraction of the cost of a full-time C-level hire."),
     ("Do you work on-site or remotely?", "Both. Most work runs remotely, with on-site workshops and leadership meetings in Doha when they add value."),
-    ("Which businesses need a Virtual CDO?", "Growing businesses running several digital projects without one owner, planning an ERP, CRM, app or AI investment, or wanting clearer reporting on digital spend."),
-    ("Can a Virtual CDO help us hire our own digital team?", "Yes. Defining roles, interviewing candidates and handing over to a permanent hire is a common part of the engagement."),
+    ("Which businesses need a Fractional CDO?", "Growing businesses running several digital projects without one owner, planning an ERP, CRM, app or AI investment, or wanting clearer reporting on digital spend."),
+    ("Can a Fractional CDO help us hire our own digital team?", "Yes. Defining roles, interviewing candidates and handing over to a permanent hire is a common part of the engagement."),
     ("Do you support Arabic-speaking customers?", "Engagements run in English. Customer-facing systems such as AI agents, WhatsApp flows and websites can be delivered in both Arabic and English."),
 ]
 
@@ -362,7 +362,7 @@ AREAS = [
    "get": ["Build-versus-buy and platform recommendations", "Vendor and proposal reviews", "Technology budget guidance", "On-call senior advice when decisions come up"],
    "services": ["rfp-advisory", "software-audits", "erp-implementation", "crm-implementation"],
    "related": ["digital-transformation", "system-audits", "project-planning"],
-   "faq": [("How is tech advisory different from the Virtual CDO service?", "Tech advisory is usually focused on a specific decision or project. The Virtual CDO is an ongoing monthly role that covers your whole digital agenda. Many clients start with advisory and move to the Virtual CDO later."),
+   "faq": [("How is tech advisory different from the Fractional CDO service?", "Tech advisory is usually focused on a specific decision or project. The Fractional CDO is an ongoing monthly role that covers your whole digital agenda. Many clients start with advisory and move to the Fractional CDO later."),
            ("Do you take commissions from vendors?", "No. My recommendations are independent. Where WebCastle is a suitable delivery partner I say so openly, and you are always free to choose another vendor.")]},
   {"slug": "business-analysis", "title": "Business Analysis",
    "h1": "Business Analysis Consulting in Qatar",

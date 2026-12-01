@@ -67,7 +67,7 @@
           g: ['Start with a web audit', 'Your digital presence is not converting. Fix the website and search and AI visibility first.']
         };
         [title, text] = map[top];
-        if (n >= 6) text += ' With this many areas affected, a Virtual CDO roadmap may give the best return.';
+        if (n >= 6) text += ' With this many areas affected, a Fractional CDO roadmap may give the best return.';
       }
       $('[data-title]', res).textContent = title;
       $('[data-text]', res).textContent = text;
