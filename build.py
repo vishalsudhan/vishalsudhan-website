@@ -319,6 +319,7 @@ def inds_for(r, slug):
     return '<div class="reading"><h3>Popular with</h3><div class="ind-links">' + "".join(f'<a href="{r}industries/{d["slug"]}.html">{E(d["name"])}</a>' for d in ds) + "</div></div>"
 
 def svc_faq(it):
+    it = dict(it, title=it.get("h1") or it["title"])
     low = lambda s: s[0].lower() + s[1:]
     return [
         (f"What does {it['title']} involve?", it["intro"]),
@@ -341,6 +342,7 @@ def scope_section(r):
 
 def l3_page(l1, g, it):
     def body(r):
+        nm = it.get("h1") or it["title"]
         info = LOOKUP
         rs = [s for s in RELATED.get(it["slug"], []) if s in info]
         rel = "".join(f'<a class="card" href="{r}expertise/{s}.html"><span class="tag">{E(info[s][0])}</span><h3>{E(info[s][1]["title"])}</h3><p>{E(info[s][1]["tagline"])}</p><span class="more">Learn more {ARROW}</span></a>' for s in rs)
@@ -351,21 +353,21 @@ def l3_page(l1, g, it):
         reading = ('<div class="reading"><h3>Further reading</h3><ul>' + "".join(f'<li><a href="{r}insights/{a["slug"]}.html"><span class="tag">{E(a["topic"])}</span>{E(a["title"])}</a></li>' for a in reads) + "</ul></div>") if reads else ""
         steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(it.get("approach") or AINFO[g["slug"]]["approach"]))
         return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise","expertise.html"),(g["title"],f'expertise/{g["slug"]}.html'),(it["title"],None)])}
-<p class="kicker">{E(g["title"])}</p><h1>{E(it["title"])}</h1><p class="lead">{E(it["tagline"])}</p>
-<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic={it["slug"]}">Discuss {E(it["title"])}</a></div></div></section>
+<p class="kicker">{E(g["title"])}</p><h1>{E(nm)}</h1><p class="lead">{E(it["tagline"])}</p>
+<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic={it["slug"]}">Discuss {E(nm)}</a></div></div></section>
 <section class="band"><div class="wrap split">
 <div><h2>What it is</h2><p class="big">{E(it["intro"])}</p>{ctx}{reading}</div>
 <div class="panel"><h3>Signs you need this</h3><ul class="ticks dark-t">{"".join(f"<li>{E(s)}</li>" for s in it["signs"])}</ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{r}book-a-call.html?topic={it["slug"]}">Book a free 30-minute call</a></div>
 </div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>What you get</h2></div>
 <div class="cards4">{"".join(f'<div class="card plain"><span class="node sm"></span><p class="strong">{E(x)}</p></div>' for x in it["get"])}</div>
-{hook(r, f"Get a scoped plan for {it['title']}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", f"{r}book-a-call.html?topic={it['slug']}", light=False)}</div></section>
+{hook(r, f"Get a scoped plan for {nm}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", f"{r}book-a-call.html?topic={it['slug']}", light=False)}</div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
 
-<div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div></div></section>
+<div class="split svc-faq"><div><h2>{E(nm)}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div></div></section>
 {scope_section(r) if it["slug"] == "project-planning" else ""}
-<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related services</h2><p>Services that are often combined with {E(it["title"])}.</p></div><a class="link" href="{hub_url(r, g["slug"])}">All {E(g["title"])} {ARROW}</a></div><div class="cards4">{rel}</div></div></section>
-{cta(r, f"Talk about {it['title']}")}'''
+<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related services</h2><p>Services that are often combined with {E(nm)}.</p></div><a class="link" href="{hub_url(r, g["slug"])}">All {E(g["title"])} {ARROW}</a></div><div class="cards4">{rel}</div></div></section>
+{cta(r, f"Talk about {nm}")}'''
     return body
 
 # ---------- Core expertise ----------

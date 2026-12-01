@@ -569,6 +569,14 @@ EXPERTISE = [
 ]
 AREAS = [_A[g["slug"]] for l1 in EXPERTISE for g in l1["groups"]]
 
+# Digital Platforms: short names in menus and lists; descriptive headings on the pages themselves
+for _s, _t, _h in [("erp-implementation", "ERP", "ERP Implementation"), ("crm-implementation", "CRM", "CRM Implementation"),
+                   ("websites", "Websites", "Website Development"), ("mobile-apps", "Mobile Apps", "Mobile App Development"),
+                   ("e-commerce", "E-Commerce", "E-Commerce Development")]:
+    _IT[_s]["title"], _IT[_s]["h1"] = _t, _h
+SEO_NAMES.setdefault("erp-implementation", "ERP Implementation")
+SEO_NAMES.setdefault("crm-implementation", "CRM Implementation")
+
 # About-page skill tags -> where each one lives now
 SKILL_LINKS = {"Digital Transformation": "expertise.html", "Tech Advisory": "expertise/tech-advisory.html",
                "Business Analysis": "expertise/business-analysis.html", "Scope Phasing": "expertise/project-planning.html#scope-phasing",
