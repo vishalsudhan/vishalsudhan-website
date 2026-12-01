@@ -227,18 +227,42 @@
   // Analytics runs by default; visitors can opt out any time via the footer "Cookie settings" link.
   if (get() !== 'denied') load();
 
+  // Where on the page a button sits, so reports can compare placements.
+  const PLACES = [
+    ['.wa-float', 'floating_whatsapp'], ['.mbar', 'mobile_bar'], ['header', 'header'], ['#mega, .mm, #mmenu', 'menu'],
+    ['[data-quiz]', 'homepage_quiz'], ['[data-check], [data-result]', 'readiness_check'], ['[data-book]', 'book_form'],
+    ['.art-cta', 'article_inline_cta'], ['.toc-cta', 'article_sidebar'], ['.cta-band', 'closing_cta'], ['.hook', 'inline_banner'],
+    ['.hero', 'home_hero'], ['.phero', 'page_hero'], ['.panel', 'side_panel'], ['.faqs, .faq-more', 'faq'],
+    ['.card', 'card'], ['.seo-band, .kw', 'keyword_band'], ['footer', 'footer'], ['.cookie', 'cookie_banner']
+  ];
+  const place = (el) => { for (const [sel, name] of PLACES) if (el.closest(sel)) return name; return 'content'; };
+  const pageType = () => {
+    const p = location.pathname;
+    if (p === '/' || p.endsWith('/index.html')) return 'home';
+    const m = p.match(/^\/(consulting|expertise|insights|case-studies)\//); if (m) return m[1];
+    return p.replace(/^\//, '').replace(/\.html$/, '') || 'home';
+  };
+
   document.addEventListener('click', (e) => {
     const cs = e.target.closest('[data-cookie-settings]');
     if (cs) { e.preventDefault(); show(); return; }
     const a = e.target.closest('a'); if (!a) return;
     const h = a.getAttribute('href') || '';
-    const label = { link_text: (a.textContent || '').trim().slice(0, 60) };
-    if (h.includes('calendly.com')) track('calendly_click', label);
-    else if (h.includes('wa.me')) track('whatsapp_click', label);
-    else if (h.startsWith('mailto:')) track('email_click', label);
-    else if (h.startsWith('tel:')) track('phone_click', label);
-    else if (h.includes('linkedin.com')) track('linkedin_click', label);
-    else if (h.includes('webcastle.qa')) track('webcastle_click', label);
+    let type = '';
+    if (h.includes('calendly.com')) type = 'calendly';
+    else if (h.includes('wa.me')) type = 'whatsapp';
+    else if (h.startsWith('mailto:')) type = 'email';
+    else if (h.startsWith('tel:')) type = 'phone';
+    else if (/book-a-call\.html/.test(h)) type = 'book_call_page';
+    else if (/ai-readiness-check\.html/.test(h)) type = 'readiness_check_page';
+    else if (h.includes('linkedin.com')) type = 'linkedin';
+    else if (h.includes('webcastle.qa')) type = 'webcastle';
+    if (!type) return;
+    const params = { cta_type: type, cta_location: place(a), cta_text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), page_type: pageType() };
+    track('cta_click', params);                                  // one event to compare every button
+    const named = { calendly: 'calendly_click', whatsapp: 'whatsapp_click', email: 'email_click', phone: 'phone_click',
+      book_call_page: 'book_call_click', readiness_check_page: 'readiness_check_click', linkedin: 'linkedin_click', webcastle: 'webcastle_click' }[type];
+    track(named, params);                                       // named events for key-event reporting
   });
-  document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) track('book_form_send', { method: 'whatsapp' }); }, true);
+  document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) { const t = e.target.querySelector('[name=topic]'); track('book_form_send', { method: 'whatsapp', topic: t ? t.value || 'not_sure' : '', page_type: pageType() }); } }, true);
 }
