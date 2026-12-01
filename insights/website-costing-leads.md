@@ -35,13 +35,13 @@ Long forms, hidden phone numbers and no WhatsApp option all add friction. In Qat
 
 Ask your team where website enquiries go. If the answer is "an inbox someone checks sometimes", leads are being lost. Speed of response is one of the biggest factors in winning a new customer.
 
-**Fix:** Route every enquiry to a named person or [CRM](../expertise/crm-implementation.html), consider [automating the follow-up](../consulting/ai-automation.html), and set an alert so nothing waits more than a few hours.
+**Fix:** Route every enquiry to a named person or [CRM](../expertise/crm-implementation.html), consider [automating the follow-up](../expertise/ai-automation.html), and set an alert so nothing waits more than a few hours.
 
 ## 5. You do not appear in search or AI answers
 
 If customers search for your service in Doha or elsewhere in Qatar and you do not appear, or AI assistants recommend your competitors, your website is not doing its job as a discovery channel.
 
-**Fix:** Start with the basics: page titles, descriptions, Google Business Profile, and clear service pages that answer common questions. A combined [search strategy](../consulting/search-strategy.html) covering [SEO](../expertise/seo.html) and [GEO](geo-explained.html) takes it further.
+**Fix:** Start with the basics: page titles, descriptions, Google Business Profile, and clear service pages that answer common questions. A combined [search strategy](../expertise/search-strategy.html) covering [SEO](../expertise/seo.html) and [GEO](geo-explained.html) takes it further.
 
 ## 6. Content is out of date
 
@@ -59,4 +59,4 @@ Without analytics and conversion tracking, you cannot tell which pages work, whe
 
 > If three or more of these signs apply, a structured web audit will usually pay for itself quickly, because it shows exactly where enquiries are being lost.
 
-A good audit covers user experience, speed, mobile behaviour, search and AI visibility, lead capture and tracking, and ends with a prioritised list of fixes, from quick wins to larger improvements. It is one part of a wider [system audit](../consulting/system-audits.html) for businesses that want to review every platform they run.
+A good audit covers user experience, speed, mobile behaviour, search and AI visibility, lead capture and tracking, and ends with a prioritised list of fixes, from quick wins to larger improvements. It is one part of a wider [system audit](../expertise/system-audits.html) for businesses that want to review every platform they run.

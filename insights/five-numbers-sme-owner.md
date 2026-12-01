@@ -47,7 +47,7 @@ This depends on your business:
 
 1. **List where each number lives today.** Accounting software, [ERP](../expertise/erp-implementation.html), POS, CRM, spreadsheets, WhatsApp.
 2. **Agree on one definition for each number.** Disagreements about what "a lead" means are common and must be settled first.
-3. **Automate the collection.** Use [workflow automation](../expertise/workflow-automation.html) to connect the sources to a simple dashboard tool, or start with an automated daily summary sent to your WhatsApp or email.
+3. **Automate the collection.** Use [workflow automation](../expertise/business-process-automation.html) to connect the sources to a simple dashboard tool, or start with an automated daily summary sent to your WhatsApp or email.
 4. **Make it a habit.** Review the five numbers at the same time each morning, and discuss them briefly with your managers once a week.
 
 > Start with what you can automate this month. A simple, reliable view beats a perfect dashboard that arrives next year.
@@ -58,4 +58,4 @@ Once the daily habit is in place, you will naturally ask deeper questions: which
 
 ## The takeaway
 
-Five numbers, seen every morning, change how a business is run. They turn instinct into informed decisions and make problems visible while there is still time to act. If you want help choosing yours, a [Fractional CDO](../fractional-cdo.html) or a short [digital transformation](../consulting/digital-transformation.html) roadmap is a good place to start.
+Five numbers, seen every morning, change how a business is run. They turn instinct into informed decisions and make problems visible while there is still time to act. If you want help choosing yours, a [Fractional CDO](../fractional-cdo.html) or a short [digital transformation](../expertise.html) roadmap is a good place to start.

@@ -606,3 +606,28 @@ a.wc-link:hover{text-decoration-thickness:2px}
 .cookie-b{display:flex;gap:10px}
 .cookie-b .btn{min-height:40px;padding:0 18px;font-size:15px}
 @media (max-width:640px){.cookie{left:12px;right:12px;bottom:84px;max-width:none}}
+
+/* --- Analyse / Automate / Grow structure --- */
+.mt-s{color:rgba(255,255,255,.62);font-size:15px;margin:8px 0 4px}
+a.ms-l{display:block;text-decoration:none;color:#fff}
+a.ms-l:hover{color:var(--tl)}
+.mega a.ms-l{margin:22px 0 8px}
+.mm-in a.ms-l{font-weight:600;margin:14px 0 2px}
+.area-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.area-g h4 a{font-size:17px}
+.hub-t{font-size:14px;color:var(--mid);line-height:1.45;margin:0 0 10px}
+.area-g li a{font-weight:500}
+.st-g a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.st-g a:hover{border-bottom-color:var(--ink)}
+.area{scroll-margin-top:100px}
+#scope-phasing{scroll-margin-top:80px;border-top:1px solid var(--line)}
+@media (max-width:1080px){.area-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.area-g{grid-template-columns:minmax(0,1fr)}}
+.band:not(.dark) .need-t a{color:var(--ink)}
+.band:not(.dark) .need-t th{color:var(--mid)}
+.band:not(.dark) .need-t th,.band:not(.dark) .need-t td{border-bottom-color:var(--line)}
+.stages.ov{display:block}
+.stages.ov .st-left{position:static;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center;margin-bottom:56px}
+.stages.ov .mini-v{margin:0 auto;max-width:300px}
+.stages.ov .area-g{margin-left:68px}
+@media (max-width:860px){.stages.ov .st-left{grid-template-columns:minmax(0,1fr)}.stages.ov .area-g{margin-left:0}}

@@ -21,7 +21,7 @@ If your business is not among those names, or is described incorrectly, you have
 | [AEO (answer engine optimisation)](../expertise/aeo.html) | Be quoted directly as the answer to a question, for example in featured snippets or voice search |
 | GEO | Be mentioned, described accurately and recommended in AI-generated answers |
 
-The three overlap, which is why a single [search strategy](../consulting/search-strategy.html) should cover all of them. Strong SEO foundations help with GEO, but GEO adds new priorities around clarity, consistency and reputation across the web.
+The three overlap, which is why a single [search strategy](../expertise/search-strategy.html) should cover all of them. Strong SEO foundations help with GEO, but GEO adds new priorities around clarity, consistency and reputation across the web.
 
 ## What AI assistants pay attention to
 

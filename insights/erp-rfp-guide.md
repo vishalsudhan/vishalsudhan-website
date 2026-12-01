@@ -11,7 +11,7 @@ date: 2026-12-28
 
 Most ERP problems in Qatar and the GCC are visible long before go-live. They start in the request for proposal (RFP), when requirements are vague, priorities are unclear and vendors are left to interpret what the business needs. Each vendor fills the gaps differently, quotes become impossible to compare and the final contract rarely matches what the business expected.
 
-A well-written RFP, ideally built on a proper [business analysis](../consulting/business-analysis.html), does the opposite. It tells vendors exactly how your business works, what must change and how you will judge their proposals.
+A well-written RFP, ideally built on a proper [business analysis](../expertise/business-analysis.html), does the opposite. It tells vendors exactly how your business works, what must change and how you will judge their proposals.
 
 ## Start with the business, not the software
 
@@ -35,7 +35,7 @@ Scenarios like this are hard to misread and easy to demonstrate. Ask vendors to 
 
 ### Separate must-haves from nice-to-haves
 
-Label every requirement as **essential**, **important** or **optional**. Without this, vendors either overpromise or overquote. This is also the moment for [scope phasing](../consulting/scope-phasing.html): decide what must be live on day one and what can follow in a second phase.
+Label every requirement as **essential**, **important** or **optional**. Without this, vendors either overpromise or overquote. This is also the moment for [scope phasing](../expertise/project-planning.html#scope-phasing): decide what must be live on day one and what can follow in a second phase.
 
 ## Ask for the information you will need to compare
 
@@ -64,4 +64,4 @@ Agree on a scoring model before proposals arrive, so the decision is objective. 
 
 ## Final thought
 
-An RFP takes time to write well, but that time is small compared to the cost of choosing the wrong system. If you are planning an [ERP implementation](../expertise/erp-implementation.html) in Qatar or the GCC, independent [RFP advisory](../expertise/rfp-advisory.html) and a short [gap analysis](../expertise/gap-analysis.html) usually pay for themselves in clearer quotes and fewer surprises. Good [project planning](../consulting/project-planning.html) then keeps the chosen vendor on track.
+An RFP takes time to write well, but that time is small compared to the cost of choosing the wrong system. If you are planning an [ERP implementation](../expertise/erp-implementation.html) in Qatar or the GCC, independent [RFP advisory](../expertise/rfp-advisory.html) and a short [gap analysis](../expertise/gap-analysis.html) usually pay for themselves in clearer quotes and fewer surprises. Good [project planning](../expertise/project-planning.html) then keeps the chosen vendor on track.

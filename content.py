@@ -29,7 +29,7 @@ SEO_NAMES = {
 # Level 1 > Level 2 > Level 3 (detail pages)
 SKILLS = ["Digital Transformation", "Tech Advisory", "Business Analysis", "Scope Phasing", "Project Planning", "System Audits", "Process Optimization", "AI Automation", "Search Strategy"]
 
-EXPERTISE = [
+_OLD_EXPERTISE = [
   {"slug": "systems-audits", "title": "Systems & Audits",
    "tagline": "Know exactly where your business, systems and software stand before you spend on anything new.",
    "steps": ["Discovery workshops with your team", "Review of systems, data and processes", "Findings scored by impact and effort", "A prioritised roadmap you own"],
@@ -40,7 +40,7 @@ EXPERTISE = [
         "intro": "Before automating or replacing anything, you need an honest picture of the current state. I document how work flows across teams and tools, and where it breaks.",
         "signs": ["Nobody can explain the full process end to end", "Data is re-typed between systems", "You are about to buy new software and are not sure what it must do"],
         "get": ["Current-state process maps", "System and integration inventory", "Pain points ranked by business impact", "Recommendations report and presentation"]},
-       {"slug": "process-improvement", "title": "Process Improvement",
+       {"slug": "process-optimization", "title": "Process Improvement",
         "tagline": "Remove the steps, approvals and hand-offs that slow your team down.",
         "intro": "Most delays come from process, not people. I redesign workflows so work moves faster with fewer errors, and make them ready for automation.",
         "signs": ["Approvals take days instead of hours", "Customers wait because of internal hand-offs", "The same mistakes repeat every month"],
@@ -67,12 +67,12 @@ EXPERTISE = [
         "intro": "I review your store from first visit to repeat order: product pages, checkout, payments, speed, search visibility and tracking.",
         "signs": ["Traffic is steady but sales are flat", "High cart abandonment", "Marketing spend is not converting"],
         "get": ["Conversion funnel review", "Checkout and payment review", "Speed and SEO checks", "Prioritised fix list"]},
-       {"slug": "web-audits", "title": "Web Audits",
+       {"slug": "web-audits", "title": "Website Audits",
         "tagline": "Make your website work as your best salesperson.",
         "intro": "A full review of user experience, content, speed, mobile behaviour, search and AI-search visibility, and lead capture.",
         "signs": ["The site looks dated or is hard to update", "Few enquiries come from the website", "You do not appear in Google or AI answers"],
         "get": ["UX and content review", "Performance and mobile checks", "SEO, AEO and GEO findings", "Redesign or improvement roadmap"]},
-       {"slug": "app-audits", "title": "App Audits",
+       {"slug": "app-audits", "title": "Mobile App Audits",
         "tagline": "Understand why users install, struggle and leave.",
         "intro": "I review your mobile app's journeys, ratings, stability signals, onboarding and store presence, and benchmark it against competitors.",
         "signs": ["Low ratings or poor reviews", "Users drop off after onboarding", "The app costs more than it returns"],
@@ -89,17 +89,17 @@ EXPERTISE = [
    "steps": ["Find the highest-value use cases", "Pilot quickly on one process", "Measure hours, response times and revenue", "Scale what works"],
    "groups": [
      {"title": "AI & Business Automation", "items": [
-       {"slug": "ai-consulting", "title": "AI Consulting",
-        "tagline": "A practical AI plan for your business, not a hype deck.",
+       {"slug": "ai-implementation", "title": "AI Implementation",
+        "tagline": "Turn an AI plan into working tools, integrated with your systems and adopted by your team.",
         "intro": "I identify where AI can save time or grow revenue in your business, what it will cost, and how to adopt it safely with your team.",
         "signs": ["Leadership wants an AI plan", "Teams are experimenting without direction", "You worry about data privacy and risk"],
         "get": ["AI opportunity assessment", "Prioritised use-case roadmap", "Tool and vendor recommendations", "Governance and data guidelines"]},
-       {"slug": "workflow-automation", "title": "Workflow Automation",
+       {"slug": "business-process-automation", "title": "Business Process Automation",
         "tagline": "Let software handle the repetitive work between your tools.",
         "intro": "I automate hand-offs between WhatsApp, email, forms, spreadsheets, CRM and accounting, so data moves once and correctly.",
         "signs": ["Staff copy data between systems", "Follow-ups are missed", "Reports take days to compile"],
         "get": ["Automated workflows and integrations", "Error handling and alerts", "Documentation and training", "Time-saved tracking"]},
-       {"slug": "ai-agents", "title": "AI Agents",
+       {"slug": "ai-agents", "title": "AI Calling & WhatsApp Agents",
         "tagline": "AI agents that answer calls and messages around the clock, in English and Arabic.",
         "intro": "Voice and WhatsApp agents that handle enquiries, bookings, quotes and follow-ups in your tone, and hand over to your team with full context.",
         "signs": ["Calls go unanswered after hours", "Staff answer the same questions all day", "Leads wait too long for a reply"],
@@ -188,28 +188,27 @@ INSIGHTS = [
 
 # Related services for internal linking (cross-category). Each service links to these four.
 RELATED = {
-    "system-study": ["process-improvement", "gap-analysis", "workflow-automation", "erp-implementation"],
-    "process-improvement": ["system-study", "workflow-automation", "ai-agents", "crm-implementation"],
-    "gap-analysis": ["system-study", "rfp-advisory", "ai-consulting", "data-strategy"],
+    "system-study": ["process-optimization", "gap-analysis", "business-process-automation", "erp-implementation"],
+    "gap-analysis": ["system-study", "rfp-advisory", "ai-implementation", "data-strategy"],
     "rfp-advisory": ["gap-analysis", "erp-implementation", "crm-implementation", "software-audits"],
     "software-audits": ["legacy-audits", "app-audits", "e-commerce-audits", "rfp-advisory"],
     "e-commerce-audits": ["e-commerce", "web-audits", "seo", "bi-dashboards"],
     "web-audits": ["websites", "seo", "e-commerce-audits", "geo"],
     "app-audits": ["mobile-apps", "software-audits", "web-audits", "bi-dashboards"],
     "legacy-audits": ["software-audits", "data-strategy", "erp-implementation", "system-study"],
-    "ai-consulting": ["ai-agents", "workflow-automation", "data-strategy", "gap-analysis"],
-    "workflow-automation": ["ai-agents", "process-improvement", "crm-implementation", "bi-dashboards"],
-    "ai-agents": ["workflow-automation", "crm-implementation", "ai-consulting", "websites"],
-    "bi-dashboards": ["data-strategy", "erp-implementation", "crm-implementation", "workflow-automation"],
-    "data-strategy": ["bi-dashboards", "ai-consulting", "legacy-audits", "system-study"],
+    "ai-implementation": ["ai-agents", "business-process-automation", "data-strategy", "gap-analysis"],
+    "business-process-automation": ["ai-agents", "process-optimization", "crm-implementation", "bi-dashboards"],
+    "ai-agents": ["business-process-automation", "crm-implementation", "ai-implementation", "websites"],
+    "bi-dashboards": ["data-strategy", "erp-implementation", "crm-implementation", "business-process-automation"],
+    "data-strategy": ["bi-dashboards", "ai-implementation", "legacy-audits", "system-study"],
     "erp-implementation": ["rfp-advisory", "system-study", "bi-dashboards", "legacy-audits"],
-    "crm-implementation": ["ai-agents", "workflow-automation", "bi-dashboards", "websites"],
-    "e-commerce": ["e-commerce-audits", "seo", "mobile-apps", "workflow-automation"],
+    "crm-implementation": ["ai-agents", "business-process-automation", "bi-dashboards", "websites"],
+    "e-commerce": ["e-commerce-audits", "seo", "mobile-apps", "business-process-automation"],
     "mobile-apps": ["app-audits", "websites", "e-commerce", "crm-implementation"],
     "websites": ["web-audits", "seo", "geo", "ai-agents"],
     "seo": ["aeo", "geo", "web-audits", "websites"],
     "aeo": ["seo", "geo", "websites", "web-audits"],
-    "geo": ["seo", "aeo", "web-audits", "ai-consulting"],
+    "geo": ["seo", "aeo", "web-audits", "ai-implementation"],
 }
 
 # Testimonials. Replace the samples with real client words before launch.
@@ -230,7 +229,7 @@ INDUSTRY_PAGES = [
    "h1": "Digital transformation for exchange houses and remittance companies",
    "intro": "Exchange houses compete on speed, trust and convenience. I help remittance and money exchange businesses in Qatar and the GCC answer customers instantly, digitise branch processes and grow their app and online channels.",
    "challenges": ["High call and WhatsApp volumes asking for rates, transfer status and branch hours", "Branch processes that rely on paper, spreadsheets and re-keying", "Apps and websites that customers download but rarely use", "Pressure to stay compliant while moving faster"],
-   "solutions": [("ai-agents", "Answer rate, transfer status and branch questions 24/7 in Arabic and English."), ("workflow-automation", "Connect branch, CRM and back-office steps so data is entered once."), ("app-audits", "Find why customers drop off in your remittance app and fix the journey."), ("bi-dashboards", "Live views of transactions, corridors and branch performance."), ("system-study", "Map current processes before investing in new core systems.")],
+   "solutions": [("ai-agents", "Answer rate, transfer status and branch questions 24/7 in Arabic and English."), ("business-process-automation", "Connect branch, CRM and back-office steps so data is entered once."), ("app-audits", "Find why customers drop off in your remittance app and fix the journey."), ("bi-dashboards", "Live views of transactions, corridors and branch performance."), ("system-study", "Map current processes before investing in new core systems.")],
    "faq": [("Can an AI agent share live exchange rates?", "Yes, when it is connected to your rate source or core system. Without that connection it can share how to check rates and hand over to staff."),
            ("Is AI safe for a regulated remittance business?", "It can be, with the right design: clear limits on what the agent can say, no handling of sensitive data without proper controls, and human handover for anything compliance-related."),
            ("Where should an exchange house start?", "Usually with customer conversations: an AI agent on WhatsApp or phone for common questions, plus a system study of branch processes.")]},
@@ -240,7 +239,7 @@ INDUSTRY_PAGES = [
    "h1": "Digital transformation for clinics and healthcare providers",
    "intro": "Clinics and medical centres lose patients when phones go unanswered and booking is slow. I help healthcare providers in Qatar automate appointments, reduce front-desk load and improve their online presence.",
    "challenges": ["Front desks overwhelmed with booking and rescheduling calls", "Missed appointments and manual reminder calls", "Patient questions repeated all day on phone and WhatsApp", "Low visibility on Google and AI assistants for local searches"],
-   "solutions": [("ai-agents", "Book, confirm and reschedule appointments by phone and WhatsApp, in Arabic and English."), ("workflow-automation", "Automatic reminders, follow-ups and feedback requests."), ("websites", "Clear service and doctor pages that convert visitors into bookings."), ("geo", "Help AI assistants describe and recommend your clinic accurately."), ("bi-dashboards", "Track appointment fill rates, no-shows and enquiry sources.")],
+   "solutions": [("ai-agents", "Book, confirm and reschedule appointments by phone and WhatsApp, in Arabic and English."), ("business-process-automation", "Automatic reminders, follow-ups and feedback requests."), ("websites", "Clear service and doctor pages that convert visitors into bookings."), ("geo", "Help AI assistants describe and recommend your clinic accurately."), ("bi-dashboards", "Track appointment fill rates, no-shows and enquiry sources.")],
    "faq": [("Can an AI agent book clinic appointments?", "Yes. Connected to your booking system or calendar, it can offer available slots, confirm and send reminders, and pass medical questions to your staff."),
            ("Does the AI give medical advice?", "No. A well-designed agent handles administration only, such as bookings, directions and general information, and transfers anything clinical to qualified staff."),
            ("Which services matter most for a new clinic?", "A fast website with clear service pages, a strong Google Business Profile and an easy booking route on WhatsApp.")]},
@@ -260,7 +259,7 @@ INDUSTRY_PAGES = [
    "h1": "Digital transformation for real estate and property management",
    "intro": "Landlords, developers and property managers juggle leads, tenants, maintenance and rent collection. I help real estate businesses in Qatar automate enquiries, organise tenant operations and report clearly to owners.",
    "challenges": ["Property enquiries arriving from many portals and WhatsApp", "Slow follow-up on viewing requests", "Tenant requests and maintenance tracked on paper or in chats", "Rent collection and vacancy reporting done by hand"],
-   "solutions": [("crm-implementation", "Every lead from portals, website and WhatsApp in one pipeline."), ("ai-agents", "Qualify enquiries and book viewings around the clock."), ("workflow-automation", "Automate tenant requests, reminders and maintenance hand-offs."), ("bi-dashboards", "Occupancy, overdue rent and lead sources at a glance."), ("websites", "Listing pages that load fast and capture enquiries.")],
+   "solutions": [("crm-implementation", "Every lead from portals, website and WhatsApp in one pipeline."), ("ai-agents", "Qualify enquiries and book viewings around the clock."), ("business-process-automation", "Automate tenant requests, reminders and maintenance hand-offs."), ("bi-dashboards", "Occupancy, overdue rent and lead sources at a glance."), ("websites", "Listing pages that load fast and capture enquiries.")],
    "faq": [("Can AI agents handle property enquiries?", "Yes. An agent can answer questions about available units, collect requirements and book viewings, then hand qualified leads to your sales team."),
            ("Do I need property management software?", "If you manage many units, yes. A system study first clarifies which processes the software must cover and how it connects to finance."),
            ("How can I track where my best leads come from?", "Connect your portals, website and WhatsApp to a CRM, then report on leads, viewings and contracts by source.")]},
@@ -270,7 +269,7 @@ INDUSTRY_PAGES = [
    "h1": "Digital transformation for hospitality and service businesses",
    "intro": "Restaurants, hotels, florists, car rentals and service businesses win on fast, friendly responses. I help hospitality and service businesses in Qatar capture every booking and order, and be found by customers and AI assistants.",
    "challenges": ["Bookings and orders lost when phones are busy or after hours", "The same questions answered all day on WhatsApp", "Reviews and online reputation not actively managed", "Customers asking AI assistants for recommendations that do not include you"],
-   "solutions": [("ai-agents", "Take bookings and orders and answer questions any time of day."), ("geo", "Appear accurately when customers ask AI assistants for recommendations."), ("seo", "Strong local search presence and Google Business Profile."), ("workflow-automation", "Automatic confirmations, reminders and feedback requests."), ("websites", "Fast websites with clear menus, prices and booking options.")],
+   "solutions": [("ai-agents", "Take bookings and orders and answer questions any time of day."), ("geo", "Appear accurately when customers ask AI assistants for recommendations."), ("seo", "Strong local search presence and Google Business Profile."), ("business-process-automation", "Automatic confirmations, reminders and feedback requests."), ("websites", "Fast websites with clear menus, prices and booking options.")],
    "faq": [("Can an AI agent take restaurant or hotel bookings?", "Yes. Connected to your booking system, it can check availability, confirm bookings and send reminders by WhatsApp."),
            ("How do I get recommended by ChatGPT or Google AI?", "Clear website content, consistent business listings, structured data and genuine reviews all help AI assistants describe and recommend your business."),
            ("What is the quickest win for a service business?", "Usually answering every enquiry quickly, through WhatsApp automation or an AI agent, and tidying your Google Business Profile.")]},
@@ -280,7 +279,7 @@ INDUSTRY_PAGES = [
    "h1": "Digital transformation for trading and distribution companies",
    "intro": "Trading and distribution companies run on stock, orders and cash flow. I help them choose and implement the right ERP and CRM, automate order handling and see their business in real time.",
    "challenges": ["Inventory, sales and accounts that never quite match", "Orders taken by phone and WhatsApp and re-typed into systems", "Old systems that cannot connect to newer tools", "No live view of margins, stock and receivables"],
-   "solutions": [("rfp-advisory", "Clear requirements and objective vendor selection for ERP and CRM."), ("erp-implementation", "ERP projects led with business outcomes first."), ("legacy-audits", "Safe options for modernising older systems."), ("workflow-automation", "Orders from WhatsApp and email flowing straight into your system."), ("bi-dashboards", "Stock, margins and receivables updated every day.")],
+   "solutions": [("rfp-advisory", "Clear requirements and objective vendor selection for ERP and CRM."), ("erp-implementation", "ERP projects led with business outcomes first."), ("legacy-audits", "Safe options for modernising older systems."), ("business-process-automation", "Orders from WhatsApp and email flowing straight into your system."), ("bi-dashboards", "Stock, margins and receivables updated every day.")],
    "faq": [("Which ERP is right for a trading company in Qatar?", "It depends on your volumes, branches, integrations and budget. A short requirements study and structured RFP give you a clear, comparable choice."),
            ("How long does an ERP implementation take?", "It varies with scope and data quality. A phased plan agreed during selection gives realistic timelines before you commit."),
            ("Can orders from WhatsApp go straight into our ERP?", "Yes, with the WhatsApp Business API and an integration, orders can be captured and created in your system without re-typing.")]},
@@ -300,7 +299,7 @@ CDO_FAQ = [
 # ---------- Expertise overview ----------
 NEEDS = [
     ("Calls and WhatsApp messages go unanswered", "ai-agents"),
-    ("Staff re-type data between systems", "workflow-automation"),
+    ("Staff re-type data between systems", "business-process-automation"),
     ("You are about to buy an ERP, CRM or new software", "rfp-advisory"),
     ("Nobody can explain the full process end to end", "system-study"),
     ("Managers cannot see live numbers", "bi-dashboards"),
@@ -334,11 +333,11 @@ MEDIA = [("Speaking at a WebCastle event", "Talk on digital transformation and A
 # ---------- Case studies ----------
 # Add real projects here. Each becomes its own page under /case-studies/.
 # {"slug": "exchange-house-ai-agent", "client": "A Qatar exchange house", "industry": "Exchange & Remittance",
-#  "services": ["ai-agents", "workflow-automation"], "timeline": "6 weeks", "result": "One-line headline result",
+#  "services": ["ai-agents", "business-process-automation"], "timeline": "6 weeks", "result": "One-line headline result",
 #  "challenge": "...", "approach": "...", "solution": "...", "results": ["Result 1", "Result 2"], "quote": "", "quote_by": ""}
 CASE_STUDIES = []
 
-# ---------- Core expertise detail pages (/consulting/<slug>.html) ----------
+# ---------- Main expertise pages (hubs, /expertise/<slug>.html); restructured below ----------
 AREAS = [
   {"slug": "digital-transformation", "title": "Digital Transformation",
    "h1": "Digital Transformation Consulting in Qatar",
@@ -348,7 +347,7 @@ AREAS = [
    "signs": ["You have several systems but still run the business on spreadsheets and WhatsApp", "Growth is adding headcount faster than revenue", "Competitors look more modern online and respond faster", "Past technology projects ran over budget or were never fully used"],
    "approach": [("Assess", "Interviews, system review and a short readiness check to see where you really stand."), ("Prioritise", "Opportunities scored by impact, effort and risk, agreed with leadership."), ("Roadmap", "A phased 6 to 18 month plan with budgets, owners and success measures."), ("Deliver and measure", "Quick wins first, then larger initiatives, each tracked against its number.")],
    "get": ["Digital maturity assessment", "Prioritised transformation roadmap", "Business case and budget by phase", "KPIs and governance to track progress"],
-   "services": ["system-study", "gap-analysis", "ai-consulting", "data-strategy"],
+   "services": ["system-study", "gap-analysis", "ai-implementation", "data-strategy"],
    "related": ["tech-advisory", "scope-phasing", "ai-automation"],
    "faq": [("How long does a digital transformation take?", "The roadmap usually covers 6 to 18 months, but the first measurable improvement should arrive within the first 4 to 8 weeks. I plan in phases so you never wait a year to see results."),
            ("Is digital transformation only for large companies?", "No. Most of my clients are owner-led and mid-sized businesses in Qatar and the GCC. The approach scales down: fewer systems, smaller steps, the same discipline.")]},
@@ -372,7 +371,7 @@ AREAS = [
    "signs": ["Teams describe the same process in different ways", "Vendors keep asking questions you cannot answer", "A previous system did not do what the business expected", "You need an RFP or scope document for a new platform"],
    "approach": [("Discover", "Workshops and interviews with the people who do the work."), ("Model", "Current and future process maps, data flows and pain points."), ("Specify", "Requirements, user stories and acceptance criteria."), ("Validate", "Walkthroughs with your team and vendors so nothing is lost.")],
    "get": ["Current and future process maps", "Business requirements document", "User stories with acceptance criteria", "Requirements traceability for vendors"],
-   "services": ["system-study", "gap-analysis", "rfp-advisory", "process-improvement"],
+   "services": ["system-study", "gap-analysis", "rfp-advisory", "process-optimization"],
    "related": ["scope-phasing", "process-optimization", "system-audits"],
    "faq": [("What does a business analyst deliver?", "A clear written picture of how your business works today, how it should work, and exactly what a system must do to get there, in a format both your team and a vendor can sign off."),
            ("Can you work with our existing vendor?", "Yes. I often sit between the business and the vendor, translating needs into requirements and checking that what is delivered matches what was agreed.")]},
@@ -420,7 +419,7 @@ AREAS = [
    "signs": ["Approvals take days instead of hours", "The same data is entered in several places", "Customers wait because of internal hand-offs", "The same mistakes repeat every month"],
    "approach": [("Map", "Current processes mapped with the people who run them."), ("Measure", "Time, cost, errors and waiting points quantified."), ("Redesign", "A simpler future process with fewer steps and clear owners."), ("Automate", "The right steps handed to software or AI, then measured.")],
    "get": ["Current and future process maps", "Time and cost savings estimate", "Quick wins you can apply immediately", "Automation candidates with expected return"],
-   "services": ["process-improvement", "workflow-automation", "system-study", "bi-dashboards"],
+   "services": ["process-optimization", "business-process-automation", "system-study", "bi-dashboards"],
    "related": ["ai-automation", "business-analysis", "system-audits"],
    "faq": [("Should we optimise processes before automating them?", "Yes. Automating a broken process only makes the mistakes happen faster. A short optimisation step first usually makes automation cheaper and more effective."),
            ("Which processes should we start with?", "Usually the ones that touch customers or cash: enquiries, quotations, orders, collections and approvals. They show results quickly and are easy to measure.")]},
@@ -432,7 +431,7 @@ AREAS = [
    "signs": ["Calls and WhatsApp messages go unanswered after hours", "Staff spend hours on copy-paste and data entry", "Leads are not followed up quickly enough", "You want to use AI but do not know where to start"],
    "approach": [("Find", "Use cases ranked by hours saved, revenue impact and risk."), ("Design", "Workflows, prompts, integrations and human hand-off rules."), ("Pilot", "A focused pilot on one process with clear success measures."), ("Scale", "Roll out what works, monitor quality and improve monthly.")],
    "get": ["AI opportunity assessment", "Automation and agent designs", "Pilot with measured results", "Rollout plan with monitoring and guardrails"],
-   "services": ["ai-agents", "workflow-automation", "ai-consulting", "bi-dashboards"],
+   "services": ["ai-agents", "business-process-automation", "ai-implementation", "bi-dashboards"],
    "related": ["process-optimization", "digital-transformation", "search-strategy"],
    "faq": [("Can AI agents handle Arabic and English?", "Yes. AI calling and WhatsApp agents can work in both languages and hand over to a person whenever a customer asks or a conversation needs judgement."),
            ("Is our customer data safe with AI tools?", "Data handling is designed in from the start: what the AI can see, where data is stored and who can access it. Sensitive steps stay with your team.")]},
@@ -449,3 +448,103 @@ AREAS = [
    "faq": [("What is the difference between SEO, AEO and GEO?", "SEO helps you rank in search results, AEO helps you become the direct answer to a question, and GEO helps AI tools such as ChatGPT and Gemini mention and recommend your business. A good strategy covers all three."),
            ("How long does search strategy take to show results?", "Technical and local fixes can show results within weeks. Content-led growth in rankings and AI mentions usually builds over three to six months.")]},
 ]
+
+# =====================================================================
+# Site structure (Dec 2026): 3 groups (Analyse / Automate / Grow)
+#   -> 9 main expertise pages (hubs) -> specific services underneath.
+# Hub pages live at expertise/<hub>.html, services at expertise/<service>.html.
+# =====================================================================
+_IT = {it["slug"]: it for l1 in _OLD_EXPERTISE for g in l1["groups"] for it in g["items"] if it["title"] != "Process Improvement"}
+_IT["ai-implementation"].update(
+    intro="I take AI from idea to working tools: choosing the right models and vendors, integrating them with your CRM, ERP, WhatsApp and documents, and making sure your team actually uses them.",
+    signs=["You have AI ideas but nothing in production", "Pilots stalled after the demo", "AI tools are not connected to your systems or data"],
+    get=["Implementation plan and architecture", "Integrations with your existing systems", "Pilot rollout and team training", "Usage, quality and cost monitoring"])
+
+_A = {a["slug"]: a for a in AREAS}
+DT_OVERVIEW = _A.pop("digital-transformation")     # becomes the Expertise overview page content
+SCOPE_PHASING = _A.pop("scope-phasing")            # becomes a section on Project Planning
+
+_A["data-bi"] = {"slug": "data-bi", "title": "Data & BI",
+   "h1": "Data & Business Intelligence Consulting in Qatar",
+   "tagline": "Turn scattered data into one trusted view of your business, ready for reporting, decisions and AI.",
+   "intro": ["Most businesses have more data than they use. It sits in the ERP, the CRM, the POS, spreadsheets and WhatsApp, and every report means someone copying and pasting for a day.",
+             "I help you agree on the numbers that matter, connect the sources behind them, and put them in front of the people who decide, as live dashboards and simple daily summaries. The same clean data then becomes the foundation for automation and AI."],
+   "signs": ["Monthly reports take days to compile", "Different teams quote different numbers", "Leadership cannot see live sales or operations", "You want AI but your data is not ready"],
+   "approach": [("Define", "The few numbers that drive your business, with one agreed definition each."), ("Connect", "Your ERP, CRM, POS and spreadsheets linked into one source."), ("Visualise", "Live dashboards and daily summaries for each role."), ("Govern", "Ownership, quality checks and access rules so the numbers stay trusted.")],
+   "get": ["KPI framework and definitions", "Connected data sources", "Live dashboards by role", "Data governance and AI-readiness plan"],
+   "services": ["erp-implementation", "crm-implementation", "legacy-audits"],
+   "faq": [("Which BI tool do you recommend?", "It depends on your systems and budget. Power BI, Looker Studio and Zoho Analytics all work well for GCC businesses; the tool matters less than agreeing on the numbers first."),
+           ("How long does a first dashboard take?", "A focused first dashboard on a few key numbers usually takes two to four weeks, depending on how many systems it connects to.")]}
+
+_A["digital-platforms"] = {"slug": "digital-platforms", "title": "Digital Platforms",
+   "h1": "Digital Platform Implementation in Qatar",
+   "tagline": "ERP, CRM, websites, apps and e-commerce, chosen and delivered to fit how your business actually works.",
+   "intro": ["The platforms you run on decide how fast you can serve customers and grow. Choose the wrong one, or implement it badly, and your team works around it for years.",
+             "I help you choose platforms that fit your processes and budget, then lead the implementation with WebCastle's engineering team or your preferred vendor, from requirements and phasing to launch, adoption and growth."],
+   "signs": ["Your current system no longer fits how you work", "You are about to invest in an ERP, CRM, app or new website", "Previous implementations ran late or were never fully used", "Sales and operations run on disconnected tools"],
+   "approach": [("Requirements", "What the platform must do, written as real business scenarios."), ("Selection", "Build, buy or configure, with vendors compared on the same basis."), ("Phased delivery", "A lean first release, then improvements based on real use."), ("Adoption", "Training, data migration and support so your team actually uses it.")],
+   "get": ["Platform requirements and selection", "Phased implementation plan", "Delivered platform with data migrated", "Training and post-launch support"],
+   "services": ["rfp-advisory", "web-audits", "app-audits"],
+   "faq": [("Should we build a custom platform or buy an off-the-shelf one?", "Off-the-shelf usually wins for standard processes like accounting, HR and CRM. Custom makes sense where the platform is how you compete. The requirements work shows which applies to you."),
+           ("Can you take over a project that is already in trouble?", "Yes. A short review of scope, vendor and progress usually shows whether to rescue, re-phase or restart, and what each option costs.")]}
+
+_A["ai-automation"]["h1"] = "AI Automation Strategy in Qatar"
+_A["ai-automation"]["tagline"] = "Find where AI genuinely pays back across calls, WhatsApp, documents and repetitive work, then roll it out safely."
+_A["system-audits"]["h1"] = "IT & System Audits in Qatar"
+_A["search-strategy"]["h1"] = "Search Strategy: SEO, AEO & GEO in Qatar"
+_A["project-planning"]["h1"] = "Digital Project Planning & Scope Phasing"
+_A["project-planning"]["tagline"] = "Realistic plans, phased scope and budgets that keep digital projects on time and out of trouble."
+
+_LINKS = {  # hub: (cross-linked services that are not its children, related hubs)
+    "business-analysis":    (["rfp-advisory", "erp-implementation"], ["system-audits", "project-planning", "process-optimization"]),
+    "system-audits":        (["websites", "seo"], ["business-analysis", "tech-advisory", "digital-platforms"]),
+    "project-planning":     (["erp-implementation", "crm-implementation", "mobile-apps", "websites"], ["business-analysis", "tech-advisory", "digital-platforms"]),
+    "process-optimization": (["business-process-automation", "system-study", "bi-dashboards"], ["ai-automation", "business-analysis", "data-bi"]),
+    "ai-automation":        (["crm-implementation", "bi-dashboards"], ["process-optimization", "data-bi", "digital-platforms"]),
+    "data-bi":              (["erp-implementation", "crm-implementation", "legacy-audits"], ["ai-automation", "process-optimization", "digital-platforms"]),
+    "tech-advisory":        (["software-audits", "erp-implementation", "crm-implementation"], ["digital-platforms", "system-audits", "project-planning"]),
+    "digital-platforms":    (["rfp-advisory", "web-audits", "app-audits"], ["tech-advisory", "search-strategy", "project-planning"]),
+    "search-strategy":      (["web-audits", "websites"], ["digital-platforms", "system-audits", "ai-automation"]),
+}
+for _k, (_s, _r) in _LINKS.items():
+    _A[_k]["services"], _A[_k]["related"] = _s, _r
+
+def _hub(slug, kids):
+    return {"slug": slug, "title": _A[slug]["title"], "items": [_IT[k] for k in kids]}
+
+EXPERTISE = [
+    {"slug": "analyse", "title": "Analyse", "headline": "Understand before you spend",
+     "tagline": "See clearly how your business, systems and projects really run, before investing in anything new.",
+     "groups": [_hub("business-analysis", ["system-study", "gap-analysis"]),
+                _hub("system-audits", ["software-audits", "web-audits", "app-audits", "e-commerce-audits", "legacy-audits"]),
+                _hub("project-planning", [])]},
+    {"slug": "automate", "title": "Automate", "headline": "Fix the work, then automate it",
+     "tagline": "Remove manual work and delays, then put AI, automation and live data to work where they pay back.",
+     "groups": [_hub("process-optimization", []),
+                _hub("ai-automation", ["ai-implementation", "ai-agents", "business-process-automation"]),
+                _hub("data-bi", ["bi-dashboards", "data-strategy"])]},
+    {"slug": "grow", "title": "Grow", "headline": "Build and scale on the right platforms",
+     "tagline": "Choose, implement and grow the platforms that run and sell for your business, and get found online.",
+     "groups": [_hub("tech-advisory", ["rfp-advisory"]),
+                _hub("digital-platforms", ["erp-implementation", "crm-implementation", "websites", "mobile-apps", "e-commerce"]),
+                _hub("search-strategy", ["seo", "aeo", "geo"])]},
+]
+AREAS = [_A[g["slug"]] for l1 in EXPERTISE for g in l1["groups"]]
+
+# About-page skill tags -> where each one lives now
+SKILL_LINKS = {"Digital Transformation": "expertise.html", "Tech Advisory": "expertise/tech-advisory.html",
+               "Business Analysis": "expertise/business-analysis.html", "Scope Phasing": "expertise/project-planning.html#scope-phasing",
+               "Project Planning": "expertise/project-planning.html", "System Audits": "expertise/system-audits.html",
+               "Process Optimization": "expertise/process-optimization.html", "AI Automation": "expertise/ai-automation.html",
+               "Search Strategy": "expertise/search-strategy.html"}
+
+# Old URLs -> new homes (Cloudflare _redirects)
+REDIRECTS = [
+    ("/consulting.html", "/expertise.html"), ("/consulting/digital-transformation.html", "/expertise.html"),
+    ("/consulting/scope-phasing.html", "/expertise/project-planning.html#scope-phasing"),
+    ("/expertise/process-improvement.html", "/expertise/process-optimization.html"),
+    ("/expertise/ai-consulting.html", "/expertise/ai-implementation.html"),
+    ("/expertise/workflow-automation.html", "/expertise/business-process-automation.html"),
+    ("/expertise/systems-audits.html", "/expertise.html#analyse"), ("/expertise/automation-data.html", "/expertise.html#automate"),
+    ("/expertise/platforms-growth.html", "/expertise.html#grow"),
+] + [(f"/consulting/{s}.html", f"/expertise/{s}.html") for s in ["business-analysis", "system-audits", "project-planning", "process-optimization", "ai-automation", "tech-advisory", "search-strategy"]]

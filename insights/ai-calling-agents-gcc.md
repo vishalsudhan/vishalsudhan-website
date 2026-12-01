@@ -4,7 +4,7 @@ seo_title: AI Calling Agents in Qatar & GCC: What They Can and Can't Do
 summary: A practical guide to voice and WhatsApp AI agents for businesses in Qatar and the GCC: where they deliver real value, where they fall short, and how to roll one out without upsetting customers.
 topic: AI & Automation
 industries: Healthcare, Exchange & Remittance, Hospitality
-services: ai-agents, workflow-automation, crm-implementation, ai-consulting
+services: ai-agents, business-process-automation, crm-implementation, ai-implementation
 date: 2026-11-30
 featured: true
 ---
@@ -33,7 +33,7 @@ Connected to your calendar or booking system, an agent can offer available slots
 
 ### Following up
 
-Agents can make outbound calls or send WhatsApp messages: reminders, renewal notices, feedback requests, abandoned enquiries. These are the tasks that matter but are usually the first to slip when the team is busy, and they are a natural fit for [workflow automation](../expertise/workflow-automation.html).
+Agents can make outbound calls or send WhatsApp messages: reminders, renewal notices, feedback requests, abandoned enquiries. These are the tasks that matter but are usually the first to slip when the team is busy, and they are a natural fit for [workflow automation](../expertise/business-process-automation.html).
 
 ## Where AI agents fall short
 
@@ -42,7 +42,7 @@ Being honest about limits is what separates a successful rollout from an expensi
 - **Complex judgement calls.** Complaints, unusual requests, negotiations and anything with legal or medical consequences should go to a person.
 - **Missing information.** An agent is only as good as the knowledge you give it. If your prices, policies or stock change daily and nobody updates the agent, it will give wrong answers.
 - **Strong emotion.** An upset customer usually wants to be heard by a human. A good agent recognises this and hands over quickly.
-- **Unclear processes.** If your own team handles the same request three different ways, the agent cannot magically pick the right one. [Fix the process first](../consulting/process-optimization.html).
+- **Unclear processes.** If your own team handles the same request three different ways, the agent cannot magically pick the right one. [Fix the process first](../expertise/process-optimization.html).
 
 > A useful rule: let the agent handle the first two minutes of a conversation, and design a smooth handover for everything after that.
 
@@ -70,6 +70,6 @@ Customers in Qatar and the GCC often switch languages in a single sentence, and 
 
 ## The bottom line
 
-An AI agent is one of the fastest ways for a business in Qatar or the GCC to see a visible return from [AI automation](../consulting/ai-automation.html), because it works on a problem every owner already feels: conversations that are missed, delayed or repeated. Start narrow, design the handover carefully and measure what changes.
+An AI agent is one of the fastest ways for a business in Qatar or the GCC to see a visible return from [AI automation](../expertise/ai-automation.html), because it works on a problem every owner already feels: conversations that are missed, delayed or repeated. Start narrow, design the handover carefully and measure what changes.
 
-If you are considering an agent for your business in Doha or elsewhere in the GCC, a short call is usually enough to identify the right first use case. You can also read [where to start with WhatsApp automation](whatsapp-automation-start.html) or learn how I approach [AI consulting](../expertise/ai-consulting.html).
+If you are considering an agent for your business in Doha or elsewhere in the GCC, a short call is usually enough to identify the right first use case. You can also read [where to start with WhatsApp automation](whatsapp-automation-start.html) or learn how I approach [AI consulting](../expertise/ai-implementation.html).
