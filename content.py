@@ -188,6 +188,8 @@ INSIGHTS = [
 
 # Related services for internal linking (cross-category). Each service links to these four.
 RELATED = {
+    "process-optimization": ["business-process-automation", "ai-implementation", "system-study"],
+    "project-planning": ["rfp-advisory", "erp-implementation", "websites"],
     "system-study": ["process-optimization", "gap-analysis", "business-process-automation", "erp-implementation"],
     "gap-analysis": ["system-study", "rfp-advisory", "ai-implementation", "data-strategy"],
     "rfp-advisory": ["gap-analysis", "erp-implementation", "crm-implementation", "software-audits"],
@@ -526,6 +528,42 @@ EXPERTISE = [
     {"slug": "grow", "title": "Grow", "headline": "Build and scale on the right platforms",
      "tagline": "Choose, implement and grow the platforms that run and sell for your business, and get found online.",
      "groups": [_hub("tech-advisory", ["rfp-advisory"]),
+                _hub("digital-platforms", ["erp-implementation", "crm-implementation", "websites", "mobile-apps", "e-commerce"]),
+                _hub("search-strategy", ["seo", "aeo", "geo"])]},
+]
+AREAS = [_A[g["slug"]] for l1 in EXPERTISE for g in l1["groups"]]
+
+# ---- Dec 2026 refinement: Project Planning, Process Optimization and RFP Advisory become services under Business Analysis ----
+def _as_service(a):
+    return {"slug": a["slug"], "title": a["title"], "tagline": a["tagline"], "intro": " ".join(a["intro"]),
+            "signs": a["signs"], "get": a["get"], "approach": a["approach"], "faq": a["faq"]}
+_IT["project-planning"] = _as_service(_A.pop("project-planning"))
+_IT["process-optimization"] = _as_service(_A.pop("process-optimization"))
+_A["business-analysis"]["tagline"] = "Turn how your business works into clear requirements, better processes, sound vendor choices and realistic plans."
+_A["business-analysis"]["h1"] = "Business Analysis Consulting in Qatar"
+for _k, (_s, _r) in {
+    "business-analysis": (["erp-implementation", "ai-automation"], ["system-audits", "ai-automation", "digital-platforms"]),
+    "system-audits":     (["websites", "seo"], ["business-analysis", "tech-advisory", "digital-platforms"]),
+    "ai-automation":     (["process-optimization", "crm-implementation"], ["business-analysis", "data-bi", "digital-platforms"]),
+    "data-bi":           (["erp-implementation", "crm-implementation", "legacy-audits"], ["ai-automation", "business-analysis", "digital-platforms"]),
+    "tech-advisory":     (["rfp-advisory", "software-audits", "erp-implementation", "crm-implementation"], ["digital-platforms", "system-audits", "business-analysis"]),
+    "digital-platforms": (["rfp-advisory", "project-planning", "web-audits", "app-audits"], ["tech-advisory", "search-strategy", "business-analysis"]),
+    "search-strategy":   (["web-audits", "websites"], ["digital-platforms", "system-audits", "ai-automation"]),
+}.items():
+    _A[_k]["services"], _A[_k]["related"] = [x for x in _s if x != "ai-automation"], _r
+
+EXPERTISE = [
+    {"slug": "analyse", "title": "Analyse", "headline": "Understand before you spend",
+     "tagline": "See clearly how your business, processes and systems really run, then plan the right next step.",
+     "groups": [_hub("business-analysis", ["system-study", "gap-analysis", "process-optimization", "rfp-advisory", "project-planning"]),
+                _hub("system-audits", ["software-audits", "web-audits", "app-audits", "e-commerce-audits", "legacy-audits"])]},
+    {"slug": "automate", "title": "Automate", "headline": "Put AI and data to work",
+     "tagline": "Remove manual work and delays with AI, automation and live data, where they genuinely pay back.",
+     "groups": [_hub("ai-automation", ["ai-implementation", "ai-agents", "business-process-automation"]),
+                _hub("data-bi", ["bi-dashboards", "data-strategy"])]},
+    {"slug": "grow", "title": "Grow", "headline": "Build and scale on the right platforms",
+     "tagline": "Choose, implement and grow the platforms that run and sell for your business, and get found online.",
+     "groups": [_hub("tech-advisory", []),
                 _hub("digital-platforms", ["erp-implementation", "crm-implementation", "websites", "mobile-apps", "e-commerce"]),
                 _hub("search-strategy", ["seo", "aeo", "geo"])]},
 ]

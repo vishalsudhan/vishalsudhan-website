@@ -326,7 +326,18 @@ def svc_faq(it):
         (f"What do I get from {it['title']}?", "Typical deliverables include " + ", ".join(low(x) for x in it["get"][:-1]) + " and " + low(it["get"][-1]) + "."),
         (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
         ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
-    ]
+    ][:3] + it.get("faq", []) + [
+        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
+        ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
+    ] + (SCOPE_PHASING["faq"] if it["slug"] == "project-planning" else [])
+
+def scope_section(r):
+    sp = SCOPE_PHASING
+    sp_steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(sp["approach"]))
+    return f'''<section class="band" id="scope-phasing"><div class="wrap split">
+<div><h2>Scope phasing</h2><p class="big">{E(sp["tagline"])}</p>{"".join(f"<p>{E(p)}</p>" for p in sp["intro"])}</div>
+<div class="panel"><h3>What scope phasing gives you</h3><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in sp["get"])}</ul></div></div>
+<div class="wrap"><div class="sec-head mt"><h3>How I phase a project</h3></div><ol class="steps">{sp_steps}</ol></div></section>'''
 
 def l3_page(l1, g, it):
     def body(r):
@@ -338,7 +349,7 @@ def l3_page(l1, g, it):
         ctx += f'<div class="reading"><h3>Part of {E(g["title"])}</h3><p>{E(AINFO[g["slug"]]["tagline"])} <a href="{hub_url(r, g["slug"])}">Explore {E(g["title"])} {ARROW}</a></p></div>'
         reads = [a for a in ARTS if it["slug"] in a["services"]]
         reading = ('<div class="reading"><h3>Further reading</h3><ul>' + "".join(f'<li><a href="{r}insights/{a["slug"]}.html"><span class="tag">{E(a["topic"])}</span>{E(a["title"])}</a></li>' for a in reads) + "</ul></div>") if reads else ""
-        steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(AINFO[g["slug"]]["approach"]))
+        steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(it.get("approach") or AINFO[g["slug"]]["approach"]))
         return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise","expertise.html"),(g["title"],f'expertise/{g["slug"]}.html'),(it["title"],None)])}
 <p class="kicker">{E(g["title"])}</p><h1>{E(it["title"])}</h1><p class="lead">{E(it["tagline"])}</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic={it["slug"]}">Discuss {E(it["title"])}</a></div></div></section>
@@ -352,6 +363,7 @@ def l3_page(l1, g, it):
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
 
 <div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div></div></section>
+{scope_section(r) if it["slug"] == "project-planning" else ""}
 <section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related services</h2><p>Services that are often combined with {E(it["title"])}.</p></div><a class="link" href="{hub_url(r, g["slug"])}">All {E(g["title"])} {ARROW}</a></div><div class="cards4">{rel}</div></div></section>
 {cta(r, f"Talk about {it['title']}")}'''
     return body
@@ -394,14 +406,6 @@ def area_page(a):
         if cross:
             svc_block += f'<div class="others"><p class="hook-t">{"Often combined with" if kids else "Where this applies"}</p><div class="svc-links">' + "".join(f'<a href="{r}expertise/{s}.html">{E(info[s][1]["title"])} {ARROW}</a>' for s in cross) + "</div></div>"
         scope = ""
-        if a["slug"] == "project-planning":
-            sp = SCOPE_PHASING
-            sp_steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(sp["approach"]))
-            scope = f'''<section class="band" id="scope-phasing"><div class="wrap split">
-<div><h2>Scope phasing</h2><p class="big">{E(sp["tagline"])}</p>{"".join(f"<p>{E(p)}</p>" for p in sp["intro"])}</div>
-<div class="panel"><h3>What scope phasing gives you</h3><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in sp["get"])}</ul></div></div>
-<div class="wrap"><div class="sec-head mt"><h3>How I phase a project</h3></div><ol class="steps">{sp_steps}</ol>
-<div class="split svc-faq"><div><h2>Scope phasing: common questions</h2></div><div class="faqs">{faq_html(sp["faq"])}</div></div></div></section>'''
         rel_cards = "".join(f'<a class="card" href="{hub_url(r, x["slug"])}"><span class="tag">{E(GROUP_OF[x["slug"]]["title"])}</span><h3>{E(x["title"])}</h3><p>{E(x["tagline"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in rel)
         others = "".join(f'<a href="{hub_url(r, x["slug"])}">{E(x["title"])}</a>' for x in AREAS if x is not a)
         bk = f'{r}book-a-call.html?topic={a["slug"]}'
@@ -442,7 +446,7 @@ def hub(r):
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise",None)])}<p class="kicker">Expertise</p><h1>Digital Transformation Consulting</h1><p class="lead">{E(dt["tagline"])}</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div></div></section>
 <section class="band"><div class="wrap stages ov">
-<div class="st-left"><div><h2>Three stages, one direction</h2><p>Every engagement follows the V in my logo: analyse how your business really runs, automate what slows it down, then grow on platforms that fit. Each stage has three areas of expertise, with specific services underneath.</p></div>{MINI_V}</div>
+<div class="st-left"><div><h2>Three stages, one direction</h2><p>Every engagement follows the V in my logo: analyse how your business really runs, automate what slows it down, then grow on platforms that fit. Each stage has its own areas of expertise, with specific services underneath.</p></div>{MINI_V}</div>
 <div class="areas">{areas}</div></div></section>
 <section class="band dark"><div class="wrap split">
 <div><h2>What digital transformation means for your business</h2>{"".join(f'<p class="{"big" if i == 0 else ""}">{E(p)}</p>' for i, p in enumerate(dt["intro"]))}</div>
@@ -725,7 +729,7 @@ def build():
                "hasOfferCatalog": {"@type": "OfferCatalog", "name": a["title"], "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": it["title"], "url": abs_url(f'expertise/{it["slug"]}.html')}} for it in HUB[a["slug"]]["items"]]}}
         page(f'expertise/{a["slug"]}.html', f'{a["h1"]} | Vishal Sudhan', (a["tagline"] + " " + a["intro"][0])[:155].rsplit(" ", 1)[0] + "…",
              area_page(a), "expertise", prio="0.9", seo=(a["h1"], f'{a["title"]} for businesses in Qatar, the GCC and worldwide. {a["tagline"]} ' + AREAS_TXT),
-             ld=[svc, faq_ld(area_faq(a) + (SCOPE_PHASING["faq"] if a["slug"] == "project-planning" else [])), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (a["title"], f'expertise/{a["slug"]}.html')])])
+             ld=[svc, faq_ld(area_faq(a)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (a["title"], f'expertise/{a["slug"]}.html')])])
     for l1, g, it in all_items():
         n = svc_name(it)
         svc = {"@type": "Service", "name": n, "serviceType": it["title"], "description": it["intro"], "provider": P,
