@@ -214,7 +214,7 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie consent');
     const priv = (document.querySelector('a[href$="privacy.html"]') || {}).getAttribute ? document.querySelector('a[href$="privacy.html"]').getAttribute('href') : 'privacy.html';
-    banner.innerHTML = '<p>I use analytics cookies to understand which pages help visitors most. <a href="' + priv + '">Privacy</a></p><div class="cookie-b"><button type="button" class="btn btn-w" data-c="1">Accept</button><button type="button" class="btn btn-o" data-c="0">Decline</button></div>';
+    banner.innerHTML = '<p>This site uses Google Analytics cookies to understand which pages help visitors most. <a href="' + priv + '">Privacy</a></p><div class="cookie-b"><button type="button" class="btn btn-w" data-c="1">Allow analytics</button><button type="button" class="btn btn-o" data-c="0">Turn off</button></div>';
     banner.addEventListener('click', (e) => {
       const b = e.target.closest('[data-c]'); if (!b) return;
       if (b.dataset.c === '1') { put('granted'); load(); }
@@ -224,9 +224,8 @@
     document.body.appendChild(banner);
   };
 
-  const choice = get();
-  if (choice === 'granted') load();
-  else if (!choice) show();
+  // Analytics runs by default; visitors can opt out any time via the footer "Cookie settings" link.
+  if (get() !== 'denied') load();
 
   document.addEventListener('click', (e) => {
     const cs = e.target.closest('[data-cookie-settings]');
