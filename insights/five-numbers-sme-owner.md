@@ -4,7 +4,7 @@ seo_title: 5 Numbers Every SME Owner in Qatar Should Check Daily
 summary: You do not need a complex BI project to run a business in Qatar or the GCC on data. Start with five numbers, one simple dashboard and a daily habit.
 topic: Data & BI
 industries: Retail & E-commerce, Real Estate, Hospitality
-services: bi-dashboards, tech-advisory
+services: data-analytics-bi, tech-stack-advisory
 date: 2027-01-11
 ---
 
@@ -12,7 +12,7 @@ date: 2027-01-11
 
 Many SME owners in Qatar and the GCC only see their numbers at month end, when the accountant closes the books. By then, problems are weeks old. Others have dashboards full of charts that nobody looks at.
 
-The answer is not more data. It is the **right few numbers, every morning**, presented so clearly that a glance tells you whether today needs your attention. This is the starting point of any practical [BI dashboard](../expertise/automate/bi-dashboards.html).
+The answer is not more data. It is the **right few numbers, every morning**, presented so clearly that a glance tells you whether today needs your attention. This is the starting point of any practical [BI dashboard](../expertise/automate/data-analytics-bi.html).
 
 ## The five numbers
 
@@ -47,14 +47,14 @@ This depends on your business:
 
 1. **List where each number lives today.** Accounting software, ERP, POS, CRM, spreadsheets, WhatsApp.
 2. **Agree on one definition for each number.** Disagreements about what "a lead" means are common and must be settled first.
-3. **Automate the collection.** Use [workflow automation](../expertise/automate/business-process-automation.html) to connect the sources to a simple dashboard tool, or start with an automated daily summary sent to your WhatsApp or email.
+3. **Automate the collection.** Use [workflow automation](../expertise/automate/workflow-automation.html) to connect the sources to a simple dashboard tool, or start with an automated daily summary sent to your WhatsApp or email.
 4. **Make it a habit.** Review the five numbers at the same time each morning, and discuss them briefly with your managers once a week.
 
 > Start with what you can automate this month. A simple, reliable view beats a perfect dashboard that arrives next year.
 
 ## When to go further
 
-Once the daily habit is in place, you will naturally ask deeper questions: which products are most profitable, which channels bring the best customers, which branches need help. That is the right moment to invest in a fuller BI setup and a clear [data strategy](../expertise/automate/bi-dashboards.html), built on the definitions you have already agreed.
+Once the daily habit is in place, you will naturally ask deeper questions: which products are most profitable, which channels bring the best customers, which branches need help. That is the right moment to invest in a fuller BI setup and a clear [data strategy](../expertise/automate/data-analytics-bi.html), built on the definitions you have already agreed.
 
 ## The takeaway
 

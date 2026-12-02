@@ -14,6 +14,10 @@ def logo_svg(h=34):
 ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
+# Previous service slugs (Dec 2026 rename) -> current slugs
+RENAMED = {"gap-analysis": "requirement-analysis", "mvp-phasing-strategy": "mvp-strategy", "tech-advisory": "tech-stack-advisory", "ux-audits": "ui-ux-audits",
+           "business-process-automation": "workflow-automation", "bi-dashboards": "data-analytics-bi", "ai-search-visibility": "ai-search-seo"}
+
 def sp(slug):
     """Path of a service page: expertise/<group>/<service>.html"""
     return f'expertise/{PAGE[slug]["pillar"]}/{slug}.html'
@@ -228,7 +232,7 @@ def home(r):
     for i, pl in enumerate(PILLARS):
         groups = " · ".join(f'<a href="{r}{sp(x["slug"])}">{E(x["title"])}</a>' for x in pl["items"])
         stages_html += f'''<li><span class="st-num">{i+1}</span><div><p class="st-k">{E(pl["title"])} · {E(pl["sub"])}</p><h3><a href="{grp_url(r, pl)}">{E(pl["headline"])}</a></h3><p>{E(pl["tagline"])}</p><p class="st-g">{groups}</p><a class="link" href="{grp_url(r, pl)}">Explore {E(pl["title"])} {ARROW}</a></div></li>'''
-    featured = ["ai-agents", "gap-analysis", "ux-audits", "ai-search-visibility"]
+    featured = ["ai-agents", "requirement-analysis", "ui-ux-audits", "ai-search-seo"]
     feat = "".join(f'''<a class="card" href="{r}{sp(s)}"><span class="tag">{E(PILLAR[PAGE[s]["pillar"]]["title"])}</span><h3>{E(PAGE[s]["title"])}</h3><p>{E(PAGE[s]["desc"])}</p><span class="more">Learn more {ARROW}</span></a>''' for s in featured)
 
     return f'''
@@ -668,9 +672,9 @@ def build():
     web = {"@type": "WebSite", "@id": U + "/#website", "url": U + "/", "name": SITE["name"], "publisher": P, "inLanguage": "en"}
     home_t = "AI & Digital Transformation Consultant in Doha, Qatar | Vishal Sudhan"
     page("index.html", home_t, "AI-first digital transformation consultant in Doha, Qatar. System studies, software audits, AI agents, automation, BI dashboards, ERP, CRM and websites.",
-         home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, business process automation, BI dashboards, ERP and CRM implementation, and SEO and AI search visibility. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-c.jpg")
-    page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: gap analysis, MVP phasing, tech advisory, UX audits, AI agents, process automation, BI dashboards, AI search visibility, CRO and go-to-market.",
-         hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: requirement gap analysis, MVP phasing, tech stack advisory, UX audits, autonomous AI agents, business process automation, BI dashboards, AI search visibility, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
+         home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, workflow automation, BI dashboards, ERP and CRM implementation, and AI search and SEO. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-c.jpg")
+    page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, CRO and go-to-market.",
+         hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
          ld=[faq_ld(EXPERTISE_FAQ + DT_OVERVIEW["faq"]), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": x["title"], "url": abs_url(sp(x["slug"]))} for i, x in enumerate(PAGES)]}, crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html")])], prio="0.9")
     for pl in PILLARS:
         pp = PILLAR_PAGES[pl["slug"]]
@@ -718,7 +722,7 @@ def build():
         m = re.match(r"^/expertise\.html#(analyze|automate|grow)$", t)
         if m: return f"/expertise/{m.group(1)}.html"
         return t
-    _rd = [("/virtual-cdo.html", "/fractional-cdo.html")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES]
+    _rd = [("/virtual-cdo.html", "/fractional-cdo.html")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
     open(os.path.join(OUT, "_redirects"), "w").write("".join(f"{a} {t} 301\n" + (f"{a[:-5]} {t} 301\n" if a.endswith(".html") else "") for a, t in _rd))
     # robots, sitemap, llms
     open(os.path.join(OUT, "robots.txt"), "w").write(

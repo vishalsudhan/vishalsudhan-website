@@ -62,10 +62,10 @@
       if (n) {
         const top = Object.entries(k).sort((a, b) => b[1] - a[1])[0][0];
         const map = {
-          a: ['Start with Autonomous AI Agents', 'Customer conversations are your biggest opportunity. A voice or WhatsApp AI agent on your busiest channel should show results fastest.'],
-          s: ['Start with Business Process Automation', 'Manual hand-offs are slowing you down. Map and fix the process, then automate it.'],
-          d: ['Start with BI Dashboards', 'Leadership needs live numbers. Connect your data into one dashboard before larger changes.'],
-          g: ['Start with a UX Audit and AI Search Visibility', 'Your digital presence is not converting. Fix the website experience and your visibility on Google and AI assistants first.']
+          a: ['Start with AI Agents', 'Customer conversations are your biggest opportunity. A voice or WhatsApp AI agent on your busiest channel should show results fastest.'],
+          s: ['Start with Workflow Automation', 'Manual hand-offs are slowing you down. Map and fix the process, then automate it.'],
+          d: ['Start with Data Analytics & BI', 'Leadership needs live numbers. Connect your data into one dashboard before larger changes.'],
+          g: ['Start with a UI/UX Audit and AI Search & SEO', 'Your digital presence is not converting. Fix the website experience and your visibility on Google and AI assistants first.']
         };
         [title, text] = map[top];
         if (n >= 6) text += ' With this many areas affected, a Fractional CDO roadmap may give the best return.';

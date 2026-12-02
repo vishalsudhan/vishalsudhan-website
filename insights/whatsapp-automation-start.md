@@ -3,7 +3,7 @@ title: "WhatsApp automation in Qatar: where to start and what to avoid"
 summary: WhatsApp is the main customer channel for many businesses in Qatar and the GCC. Here is how to automate it sensibly, from quick replies to the WhatsApp Business API and AI agents.
 topic: Marketing
 industries: Retail & E-commerce, Real Estate, Healthcare
-services: business-process-automation, ai-agents, tech-advisory
+services: workflow-automation, ai-agents, tech-stack-advisory
 date: 2026-11-30
 ---
 
@@ -11,7 +11,7 @@ date: 2026-11-30
 
 For many businesses in Doha, across Qatar and the GCC, WhatsApp receives more customer messages than email and the website combined. Yet it is often run from one or two staff phones, with no shared view, no tracking and replies that depend on who is free.
 
-[Workflow automation](../expertise/automate/business-process-automation.html) can fix this, but only if it is introduced in the right order.
+[Workflow automation](../expertise/automate/workflow-automation.html) can fix this, but only if it is introduced in the right order.
 
 ## Three levels of WhatsApp automation
 
@@ -45,7 +45,7 @@ Once you know which questions come up most, an [AI agent](../expertise/automate/
 - **Bots with no way out.** Always give customers an easy route to a person.
 - **Generic templates.** Messages should sound like your business, in the language your customer uses, which in Qatar often means Arabic and English versions of every template.
 - **Losing history.** Make sure conversations are stored and searchable, not trapped on one phone.
-- **Automating a broken process.** If nobody owns follow-up today, automation will only make the gaps faster. [Optimise the process](../expertise/automate/business-process-automation.html) first.
+- **Automating a broken process.** If nobody owns follow-up today, automation will only make the gaps faster. [Optimise the process](../expertise/automate/workflow-automation.html) first.
 
 > The aim is not fewer conversations. It is faster, more consistent conversations that your team can see and manage.
 

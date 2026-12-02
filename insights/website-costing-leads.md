@@ -3,7 +3,7 @@ title: Seven signs your website is costing you leads in Qatar
 summary: Your website may look fine and still be quietly losing enquiries from customers in Qatar and the GCC. Here are seven warning signs and what to do about each one.
 topic: Systems & Audits
 industries: Retail & E-commerce, Real Estate, All industries
-services: ux-audits, ai-search-visibility
+services: ui-ux-audits, ai-search-seo
 date: 2026-11-30
 ---
 
@@ -11,7 +11,7 @@ date: 2026-11-30
 
 Many business owners judge their website by how it looks. Customers judge it by how quickly it answers their question and how easily they can get in touch. A site can win design praise and still lose leads every day.
 
-These seven signs come up again and again in [website audits](../expertise/analyze/ux-audits.html) for businesses in Qatar and the GCC. If several apply to you, it is worth a closer look.
+These seven signs come up again and again in [website audits](../expertise/analyze/ui-ux-audits.html) for businesses in Qatar and the GCC. If several apply to you, it is worth a closer look.
 
 ## 1. Visitors cannot tell what you do within five seconds
 
@@ -41,7 +41,7 @@ Ask your team where website enquiries go. If the answer is "an inbox someone che
 
 If customers search for your service in Doha or elsewhere in Qatar and you do not appear, or AI assistants recommend your competitors, your website is not doing its job as a discovery channel.
 
-**Fix:** Start with the basics: page titles, descriptions, Google Business Profile, and clear service pages that answer common questions. A combined [search strategy](../expertise/grow/ai-search-visibility.html) covering [SEO](../expertise/grow/ai-search-visibility.html) and [GEO](geo-explained.html) takes it further.
+**Fix:** Start with the basics: page titles, descriptions, Google Business Profile, and clear service pages that answer common questions. A combined [search strategy](../expertise/grow/ai-search-seo.html) covering [SEO](../expertise/grow/ai-search-seo.html) and [GEO](geo-explained.html) takes it further.
 
 ## 6. Content is out of date
 
@@ -59,4 +59,4 @@ Without analytics and conversion tracking, you cannot tell which pages work, whe
 
 > If three or more of these signs apply, a structured web audit will usually pay for itself quickly, because it shows exactly where enquiries are being lost.
 
-A good audit covers user experience, speed, mobile behaviour, search and AI visibility, lead capture and tracking, and ends with a prioritised list of fixes, from quick wins to larger improvements. A [UX audit](../expertise/analyze/ux-audits.html) finds the friction, and [conversion rate optimization](../expertise/grow/conversion-rate-optimization.html) then tests the fixes against real enquiries and sales.
+A good audit covers user experience, speed, mobile behaviour, search and AI visibility, lead capture and tracking, and ends with a prioritised list of fixes, from quick wins to larger improvements. A [UX audit](../expertise/analyze/ui-ux-audits.html) finds the friction, and [conversion rate optimization](../expertise/grow/conversion-rate-optimization.html) then tests the fixes against real enquiries and sales.

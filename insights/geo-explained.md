@@ -3,7 +3,7 @@ title: "GEO explained: getting your Qatar business into AI answers"
 summary: Generative engine optimisation is about being mentioned and described correctly by ChatGPT, Gemini and other AI assistants. Here is what it is and how businesses in Qatar and the GCC can start.
 topic: SEO & AI Search
 industries: Hospitality, Healthcare, All industries
-services: ai-search-visibility, ux-audits
+services: ai-search-seo, ui-ux-audits
 date: 2026-12-14
 ---
 
@@ -11,17 +11,17 @@ date: 2026-12-14
 
 People increasingly ask AI assistants questions they used to type into Google: "best dental clinic in Doha", "which exchange house in Qatar has good rates", "a florist that delivers today in West Bay", "an ERP consultant in Riyadh". The assistant replies with a short answer and a handful of names.
 
-If your business is not among those names, or is described incorrectly, you have lost the customer before they ever saw your website. **[Generative engine optimisation (GEO)](../expertise/grow/ai-search-visibility.html)** is the practice of improving how AI systems understand, describe and recommend your business.
+If your business is not among those names, or is described incorrectly, you have lost the customer before they ever saw your website. **[Generative engine optimisation (GEO)](../expertise/grow/ai-search-seo.html)** is the practice of improving how AI systems understand, describe and recommend your business.
 
 ## How GEO relates to SEO and AEO
 
 | Approach | Goal |
 |---|---|
-| [SEO](../expertise/grow/ai-search-visibility.html) | Rank well in search engine results |
-| [AEO (answer engine optimisation)](../expertise/grow/ai-search-visibility.html) | Be quoted directly as the answer to a question, for example in featured snippets or voice search |
+| [SEO](../expertise/grow/ai-search-seo.html) | Rank well in search engine results |
+| [AEO (answer engine optimisation)](../expertise/grow/ai-search-seo.html) | Be quoted directly as the answer to a question, for example in featured snippets or voice search |
 | GEO | Be mentioned, described accurately and recommended in AI-generated answers |
 
-The three overlap, which is why a single [search strategy](../expertise/grow/ai-search-visibility.html) should cover all of them. Strong SEO foundations help with GEO, but GEO adds new priorities around clarity, consistency and reputation across the web.
+The three overlap, which is why a single [search strategy](../expertise/grow/ai-search-seo.html) should cover all of them. Strong SEO foundations help with GEO, but GEO adds new priorities around clarity, consistency and reputation across the web.
 
 ## What AI assistants pay attention to
 
@@ -64,4 +64,4 @@ There is no single GEO ranking. Track it in simple ways: repeat your AI checks m
 
 ## Where to begin
 
-For most businesses in Qatar and the GCC, the quickest wins come from fixing website clarity, structured data and listing consistency. A [web audit](../expertise/analyze/ux-audits.html) shows where to start. These help traditional search too, so the effort pays off twice.
+For most businesses in Qatar and the GCC, the quickest wins come from fixing website clarity, structured data and listing consistency. A [web audit](../expertise/analyze/ui-ux-audits.html) shows where to start. These help traditional search too, so the effort pays off twice.

@@ -10,21 +10,21 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 
 ### [Analyze](https://vishalsudhan.com/expertise/analyze) (Audit, Scope & Architect)
 
-- [Requirement Gap Analysis](https://vishalsudhan.com/expertise/analyze/gap-analysis): Find the missing requirements, conflicting assumptions and hidden risks in your project before a single line of code is written.
-- [MVP Phasing Strategy](https://vishalsudhan.com/expertise/analyze/mvp-phasing-strategy): Turn a long feature wish-list into a lean first release that launches sooner, costs less and proves value before you invest further.
-- [Tech Stack & Architecture Advisory](https://vishalsudhan.com/expertise/analyze/tech-advisory): Choose technologies that fit your business today and scale with it tomorrow, with a clear blueprint your developers can build on.
-- [UX Audits](https://vishalsudhan.com/expertise/analyze/ux-audits): Find exactly where visitors and customers get stuck on your website or app, and what to fix first to win more enquiries and sales.
+- [Requirement Analysis](https://vishalsudhan.com/expertise/analyze/requirement-analysis): Find the missing requirements, conflicting assumptions and hidden risks in your project before a single line of code is written.
+- [MVP Strategy](https://vishalsudhan.com/expertise/analyze/mvp-strategy): Turn a long feature wish-list into a lean first release that launches sooner, costs less and proves value before you invest further.
+- [Tech Stack Advisory](https://vishalsudhan.com/expertise/analyze/tech-stack-advisory): Choose technologies that fit your business today and scale with it tomorrow, with a clear blueprint your developers can build on.
+- [UI/UX Audits](https://vishalsudhan.com/expertise/analyze/ui-ux-audits): Find exactly where visitors and customers get stuck on your website or app, and what to fix first to win more enquiries and sales.
 
 ### [Automate](https://vishalsudhan.com/expertise/automate) (AI, Workflows & Data)
 
-- [Autonomous AI Agents](https://vishalsudhan.com/expertise/automate/ai-agents): AI agents that answer calls and WhatsApp messages around the clock, qualify leads, book appointments and handle routine operations, in English and Arabic.
-- [Business Process Automation](https://vishalsudhan.com/expertise/automate/business-process-automation): Remove manual hand-offs, copy-paste and chasing from daily operations, so work flows between people and systems on its own.
-- [Data Analytics & BI Dashboards](https://vishalsudhan.com/expertise/automate/bi-dashboards): Live dashboards and automated KPI reports that show leadership exactly how the business is performing, without anyone building spreadsheets.
+- [AI Agents](https://vishalsudhan.com/expertise/automate/ai-agents): AI agents that answer calls and WhatsApp messages around the clock, qualify leads, book appointments and handle routine operations, in English and Arabic.
+- [Workflow Automation](https://vishalsudhan.com/expertise/automate/workflow-automation): Remove manual hand-offs, copy-paste and chasing from daily operations, so work flows between people and systems on its own.
+- [Data Analytics & BI](https://vishalsudhan.com/expertise/automate/data-analytics-bi): Live dashboards and automated KPI reports that show leadership exactly how the business is performing, without anyone building spreadsheets.
 
 ### [Grow](https://vishalsudhan.com/expertise/grow) (Search, Conversion & Scale)
 
-- [AI Search Visibility (SEO / AEO / GEO)](https://vishalsudhan.com/expertise/grow/ai-search-visibility): Be the business customers find on Google, and the one ChatGPT, Gemini and Perplexity recommend when they ask for a provider like you.
-- [Conversion Rate Optimization (CRO)](https://vishalsudhan.com/expertise/grow/conversion-rate-optimization): Turn more of the visitors and leads you already have into enquiries, bookings and closed sales, before spending more on traffic.
+- [AI Search & SEO](https://vishalsudhan.com/expertise/grow/ai-search-seo): Be the business customers find on Google, and the one ChatGPT, Gemini and Perplexity recommend when they ask for a provider like you.
+- [Conversion Rate Optimization](https://vishalsudhan.com/expertise/grow/conversion-rate-optimization): Turn more of the visitors and leads you already have into enquiries, bookings and closed sales, before spending more on traffic.
 - [Go-To-Market Strategy](https://vishalsudhan.com/expertise/grow/go-to-market-strategy): A clear plan for launching a new product, service or market: who to target, what to say, which channels to use and how to measure traction.
 
 ## Other pages
