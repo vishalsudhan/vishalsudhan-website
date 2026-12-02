@@ -15,7 +15,7 @@ Two years ago, an "AI phone agent" usually meant a frustrating menu that asked y
 
 For businesses in Doha, across Qatar and in the wider GCC, from Riyadh to Dubai, this matters for a simple reason: customers here still prefer to **call or WhatsApp** rather than fill in a web form. Clinics, exchange houses, car rental companies, florists and property managers in Qatar all receive a steady stream of calls and messages, many outside office hours, and many asking the same questions.
 
-An [AI calling and WhatsApp agent](../expertise/ai-agents.html) will not replace your team. Used well, it takes the repetitive first layer of conversations off their plate, so they can focus on the customers who need a person.
+An [AI calling and WhatsApp agent](../expertise/automate/ai-agents.html) will not replace your team. Used well, it takes the repetitive first layer of conversations off their plate, so they can focus on the customers who need a person.
 
 ## What an AI agent does well
 
@@ -33,7 +33,7 @@ Connected to your calendar or booking system, an agent can offer available slots
 
 ### Following up
 
-Agents can make outbound calls or send WhatsApp messages: reminders, renewal notices, feedback requests, abandoned enquiries. These are the tasks that matter but are usually the first to slip when the team is busy, and they are a natural fit for [workflow automation](../expertise/business-process-automation.html).
+Agents can make outbound calls or send WhatsApp messages: reminders, renewal notices, feedback requests, abandoned enquiries. These are the tasks that matter but are usually the first to slip when the team is busy, and they are a natural fit for [workflow automation](../expertise/automate/business-process-automation.html).
 
 ## Where AI agents fall short
 
@@ -42,7 +42,7 @@ Being honest about limits is what separates a successful rollout from an expensi
 - **Complex judgement calls.** Complaints, unusual requests, negotiations and anything with legal or medical consequences should go to a person.
 - **Missing information.** An agent is only as good as the knowledge you give it. If your prices, policies or stock change daily and nobody updates the agent, it will give wrong answers.
 - **Strong emotion.** An upset customer usually wants to be heard by a human. A good agent recognises this and hands over quickly.
-- **Unclear processes.** If your own team handles the same request three different ways, the agent cannot magically pick the right one. [Fix the process first](../expertise/business-process-automation.html).
+- **Unclear processes.** If your own team handles the same request three different ways, the agent cannot magically pick the right one. [Fix the process first](../expertise/automate/business-process-automation.html).
 
 > A useful rule: let the agent handle the first two minutes of a conversation, and design a smooth handover for everything after that.
 
@@ -70,6 +70,6 @@ Customers in Qatar and the GCC often switch languages in a single sentence, and 
 
 ## The bottom line
 
-An AI agent is one of the fastest ways for a business in Qatar or the GCC to see a visible return from [AI automation](../expertise/ai-agents.html), because it works on a problem every owner already feels: conversations that are missed, delayed or repeated. Start narrow, design the handover carefully and measure what changes.
+An AI agent is one of the fastest ways for a business in Qatar or the GCC to see a visible return from [AI automation](../expertise/automate/ai-agents.html), because it works on a problem every owner already feels: conversations that are missed, delayed or repeated. Start narrow, design the handover carefully and measure what changes.
 
-If you are considering an agent for your business in Doha or elsewhere in the GCC, a short call is usually enough to identify the right first use case. You can also read [where to start with WhatsApp automation](whatsapp-automation-start.html) or learn how I approach [AI agents](../expertise/ai-agents.html).
+If you are considering an agent for your business in Doha or elsewhere in the GCC, a short call is usually enough to identify the right first use case. You can also read [where to start with WhatsApp automation](whatsapp-automation-start.html) or learn how I approach [AI agents](../expertise/automate/ai-agents.html).

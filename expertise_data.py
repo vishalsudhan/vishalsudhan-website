@@ -386,3 +386,100 @@ SKILL_LINKS = {"Digital Transformation": "expertise.html", "Tech Advisory": "exp
                "Project Planning": "expertise/mvp-phasing-strategy.html", "System Audits": "expertise/ux-audits.html",
                "Process Optimization": "expertise/business-process-automation.html", "AI Automation": "expertise/ai-agents.html",
                "Search Strategy": "expertise/ai-search-visibility.html"}
+
+
+# ---------------------------------------------------------------------------
+# Group (pillar) landing pages: /expertise/analyze, /expertise/automate, /expertise/grow
+# ---------------------------------------------------------------------------
+PILLAR_PAGES = {
+    "analyze": {
+        "h1": "Analyze: Audit, Scope & Architect",
+        "seo_title": "Analyze: Requirement Analysis, MVP Scoping & Tech Advisory | Vishal Sudhan",
+        "meta": "Get the plan right before you build: requirement gap analysis, MVP phasing, tech stack and architecture advice, and UX audits for businesses in Qatar, the GCC and worldwide.",
+        "intro": [
+            "Most technology projects that go over budget were in trouble before any code was written. Requirements were vague, the first release tried to do everything, or the platform was chosen because a vendor recommended it rather than because it fit.",
+            "Analyze is the stage where those risks are found and removed. I review what you want to build or fix, compare it with how your business really works, and turn it into a clear scope, a phased plan and a technology choice you can defend to your board.",
+            "The output is practical: documents your team and any vendor can work from, so quotes become comparable and delivery starts on solid ground.",
+        ],
+        "when": [
+            "You are about to sign a software, app or platform contract",
+            "Vendor quotes for the same project differ wildly",
+            "Your feature list keeps growing and the launch keeps slipping",
+            "You are unsure which technology or platform to commit to",
+            "Your website or app gets traffic but people drop off",
+        ],
+        "outcomes": [
+            "A scope everyone agrees on, with gaps and risks listed",
+            "A first release that is small enough to launch quickly",
+            "A technology choice that fits your budget and growth",
+            "A prioritised list of fixes for your website or app",
+        ],
+        "next": ("automate", "With a sound plan in place, the next step is often to automate the work and conversations that slow your team down."),
+        "faq": [
+            ("Why should I pay for analysis before development?", "A few days of analysis usually costs far less than one change request in the middle of a build. It also gives you a scope that several vendors can quote against fairly, so you compare like with like."),
+            ("How long does the Analyze stage take?", "Most engagements take one to four weeks, depending on the size of the project and how many people need to be interviewed. You get findings at the end of each week, not only at the end."),
+            ("Do you also build the solution?", "The analysis is independent. If you want help with delivery, my usual partner is WebCastle, but you are free to take the documents to any vendor you prefer."),
+            ("Which service in this stage should I start with?", "If you have a project in mind, start with requirement gap analysis. If it is already defined but too big, start with MVP phasing. If you are choosing between platforms, start with tech advisory. If you have a live website or app that underperforms, start with a UX audit."),
+        ],
+    },
+    "automate": {
+        "h1": "Automate: AI, Workflows & Data",
+        "seo_title": "Automate: AI Agents, Process Automation & BI Dashboards | Vishal Sudhan",
+        "meta": "Put AI, automation and data to work: voice and WhatsApp AI agents, business process automation and BI dashboards for businesses in Qatar, the GCC and worldwide.",
+        "intro": [
+            "In many growing businesses, skilled people spend hours each day answering the same questions, re-typing data between systems and building reports by hand. Customers wait, mistakes creep in and managers decide without current numbers.",
+            "Automate is the stage where that work is handed to systems. AI agents answer calls and WhatsApp messages and capture leads, workflows move information between your tools without copy and paste, and dashboards show leadership how the business is performing as it happens.",
+            "I start with the tasks that cost you the most time or revenue, prove the result with a focused pilot, and only then expand. Your team stays in control, and every automation has a person to hand over to.",
+        ],
+        "when": [
+            "Calls and WhatsApp messages go unanswered after hours",
+            "Your team answers the same questions all day",
+            "Staff re-type data between systems or spreadsheets",
+            "Approvals and hand-offs regularly delay work",
+            "Managers cannot see live sales or operations numbers",
+        ],
+        "outcomes": [
+            "Every enquiry answered and logged, day or night",
+            "Hours of manual work removed from each week",
+            "Fewer errors from re-keying and chasing",
+            "Live KPIs leadership can act on without waiting for reports",
+        ],
+        "next": ("grow", "Once operations run smoothly, the next step is to grow: bring in more of the right customers and convert more of the ones you already reach."),
+        "faq": [
+            ("Is AI automation suitable for a small or mid-sized business?", "Yes. The best starting points are usually small and specific, such as answering common WhatsApp questions or sending a daily sales summary. These pay back quickly and do not need a large IT team."),
+            ("Will automation replace my staff?", "The aim is to remove repetitive work, not people. Teams usually move to higher-value tasks such as closing sales, serving key customers and solving problems that need judgement."),
+            ("Do the AI agents work in Arabic?", "Yes. Voice and WhatsApp agents can be set up in English and Arabic, with escalation to a person whenever a conversation needs one."),
+            ("Which service in this stage should I start with?", "If customers are waiting for replies, start with AI agents. If your team loses time to manual steps, start with process automation. If leadership lacks visibility, start with BI dashboards."),
+        ],
+    },
+    "grow": {
+        "h1": "Grow: Search, Conversion & Scale",
+        "seo_title": "Grow: AI Search Visibility, CRO & Go-To-Market Strategy | Vishal Sudhan",
+        "meta": "Get found, convert and scale: SEO, AEO and GEO for Google and AI assistants, conversion rate optimization and go-to-market strategy for businesses in Qatar, the GCC and worldwide.",
+        "intro": [
+            "Buyers now find providers in two places: Google results and AI assistants such as ChatGPT, Gemini and Perplexity. If your business is missing from either, competitors win enquiries you never knew about. And even good traffic is wasted if your website or sales process loses people along the way.",
+            "Grow is the stage where your digital presence starts producing revenue. I make your business visible in search and AI answers, find and fix the leaks between first visit and closed sale, and plan launches for new products or markets so spend goes where it earns a return.",
+            "Every recommendation is tied to a number we agree up front, such as qualified enquiries, cost per lead or conversion rate, so you can see what is working.",
+        ],
+        "when": [
+            "Competitors appear in Google and AI answers and you do not",
+            "Your website gets visitors but few enquiries",
+            "Ad spend is rising but sales are not",
+            "You are launching a new product, service or market",
+            "You cannot tell which channels actually bring customers",
+        ],
+        "outcomes": [
+            "Visibility for the searches and questions your buyers use",
+            "More enquiries from the traffic you already have",
+            "A launch plan with clear channels, budget and targets",
+            "Reporting that shows which activity brings revenue",
+        ],
+        "next": ("analyze", "Planning a new build or a larger change to support growth? Start with the Analyze stage to scope it properly first."),
+        "faq": [
+            ("What is the difference between SEO, AEO and GEO?", "SEO helps you rank in search engines such as Google. AEO (answer engine optimisation) helps your content become the direct answer to a question. GEO (generative engine optimisation) helps AI assistants such as ChatGPT and Gemini understand and recommend your business."),
+            ("How soon will I see results?", "Conversion fixes can show results within weeks. Search and AI visibility usually take three to six months to build, depending on competition and the starting point of your website."),
+            ("Can you guarantee a number one ranking?", "No one can honestly guarantee a ranking. What I can do is fix the issues that hold you back, build the right content and measure progress against agreed targets."),
+            ("Which service in this stage should I start with?", "If people cannot find you, start with AI search visibility. If they find you but do not enquire, start with conversion rate optimization. If you are launching something new, start with go-to-market strategy."),
+        ],
+    },
+}

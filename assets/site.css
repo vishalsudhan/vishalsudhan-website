@@ -683,3 +683,23 @@ a.exp-btn{text-decoration:none}
 .pl-head .pl-hl{font-size:22px;font-weight:600;margin:0 0 8px}
 .pl-head p{margin:0}
 @media (max-width:860px){.pl-ov,.pl-head{grid-template-columns:minmax(0,1fr)}.pl-head{gap:12px}}
+/* Expertise hub rows: group box + its services */
+.pl-rows{display:flex;flex-direction:column;gap:24px}
+.pl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0;border:1px solid #e3e3e3;border-radius:6px;overflow:hidden;scroll-margin-top:90px}
+.pl-row .pl-box{border:0;border-radius:0;background:var(--ink,#111);color:#fff;padding:40px}
+.pl-row .pl-box:hover{transform:none;background:#000}
+.pl-row .pl-box .pl-sub{color:rgba(255,255,255,.65);margin:0 0 8px}
+.pl-row .pl-box h3{font-size:44px;margin:0 0 16px}
+.pl-row .pl-box .pl-hl{font-size:19px;font-weight:600;margin:0 0 8px}
+.pl-row .pl-box p{color:rgba(255,255,255,.8)}
+.pl-row .pl-box .more{margin-top:auto;padding-top:20px;color:#fff;font-weight:600}
+.pl-list{list-style:none;margin:0;padding:12px 32px;display:flex;flex-direction:column;justify-content:center}
+.pl-list li+li{border-top:1px solid #eee}
+.pl-list a{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;padding:18px 0;text-decoration:none;color:inherit}
+.pl-list b{font-size:18px;font-weight:600}
+.pl-list span{grid-column:1;color:#666;font-size:15px;margin-top:4px}
+.pl-list a svg,.pl-list a .arr{grid-column:2;grid-row:1/span 2}
+.pl-list a:hover b{text-decoration:underline;text-underline-offset:3px}
+.pl-svc .card .c-desc{font-weight:600;color:var(--ink,#111)}
+.cards4.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.pl-row{grid-template-columns:minmax(0,1fr)}.pl-row .pl-box{padding:28px}.pl-row .pl-box h3{font-size:36px}.pl-list{padding:4px 24px}.cards4.c2{grid-template-columns:minmax(0,1fr)}}
