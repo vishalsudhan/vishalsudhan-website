@@ -665,3 +665,21 @@ button[disabled]{opacity:.6;cursor:wait}
 .rc-form{margin-top:28px;padding-top:24px;border-top:1px solid rgba(0,0,0,.12)}
 .rc-form h3{margin:0 0 6px}
 .rc-done{margin-top:24px}
+/* Expertise page: three area boxes + one section per area */
+a.exp-btn{text-decoration:none}
+.mm-link{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.pl-ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pl-box{display:flex;flex-direction:column;padding:32px;border:1px solid #e3e3e3;border-radius:6px;text-decoration:none;color:inherit;background:#fff;transition:border-color .2s,transform .2s}
+.pl-box:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pl-box h3{font-family:var(--disp);font-size:34px;line-height:1.1;margin:0}
+.pl-box .pl-sub{color:#666;margin:6px 0 16px;font-weight:500}
+.pl-box ul{list-style:none;margin:16px 0 24px;padding:0;border-top:1px solid #eee}
+.pl-box li{padding:10px 0;border-bottom:1px solid #eee;font-weight:500}
+.pl-box .more{margin-top:auto}
+.pl-sec{scroll-margin-top:76px}
+.pl-sec.alt{background:#f4f4f2}
+.pl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:end;margin-bottom:36px}
+.pl-head h2{font-size:clamp(40px,5vw,64px);margin:4px 0 0}
+.pl-head .pl-hl{font-size:22px;font-weight:600;margin:0 0 8px}
+.pl-head p{margin:0}
+@media (max-width:860px){.pl-ov,.pl-head{grid-template-columns:minmax(0,1fr)}.pl-head{gap:12px}}

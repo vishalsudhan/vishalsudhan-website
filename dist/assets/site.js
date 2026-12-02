@@ -9,7 +9,7 @@
   if (btn && mega) {
     let t, hov = 0;
     const set = (o) => { mega.hidden = !o; btn.setAttribute('aria-expanded', String(o)); };
-    btn.addEventListener('click', (e) => { e.stopPropagation(); if (Date.now() - hov < 500) set(true); else set(mega.hidden); });
+    btn.addEventListener('focus', () => set(true));
     const enter = () => { clearTimeout(t); if (matchMedia('(hover: hover)').matches) { if (mega.hidden) hov = Date.now(); set(true); } };
     const leave = () => { t = setTimeout(() => set(false), 180); };
     [btn, mega].forEach((el) => { el.addEventListener('mouseenter', enter); el.addEventListener('mouseleave', leave); });

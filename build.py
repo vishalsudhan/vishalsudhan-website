@@ -41,7 +41,7 @@ def header(r, active):
 <div class="hd-in">
 <a class="brand" href="{r}index.html">{logo_svg(36)}</a>
 <nav class="nav" aria-label="Main">
-<button class="exp-btn{" on" if active.startswith("expertise") else ""}" aria-expanded="false" aria-controls="mega">Expertise{CHEV}</button>
+<a class="exp-btn{" on" if active.startswith("expertise") else ""}" href="{r}expertise.html" aria-expanded="false" aria-controls="mega"{' aria-current="page"' if active == "expertise" else ""}>Expertise{CHEV}</a>
 {nav}
 </nav>
 <a class="btn btn-w hd-cta" href="{r}book-a-call.html">Book a Call</a>
@@ -49,7 +49,7 @@ def header(r, active):
 </div>
 <div class="mega" id="mega" hidden><div class="mega-in">{mega(r)}</div></div>
 <div class="mmenu" id="mmenu" hidden>
-<p class="mm-label">Expertise</p>{mobile_menu(r)}
+<a class="mm-label mm-link" href="{r}expertise.html">Expertise {ARROW}</a>{mobile_menu(r)}
 <div class="mm-nav">{mnav}</div>
 <a class="btn btn-w mm-cta" href="{r}book-a-call.html">Book a Call</a>
 </div>
@@ -349,18 +349,19 @@ def fill(t):
 
 def hub(r):
     dt = DT_OVERVIEW
-    areas = ""
+    boxes = "".join(f'''<a class="pl-box" href="#{pl["slug"]}"><h3>{E(pl["title"])}</h3><p class="pl-sub">{E(pl["sub"])}</p><p>{E(pl["tagline"])}</p><ul>{"".join(f"<li>{E(x['title'])}</li>" for x in pl["items"])}</ul><span class="more">See {E(pl["title"])} services {ARROW}</span></a>''' for pl in PILLARS)
+    secs = ""
     for i, pl in enumerate(PILLARS):
         cards = "".join(f'<a class="card" href="{r}expertise/{x["slug"]}.html"><h3>{E(x["title"])}</h3><p>{E(x["desc"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in pl["items"])
-        areas += f'''<article class="area" id="{pl["slug"]}"><div class="area-h"><span class="st-num">{i+1}</span><div><p class="st-k">{E(pl["title"])} · {E(pl["sub"])}</p><h3>{E(pl["headline"])}</h3><p>{E(pl["tagline"])}</p></div></div><div class="cards4{" c3" if len(pl["items"]) == 3 else ""} pl-cards">{cards}</div></article>'''
+        secs += f'''<section class="band pl-sec{" alt" if i % 2 else ""}" id="{pl["slug"]}"><div class="wrap"><div class="pl-head"><div><p class="kicker dk">{E(pl["sub"])}</p><h2>{E(pl["title"])}</h2></div><div><p class="pl-hl">{E(pl["headline"])}</p><p>{E(pl["tagline"])}</p></div></div><div class="cards4{" c3" if len(pl["items"]) == 3 else ""}">{cards}</div></div></section>'''
     needs = "".join(f'<tr><td>{E(n)}</td><td><a href="{r}expertise/{s}.html">{E(PAGE[s]["title"])} {ARROW}</a></td></tr>' for n, s in NEEDS)
     steps = "".join(f'<li><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(dt["approach"]))
     why = [("Independent advice", "Recommendations based on your goals, not on a product I need to sell."), ("AI-first delivery", "I build with AI tools every day, so projects move faster and cost less."), ("GCC focus, global reach", "Built around how Gulf businesses work, with clients worldwide: WhatsApp first, Arabic and English, local payments and rules."), ("Accountable for results", "Every engagement has measures agreed up front: hours saved, response times, revenue.")]
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise",None)])}<p class="kicker">Expertise</p><h1>Digital Transformation Consulting</h1><p class="lead">{E(dt["tagline"])}</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div></div></section>
-<section class="band"><div class="wrap stages ov">
-<div class="st-left"><div><h2>Three stages, one direction</h2><p>Every engagement follows the V in my logo: analyze the plan before you build, automate what slows you down, then grow with search, conversion and a clear go-to-market. Each stage has its own specialist services.</p></div>{MINI_V}</div>
-<div class="areas">{areas}</div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Three areas of expertise</h2><p>Analyze the plan before you build, automate what slows you down, then grow with search, conversion and a clear go-to-market.</p></div>
+<div class="pl-ov">{boxes}</div></div></section>
+{secs}
 <section class="band dark"><div class="wrap split">
 <div><h2>What digital transformation means for your business</h2>{"".join(f'<p class="{"big" if i == 0 else ""}">{E(p)}</p>' for i, p in enumerate(dt["intro"]))}</div>
 <div><h3>Signs it is time</h3><ul class="ticks">{"".join(f"<li>{E(s)}</li>" for s in dt["signs"])}</ul></div></div>
