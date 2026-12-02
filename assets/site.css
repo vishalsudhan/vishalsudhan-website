@@ -643,3 +643,9 @@ a.ms-l:hover{color:var(--tl)}
 .dlv .card h3{margin-top:14px}
 .big-t li{font-size:17px}
 @media (max-width:860px){.pl-cards{margin-left:0}}
+.form .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form{position:relative}
+.panel.sent h2{font-size:28px;margin:0 0 12px}
+.panel.sent .btn{margin-top:8px}
+button[disabled]{opacity:.6;cursor:wait}
+[hidden]{display:none!important}

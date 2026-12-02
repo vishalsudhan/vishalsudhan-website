@@ -539,15 +539,17 @@ def book(r):
     opts = "".join(f'<optgroup label="{E(pl["title"])}">' + "".join(f'<option value="{x["slug"]}">{E(x["title"])}</option>' for x in pl["items"]) + "</optgroup>" for pl in PILLARS)
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Book a Call",None)])}<h1>Book a Call</h1><p class="lead">Pick a time for a free 30-minute call, or send a short message and I will get back to you.</p><div class="btns"><a class="btn btn-w" href="{SITE["calendly"]}" target="_blank" rel="noopener">Pick a time on Calendly</a><a class="btn btn-o" href="https://wa.me/{SITE["phone_wa"]}">WhatsApp me</a></div></div></section>
 <section class="band"><div class="wrap split">
-<form class="form" data-book novalidate>
-<div class="f2"><label>Your name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label></div>
-<div class="f2"><label>Email<input name="email" type="email" autocomplete="email"></label><label>Phone or WhatsApp<input name="phone" autocomplete="tel"></label></div>
+<form class="form" data-book novalidate action="/api/contact" method="post">
+<div class="f2"><label>Your name<input name="name" required autocomplete="name" maxlength="120"></label><label>Company<input name="company" autocomplete="organization" maxlength="160"></label></div>
+<div class="f2"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="60"></label></div>
 <label>What would you like to discuss?<select name="topic"><option value="">Not sure yet</option><option value="fractional-cdo">Fractional CDO</option>{opts}</select></label>
-<label>Message<textarea name="msg" rows="4" placeholder="A few lines about your goals or challenge"></textarea></label>
-<p class="err" data-err hidden>Please add your name so I know who to reply to.</p>
-<div class="btns"><button class="btn btn-k" type="submit">Send on WhatsApp</button><a class="btn btn-line" data-mail href="mailto:{SITE["email"]}">Send by email</a></div>
-<p class="small">Both buttons open your own WhatsApp or email app with your message ready to send.</p>
+<label>Message<textarea name="msg" rows="4" maxlength="4000" placeholder="A few lines about your goals or challenge"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="err" data-err hidden></p>
+<div class="btns"><button class="btn btn-k" type="submit" data-send>Send message</button><a class="btn btn-line" data-wa href="https://wa.me/{SITE["phone_wa"]}">Or WhatsApp me</a></div>
+<p class="small">Your message comes straight to my inbox. Add an email or phone number so I can reply.</p>
 </form>
+<div class="panel sent" data-sent hidden tabindex="-1"><h2>Thank you, your message is on its way</h2><p>I will get back to you personally. If it is urgent, message me on <a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp</a>.</p><a class="btn btn-k" href="{SITE["calendly"]}" target="_blank" rel="noopener">Or pick a call time now</a></div>
 <div class="panel"><h3>Book a time directly</h3><p>Choose a slot that suits you for a free 30-minute call.</p><a class="btn btn-k" href="{SITE["calendly"]}" target="_blank" rel="noopener">Open my calendar</a><h3 class="mt">Prefer to reach out directly?</h3><p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a></p><p><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p><p><a href="{SITE["linkedin"]}" rel="noopener" target="_blank">LinkedIn: vishalsudhan</a></p><p>{E(SITE["city"])}</p>
 <h3>What happens next</h3><ol class="mini"><li>I review your message and get back to you</li><li>A 30-minute call at a time that suits you, booked through Calendly</li><li>You get clear next steps, whether we work together or not</li></ol></div>
 </div></section>'''

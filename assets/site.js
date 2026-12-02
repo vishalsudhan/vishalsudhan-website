@@ -2,6 +2,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const WA = '97471211903';
+  const MAIL = 'connect@vishalsudhan.com';
 
   // Desktop mega menu
   const btn = $('.exp-btn'), mega = $('#mega');
@@ -85,19 +86,41 @@
   if (form) {
     const topic = new URLSearchParams(location.search).get('topic');
     if (topic && [...form.topic.options].some((o) => o.value === topic)) form.topic.value = topic;
+    const opened = Date.now();
+    const err = $('[data-err]'), btn = $('[data-send]');
+    const show = (m) => { err.textContent = m; err.hidden = !m; };
     const text = () => {
       const f = form;
       return `Hello Vishal, I am ${f.elements.name.value.trim()}${f.company.value.trim() ? ' from ' + f.company.value.trim() : ''}. I would like to discuss: ${f.topic.options[f.topic.selectedIndex].text}.` +
-        (f.msg.value.trim() ? '\n\n' + f.msg.value.trim() : '') +
-        (f.email.value.trim() ? '\nEmail: ' + f.email.value.trim() : '') +
-        (f.phone.value.trim() ? '\nPhone: ' + f.phone.value.trim() : '');
+        (f.msg.value.trim() ? '\n\n' + f.msg.value.trim() : '');
     };
-    const ok = () => { const v = form.elements.name.value.trim().length > 0; $('[data-err]').hidden = v; if (!v) form.elements.name.focus(); return v; };
-    form.elements.name.addEventListener('input', () => { $('[data-err]').hidden = true; });
-    form.addEventListener('submit', (e) => { e.preventDefault(); if (ok()) location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text()); });
-    $('[data-mail]').addEventListener('click', (e) => {
-      if (!ok()) { e.preventDefault(); return; }
-      e.currentTarget.href = 'mailto:' + e.currentTarget.getAttribute('href').replace('mailto:', '').split('?')[0] + '?subject=' + encodeURIComponent('Consultation request') + '&body=' + encodeURIComponent(text());
+    const waLink = () => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text());
+    const valid = () => {
+      const f = form.elements;
+      if (!f.name.value.trim()) { show('Please add your name so I know who to reply to.'); f.name.focus(); return false; }
+      if (!f.email.value.trim() && !f.phone.value.trim()) { show('Please add an email or phone number so I can reply.'); f.email.focus(); return false; }
+      if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { show('Please check the email address.'); f.email.focus(); return false; }
+      show(''); return true;
+    };
+    form.addEventListener('input', () => show(''));
+    $('[data-wa]').addEventListener('click', (e) => { if (form.elements.name.value.trim()) e.currentTarget.href = waLink(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valid()) return;
+      const data = Object.fromEntries(new FormData(form));
+      data.topic = form.topic.options[form.topic.selectedIndex].text;
+      data.page = location.href; data.t = opened;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+        form.hidden = true;
+        document.dispatchEvent(new CustomEvent('vs:lead', { detail: { topic: form.topic.value || 'not_sure' } })); const s = $('[data-sent]'); s.hidden = false; s.focus();
+      } catch (x) {
+        show('Sorry, the message could not be sent. Please try again, or use WhatsApp or email ' + MAIL + '.');
+        document.dispatchEvent(new CustomEvent('vs:form_error', { detail: { error: String(x.message || x).slice(0, 40) } }));
+      } finally { btn.disabled = false; btn.textContent = 'Send message'; }
     });
   }
 
@@ -264,5 +287,7 @@
       book_call_page: 'book_call_click', readiness_check_page: 'readiness_check_click', linkedin: 'linkedin_click', webcastle: 'webcastle_click' }[type];
     track(named, params);                                       // named events for key-event reporting
   });
-  document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) { const t = e.target.querySelector('[name=topic]'); track('book_form_send', { method: 'whatsapp', topic: t ? t.value || 'not_sure' : '', page_type: pageType() }); } }, true);
+  document.addEventListener('vs:lead', (e) => track('generate_lead', { method: 'contact_form', topic: e.detail.topic, page_type: pageType() }));
+  document.addEventListener('vs:form_error', (e) => track('form_error', e.detail));
+  document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) { const t = e.target.querySelector('[name=topic]'); track('book_form_send', { method: 'form', topic: t ? t.value || 'not_sure' : '', page_type: pageType() }); } }, true);
 }
