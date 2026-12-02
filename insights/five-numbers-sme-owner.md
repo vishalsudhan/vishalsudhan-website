@@ -4,7 +4,7 @@ seo_title: 5 Numbers Every SME Owner in Qatar Should Check Daily
 summary: You do not need a complex BI project to run a business in Qatar or the GCC on data. Start with five numbers, one simple dashboard and a daily habit.
 topic: Data & BI
 industries: Retail & E-commerce, Real Estate, Hospitality
-services: bi-dashboards, data-strategy, erp-implementation
+services: bi-dashboards, tech-advisory
 date: 2027-01-11
 ---
 
@@ -45,7 +45,7 @@ This depends on your business:
 
 ## How to get these numbers without a big project
 
-1. **List where each number lives today.** Accounting software, [ERP](../expertise/erp-implementation.html), POS, CRM, spreadsheets, WhatsApp.
+1. **List where each number lives today.** Accounting software, ERP, POS, CRM, spreadsheets, WhatsApp.
 2. **Agree on one definition for each number.** Disagreements about what "a lead" means are common and must be settled first.
 3. **Automate the collection.** Use [workflow automation](../expertise/business-process-automation.html) to connect the sources to a simple dashboard tool, or start with an automated daily summary sent to your WhatsApp or email.
 4. **Make it a habit.** Review the five numbers at the same time each morning, and discuss them briefly with your managers once a week.
@@ -54,7 +54,7 @@ This depends on your business:
 
 ## When to go further
 
-Once the daily habit is in place, you will naturally ask deeper questions: which products are most profitable, which channels bring the best customers, which branches need help. That is the right moment to invest in a fuller BI setup and a clear [data strategy](../expertise/data-strategy.html), built on the definitions you have already agreed.
+Once the daily habit is in place, you will naturally ask deeper questions: which products are most profitable, which channels bring the best customers, which branches need help. That is the right moment to invest in a fuller BI setup and a clear [data strategy](../expertise/bi-dashboards.html), built on the definitions you have already agreed.
 
 ## The takeaway
 

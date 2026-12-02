@@ -631,3 +631,15 @@ a.ms-l:hover{color:var(--tl)}
 .stages.ov .mini-v{margin:0 auto;max-width:300px}
 .stages.ov .area-g{margin-left:68px}
 @media (max-width:860px){.stages.ov .st-left{grid-template-columns:minmax(0,1fr)}.stages.ov .area-g{margin-left:0}}
+
+/* --- Final expertise list: Analyze / Automate / Grow, 10 services --- */
+.mega ul.mx{margin-top:18px}
+.mega ul.mx li{margin:0 0 4px}
+.mega ul.mx a{display:block;padding:10px 0;border-top:1px solid rgba(255,255,255,.1);text-decoration:none}
+.mega ul.mx b{display:block;color:#fff;font-weight:600;font-size:16px;line-height:1.3}
+.mega ul.mx span{display:block;color:rgba(255,255,255,.6);font-size:14px;line-height:1.45;margin-top:3px}
+.mega ul.mx a:hover b{color:var(--tl)}
+.pl-cards{margin:24px 0 0 68px}
+.dlv .card h3{margin-top:14px}
+.big-t li{font-size:17px}
+@media (max-width:860px){.pl-cards{margin-left:0}}

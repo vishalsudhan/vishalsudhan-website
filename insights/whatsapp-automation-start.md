@@ -3,7 +3,7 @@ title: "WhatsApp automation in Qatar: where to start and what to avoid"
 summary: WhatsApp is the main customer channel for many businesses in Qatar and the GCC. Here is how to automate it sensibly, from quick replies to the WhatsApp Business API and AI agents.
 topic: Marketing
 industries: Retail & E-commerce, Real Estate, Healthcare
-services: business-process-automation, ai-agents, crm-implementation
+services: business-process-automation, ai-agents, tech-advisory
 date: 2026-11-30
 ---
 
@@ -33,7 +33,7 @@ When more than one person handles messages, move to the WhatsApp Business API wi
 
 ### Step 3: Connect it to your systems
 
-Link WhatsApp to your [CRM](../expertise/crm-implementation.html) or booking system so new contacts become leads automatically, and customers receive confirmations and updates without manual work.
+Link WhatsApp to your CRM or booking system so new contacts become leads automatically, and customers receive confirmations and updates without manual work.
 
 ### Step 4: Add AI where volume justifies it
 
@@ -45,7 +45,7 @@ Once you know which questions come up most, an [AI agent](../expertise/ai-agents
 - **Bots with no way out.** Always give customers an easy route to a person.
 - **Generic templates.** Messages should sound like your business, in the language your customer uses, which in Qatar often means Arabic and English versions of every template.
 - **Losing history.** Make sure conversations are stored and searchable, not trapped on one phone.
-- **Automating a broken process.** If nobody owns follow-up today, automation will only make the gaps faster. [Optimise the process](../expertise/process-optimization.html) first.
+- **Automating a broken process.** If nobody owns follow-up today, automation will only make the gaps faster. [Optimise the process](../expertise/business-process-automation.html) first.
 
 > The aim is not fewer conversations. It is faster, more consistent conversations that your team can see and manage.
 
@@ -55,4 +55,4 @@ Track first response time, conversations handled per agent, leads created from W
 
 ## Getting started
 
-Most businesses in Qatar can complete steps one and two within a few weeks. The right moment for an AI agent becomes obvious once you can see your message volumes and most common questions in one place. For a deeper look, read [what an AI calling agent can and cannot do](ai-calling-agents-gcc.html), or see how I approach [AI automation](../expertise/ai-automation.html) for businesses in the GCC.
+Most businesses in Qatar can complete steps one and two within a few weeks. The right moment for an AI agent becomes obvious once you can see your message volumes and most common questions in one place. For a deeper look, read [what an AI calling agent can and cannot do](ai-calling-agents-gcc.html), or see how I approach [AI automation](../expertise/ai-agents.html) for businesses in the GCC.

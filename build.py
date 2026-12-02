@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the static site into ./dist. Run: python3 build.py"""
 import os, re, html, json, shutil
-from content import SITE, EXPERTISE, FAQ, SEO_NAMES, RELATED, TESTIMONIALS, INDUSTRY_PAGES, CDO_FAQ, NEEDS, SKILLS, AREAS, EXPERTISE_FAQ, BIO, TIMELINE, TOOLS, CREDENTIALS, MEDIA, CASE_STUDIES, DT_OVERVIEW, SCOPE_PHASING, SKILL_LINKS, REDIRECTS
+from content import SITE, FAQ, TESTIMONIALS, INDUSTRY_PAGES, CDO_FAQ, SKILLS, EXPERTISE_FAQ, BIO, TIMELINE, TOOLS, CREDENTIALS, MEDIA, CASE_STUDIES, DT_OVERVIEW
+from expertise_data import PILLARS, PAGES, PAGE, PILLAR, NEEDS, REDIRECTS, SKILL_LINKS
 
 OUT = os.path.join(os.path.dirname(__file__), "dist")
 E = html.escape
@@ -13,37 +14,22 @@ def logo_svg(h=34):
 ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
-def all_items():
-    for l1 in EXPERTISE:
-        for g in l1["groups"]:
-            for it in g["items"]:
-                yield l1, g, it
-
-def grp_url(r, l1):
-    return f'{r}expertise.html#{l1["slug"]}'
-
-def hub_url(r, slug):
-    return f'{r}expertise/{slug}.html'
+def grp_url(r, pl):
+    return f'{r}expertise.html#{pl["slug"]}'
 
 def mega(r):
     cols = []
-    for l1 in EXPERTISE:
-        c = f'<div><a class="mh" href="{grp_url(r, l1)}">{E(l1["title"])}{ARROW}</a><p class="mt-s">{E(l1["headline"])}</p>'
-        for g in l1["groups"]:
-            c += f'<a class="ms ms-l" href="{hub_url(r, g["slug"])}">{E(g["title"])}</a>'
-            if g["items"]:
-                c += "<ul>" + "".join(f'<li><a href="{r}expertise/{it["slug"]}.html">{E(it["title"])}</a></li>' for it in g["items"]) + "</ul>"
-        cols.append(c + "</div>")
+    for pl in PILLARS:
+        c = f'<div><a class="mh" href="{grp_url(r, pl)}">{E(pl["title"])}{ARROW}</a><p class="mt-s">{E(pl["sub"])}</p><ul class="mx">'
+        c += "".join(f'<li><a href="{r}expertise/{x["slug"]}.html"><b>{E(x["title"])}</b><span>{E(x["desc"])}</span></a></li>' for x in pl["items"])
+        cols.append(c + "</ul></div>")
     return "".join(cols)
 
 def mobile_menu(r):
     acc = ""
-    for l1 in EXPERTISE:
-        inner = f'<a class="mm-all" href="{grp_url(r, l1)}">Overview</a>'
-        for g in l1["groups"]:
-            inner += f'<a class="ms ms-l" href="{hub_url(r, g["slug"])}">{E(g["title"])}</a>' + "".join(
-                f'<a href="{r}expertise/{it["slug"]}.html">{E(it["title"])}</a>' for it in g["items"])
-        acc += f'<details><summary>{E(l1["title"])}</summary><div class="mm-in">{inner}</div></details>'
+    for pl in PILLARS:
+        inner = f'<a class="mm-all" href="{grp_url(r, pl)}">{E(pl["sub"])}</a>' + "".join(f'<a href="{r}expertise/{x["slug"]}.html">{E(x["title"])}</a>' for x in pl["items"])
+        acc += f'<details><summary>{E(pl["title"])}</summary><div class="mm-in">{inner}</div></details>'
     return acc
 
 NAV = [("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Insights", "insights.html"), ("About", "about.html")]
@@ -86,9 +72,9 @@ def delivery(r, light=True):
 
 def footer(r):
     cols = "".join(
-        f'<div><a class="fh" href="{grp_url(r, l1)}">{E(l1["title"])}</a><ul>' +
-        "".join(f'<li><a href="{hub_url(r, g["slug"])}">{E(g["title"])}</a></li>' for g in l1["groups"]) +
-        "</ul></div>" for l1 in EXPERTISE)
+        f'<div><a class="fh" href="{grp_url(r, pl)}">{E(pl["title"])}</a><ul>' +
+        "".join(f'<li><a href="{r}expertise/{x["slug"]}.html">{E(x["title"])}</a></li>' for x in pl["items"]) +
+        "</ul></div>" for pl in PILLARS)
     return f'''<footer class="ft">
 <div class="wrap ft-grid">
 <div class="ft-about">{logo_svg(32)}<p>{E(SITE["role"])}, based in {E(SITE["city"])} and working with clients worldwide.</p>
@@ -223,24 +209,23 @@ def faq_html(items):
     return "".join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items)
 
 # ---------- Home ----------
-MINI_V = '''<svg class="mini-v" viewBox="0 0 320 320" role="img" aria-label="Connected V from the logo: Analyse, Automate, Grow">
+MINI_V = '''<svg class="mini-v" viewBox="0 0 320 320" role="img" aria-label="Connected V from the logo: Analyze, Automate, Grow">
 <g transform="translate(34 30) scale(3.5)">
 <path class="mv-line" d="M10 14 L36 60 L62 14"/>
 <g class="mv-n"><circle cx="10" cy="14" r="8"/><circle cx="36" cy="60" r="8"/><circle cx="62" cy="14" r="8"/></g>
 <circle class="mv-token" r="2.2"/>
 </g>
-<text x="69" y="39" text-anchor="middle">1 Analyse</text><text x="160" y="298" text-anchor="middle">2 Automate</text><text x="251" y="39" text-anchor="middle">3 Grow</text>
+<text x="69" y="39" text-anchor="middle">1 Analyze</text><text x="160" y="298" text-anchor="middle">2 Automate</text><text x="251" y="39" text-anchor="middle">3 Grow</text>
 </svg>'''
 
 def home(r):
-    stage = ["Analyse", "Automate", "Grow"]
+    stage = ["Analyze", "Automate", "Grow"]
     stages_html = ""
-    for i, l1 in enumerate(EXPERTISE):
-        groups = " · ".join(f'<a href="{hub_url(r, g["slug"])}">{E(g["title"])}</a>' for g in l1["groups"])
-        stages_html += f'''<li><span class="st-num">{i+1}</span><div><p class="st-k">{E(l1["title"])}</p><h3><a href="{grp_url(r, l1)}">{E(l1["headline"])}</a></h3><p>{E(l1["tagline"])}</p><p class="st-g">{groups}</p><a class="link" href="{grp_url(r, l1)}">Explore {E(l1["title"])} {ARROW}</a></div></li>'''
-    featured = [("ai-agents", "Automate"), ("system-study", "Analyse"), ("web-audits", "Analyse"), ("bi-dashboards", "Automate")]
-    lookup = {it["slug"]: it for _, _, it in all_items()}
-    feat = "".join(f'''<a class="card" href="{r}expertise/{s}.html"><span class="tag">{E(c)}</span><h3>{E(lookup[s]["title"])}</h3><p>{E(lookup[s]["tagline"])}</p><span class="more">Learn more {ARROW}</span></a>''' for s, c in featured)
+    for i, pl in enumerate(PILLARS):
+        groups = " · ".join(f'<a href="{r}expertise/{x["slug"]}.html">{E(x["title"])}</a>' for x in pl["items"])
+        stages_html += f'''<li><span class="st-num">{i+1}</span><div><p class="st-k">{E(pl["title"])} · {E(pl["sub"])}</p><h3><a href="{grp_url(r, pl)}">{E(pl["headline"])}</a></h3><p>{E(pl["tagline"])}</p><p class="st-g">{groups}</p><a class="link" href="{grp_url(r, pl)}">Explore {E(pl["title"])} {ARROW}</a></div></li>'''
+    featured = ["ai-agents", "gap-analysis", "ux-audits", "ai-search-visibility"]
+    feat = "".join(f'''<a class="card" href="{r}expertise/{s}.html"><span class="tag">{E(PILLAR[PAGE[s]["pillar"]]["title"])}</span><h3>{E(PAGE[s]["title"])}</h3><p>{E(PAGE[s]["desc"])}</p><span class="more">Learn more {ARROW}</span></a>''' for s in featured)
 
     return f'''
 <section class="hero dark"><div class="wrap hero-in">
@@ -319,115 +304,42 @@ def inds_for(r, slug):
     return '<div class="reading"><h3>Popular with</h3><div class="ind-links">' + "".join(f'<a href="{r}industries/{d["slug"]}.html">{E(d["name"])}</a>' for d in ds) + "</div></div>"
 
 def svc_faq(it):
-    it = dict(it, title=it.get("h1") or it["title"])
-    low = lambda s: s[0].lower() + s[1:]
-    return [
-        (f"What does {it['title']} involve?", it["intro"]),
-        (f"When does a business need {it['title']}?", "Common signs include: " + "; ".join(low(s) for s in it["signs"]) + "."),
-        (f"What do I get from {it['title']}?", "Typical deliverables include " + ", ".join(low(x) for x in it["get"][:-1]) + " and " + low(it["get"][-1]) + "."),
-        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
-        ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
-    ][:3] + it.get("faq", []) + [
-        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
-        ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
-    ] + (SCOPE_PHASING["faq"] if it["slug"] == "project-planning" else [])
-
-def scope_section(r):
-    sp = SCOPE_PHASING
-    sp_steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(sp["approach"]))
-    return f'''<section class="band" id="scope-phasing"><div class="wrap split">
-<div><h2>Scope phasing</h2><p class="big">{E(sp["tagline"])}</p>{"".join(f"<p>{E(p)}</p>" for p in sp["intro"])}</div>
-<div class="panel"><h3>What scope phasing gives you</h3><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in sp["get"])}</ul></div></div>
-<div class="wrap"><div class="sec-head mt"><h3>How I phase a project</h3></div><ol class="steps">{sp_steps}</ol></div></section>'''
-
-def l3_page(l1, g, it):
-    def body(r):
-        nm = it.get("h1") or it["title"]
-        info = LOOKUP
-        rs = [s for s in RELATED.get(it["slug"], []) if s in info]
-        rel = "".join(f'<a class="card" href="{r}expertise/{s}.html"><span class="tag">{E(info[s][0])}</span><h3>{E(info[s][1]["title"])}</h3><p>{E(info[s][1]["tagline"])}</p><span class="more">Learn more {ARROW}</span></a>' for s in rs)
-        lk = lambda s: f'<a href="{r}expertise/{s}.html">{E(info[s][1]["title"])}</a>'
-        ctx = f'<p class="ctx">This service often goes hand in hand with {lk(rs[0])} and {lk(rs[1])}, and can lead naturally into {lk(rs[2])}.</p>' if len(rs) >= 3 else ""
-        ctx += f'<div class="reading"><h3>Part of {E(g["title"])}</h3><p>{E(AINFO[g["slug"]]["tagline"])} <a href="{hub_url(r, g["slug"])}">Explore {E(g["title"])} {ARROW}</a></p></div>'
-        reads = [a for a in ARTS if it["slug"] in a["services"]]
-        reading = ('<div class="reading"><h3>Further reading</h3><ul>' + "".join(f'<li><a href="{r}insights/{a["slug"]}.html"><span class="tag">{E(a["topic"])}</span>{E(a["title"])}</a></li>' for a in reads) + "</ul></div>") if reads else ""
-        steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(it.get("approach") or AINFO[g["slug"]]["approach"]))
-        return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise","expertise.html"),(g["title"],f'expertise/{g["slug"]}.html'),(it["title"],None)])}
-<p class="kicker">{E(g["title"])}</p><h1>{E(nm)}</h1><p class="lead">{E(it["tagline"])}</p>
-<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic={it["slug"]}">Discuss {E(nm)}</a></div></div></section>
-<section class="band"><div class="wrap split">
-<div><h2>What it is</h2><p class="big">{E(it["intro"])}</p>{ctx}{reading}</div>
-<div class="panel"><h3>Signs you need this</h3><ul class="ticks dark-t">{"".join(f"<li>{E(s)}</li>" for s in it["signs"])}</ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{r}book-a-call.html?topic={it["slug"]}">Book a free 30-minute call</a></div>
-</div></section>
-<section class="band dark"><div class="wrap"><div class="sec-head"><h2>What you get</h2></div>
-<div class="cards4">{"".join(f'<div class="card plain"><span class="node sm"></span><p class="strong">{E(x)}</p></div>' for x in it["get"])}</div>
-{hook(r, f"Get a scoped plan for {nm}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", f"{r}book-a-call.html?topic={it['slug']}", light=False)}</div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
-
-<div class="split svc-faq"><div><h2>{E(nm)}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div></div></section>
-{scope_section(r) if it["slug"] == "project-planning" else ""}
-<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related services</h2><p>Services that are often combined with {E(nm)}.</p></div><a class="link" href="{hub_url(r, g["slug"])}">All {E(g["title"])} {ARROW}</a></div><div class="cards4">{rel}</div></div></section>
-{cta(r, f"Talk about {nm}")}'''
-    return body
-
-# ---------- Core expertise ----------
-AINFO = {a["slug"]: a for a in AREAS}
-HUB = {g["slug"]: g for l1 in EXPERTISE for g in l1["groups"]}
-GROUP_OF = {g["slug"]: l1 for l1 in EXPERTISE for g in l1["groups"]}
-PARENT = {it["slug"]: g for l1, g, it in all_items()}
-# slug -> (label, page) for every linkable expertise page (services + main pages)
-LOOKUP = {it["slug"]: (g["title"], it) for l1, g, it in all_items()}
-LOOKUP.update({a["slug"]: (GROUP_OF[a["slug"]]["title"], a) for a in AREAS})
-
-def area_faq(a):
-    low = lambda s: s[0].lower() + s[1:]
-    return [(f"What is {a['title'] if a['title'][:2] in ('AI', 'IT') else a['title'].lower()} consulting?", " ".join(a["intro"]))] + a["faq"] + [
-        (f"What do I get from {a['title']} consulting?", "Typical deliverables include " + ", ".join(low(x) for x in a["get"][:-1]) + " and " + low(a["get"][-1]) + "."),
+    return it["faq"] + [
         ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
-        ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins.")]
+        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
+        ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
+    ]
 
-def area_page(a):
+def detail_page(it):
+    pl = PILLAR[it["pillar"]]
     def body(r):
-        info = LOOKUP
-        l1 = GROUP_OF[a["slug"]]
-        kids = HUB[a["slug"]]["items"]
-        cross = [s for s in a["services"] if s in info]
-        rel = [AINFO[s] for s in a["related"] if s in AINFO]
-        lk = lambda x: f'<a href="{hub_url(r, x["slug"])}">{E(x["title"])}</a>'
-        ctx = f'<p class="ctx">{E(a["title"])} works best alongside {lk(rel[0])} and {lk(rel[1])}, and often leads into {lk(rel[2])}.</p>' if len(rel) >= 3 else ""
-        keys = {it["slug"] for it in kids} | set(cross) | {a["slug"]}
-        reads = [x for x in ARTS if set(x["services"]) & keys][:3]
-        reading = ('<div class="reading"><h3>Further reading</h3><ul>' + "".join(f'<li><a href="{r}insights/{x["slug"]}.html"><span class="tag">{E(x["topic"])}</span>{E(x["title"])}</a></li>' for x in reads) + "</ul></div>") if reads else ""
-        steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(a["approach"]))
-        card = lambda s, tag: f'<a class="card" href="{r}expertise/{s}.html"><span class="tag">{E(tag)}</span><h3>{E(info[s][1]["title"])}</h3><p>{E(info[s][1]["tagline"])}</p><span class="more">Learn more {ARROW}</span></a>'
-        nice = a["title"] if a["title"][:2] in ("AI", "IT") else a["title"].lower()
-        if kids:
-            svc_block = f'<div class="sec-head row mt"><div><h2>Services in {E(a["title"])}</h2><p>The specific services within {E(nice)}.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div><div class="cards4{" c3" if len(kids) in (3, 5, 6) else ""}">' + "".join(card(it["slug"], a["title"]) for it in kids) + "</div>"
-        else:
-            svc_block = ""
-        if cross:
-            svc_block += f'<div class="others"><p class="hook-t">{"Often combined with" if kids else "Where this applies"}</p><div class="svc-links">' + "".join(f'<a href="{r}expertise/{s}.html">{E(info[s][1]["title"])} {ARROW}</a>' for s in cross) + "</div></div>"
-        scope = ""
-        rel_cards = "".join(f'<a class="card" href="{hub_url(r, x["slug"])}"><span class="tag">{E(GROUP_OF[x["slug"]]["title"])}</span><h3>{E(x["title"])}</h3><p>{E(x["tagline"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in rel)
-        others = "".join(f'<a href="{hub_url(r, x["slug"])}">{E(x["title"])}</a>' for x in AREAS if x is not a)
-        bk = f'{r}book-a-call.html?topic={a["slug"]}'
-        return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise","expertise.html"),(a["title"],None)])}
-<p class="kicker">{E(l1["title"])} · {E(l1["headline"])}</p><h1>{E(a["h1"])}</h1><p class="lead">{E(a["tagline"])}</p>
-<div class="btns"><a class="btn btn-w" href="{bk}">Discuss {E(a["title"])}</a><a class="btn btn-o" href="https://wa.me/{SITE['phone_wa']}">WhatsApp me</a></div></div></section>
+        rel = [PAGE[s] for s in it["related"] if s in PAGE]
+        lk = lambda x: f'<a href="{r}expertise/{x["slug"]}.html">{E(x["title"])}</a>'
+        ctx = f'<p class="ctx">{E(it["title"])} often goes hand in hand with {lk(rel[0])} and {lk(rel[1])}, and can lead naturally into {lk(rel[2])}.</p>' if len(rel) >= 3 else ""
+        reads = [a for a in ARTS if it["slug"] in a["services"]][:3]
+        reading = ('<div class="reading"><h3>Further reading</h3><ul>' + "".join(f'<li><a href="{r}insights/{a["slug"]}.html"><span class="tag">{E(a["topic"])}</span>{E(a["title"])}</a></li>' for a in reads) + "</ul></div>") if reads else ""
+        steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(it["steps"]))
+        deliver = "".join(f'<div class="card plain"><span class="node sm"></span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in it["deliver"])
+        rel_cards = "".join(f'<a class="card" href="{r}expertise/{x["slug"]}.html"><span class="tag">{E(PILLAR[x["pillar"]]["title"])}</span><h3>{E(x["title"])}</h3><p>{E(x["desc"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in rel)
+        others = "".join(f'<a href="{r}expertise/{x["slug"]}.html">{E(x["title"])}</a>' for x in PAGES if x is not it)
+        bk = f'{r}book-a-call.html?topic={it["slug"]}'
+        return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise","expertise.html"),(pl["title"],f'expertise.html#{pl["slug"]}'),(it["title"],None)])}
+<p class="kicker">{E(pl["title"])} · {E(pl["sub"])}</p><h1>{E(it["h1"])}</h1><p class="lead">{E(it["lead"])}</p>
+<div class="btns"><a class="btn btn-w" href="{bk}">Discuss your project</a><a class="btn btn-o" href="https://wa.me/{SITE['phone_wa']}">WhatsApp me</a></div></div></section>
 <section class="band"><div class="wrap split">
-<div><h2>What it means for your business</h2>{"".join(f'<p class="{"big" if i == 0 else ""}">{E(p)}</p>' for i, p in enumerate(a["intro"]))}{ctx}{reading}</div>
-<div class="panel"><h3>Signs you need this</h3><ul class="ticks dark-t">{"".join(f"<li>{E(s)}</li>" for s in a["signs"])}</ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{bk}">Book a free 30-minute call</a></div>
+<div><h2>{"What are" if it["title"].endswith(("Agents","Audits","Dashboards")) else "What is"} {E(it["title"])}?</h2>{"".join(f'<p class="{"big" if i == 0 else ""}">{E(p)}</p>' for i, p in enumerate(it["intro"]))}{ctx}{reading}</div>
+<div class="panel"><h3>Signs you need this</h3><ul class="ticks dark-t">{"".join(f"<li>{E(s)}</li>" for s in it["signs"])}</ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{bk}">Book a free 30-minute call</a></div>
 </div></section>
-<section class="band dark"><div class="wrap"><div class="sec-head"><h2>What you get</h2></div>
-<div class="cards4">{"".join(f'<div class="card plain"><span class="node sm"></span><p class="strong">{E(x)}</p></div>' for x in a["get"])}</div>
-{hook(r, f"Get a scoped plan for {a['title']}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", bk, light=False)}</div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>How I approach it</h2></div><ol class="steps">{steps}</ol>
-{svc_block}
-<div class="split svc-faq"><div><h2>{E(a["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(area_faq(a))}</div></div></div></section>
-{scope}
-<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related expertise</h2><p>Areas that are often combined with {E(nice)}.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div><div class="cards4 c3">{rel_cards}</div>
+<section class="band dark"><div class="wrap"><div class="sec-head"><h2>What you get</h2><p>Practical deliverables you can act on, not a slide deck.</p></div>
+<div class="cards4 c3 dlv">{deliver}</div>
+{hook(r, f"Get a scoped plan for {it['title']}", "After a short call you receive a fixed-scope proposal with timeline and cost. No surprises.", "Request a proposal", bk, light=False)}</div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
+<div class="split mt"><div><h2>Results you can expect</h2><ul class="ticks dark-t big-t">{"".join(f"<li>{E(o)}</li>" for o in it["outcomes"])}</ul></div>
+<div><h2>Who it is for</h2><p class="big">{E(it["for_whom"])}</p><a class="link" href="{bk}">Talk about your situation {ARROW}</a></div></div>
+<div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div></div></section>
+<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related expertise</h2><p>Services that are often combined with {E(it["title"])}.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div><div class="cards4 c3">{rel_cards}</div>
 <div class="others"><p class="hook-t">Explore other expertise</p><div class="ind-links">{others}</div></div></div></section>
-{cta(r, f"Talk about {a['title']}")}'''
+{cta(r, f"Talk about {it['title']}")}'''
     return body
 
 # ---------- Other pages ----------
@@ -437,18 +349,17 @@ def fill(t):
 
 def hub(r):
     dt = DT_OVERVIEW
-    info = LOOKUP
     areas = ""
-    for i, l1 in enumerate(EXPERTISE):
-        gs = "".join(f'<div><h4><a href="{hub_url(r, g["slug"])}">{E(g["title"])}</a></h4><p class="hub-t">{E(AINFO[g["slug"]]["tagline"])}</p><ul>' + "".join(f'<li><a href="{r}expertise/{it["slug"]}.html">{E(it["title"])}</a><span>{E(it["tagline"])}</span></li>' for it in g["items"]) + "</ul></div>" for g in l1["groups"])
-        areas += f'''<article class="area" id="{l1["slug"]}"><div class="area-h"><span class="st-num">{i+1}</span><div><p class="st-k">{E(l1["title"])}</p><h3>{E(l1["headline"])}</h3><p>{E(l1["tagline"])}</p></div></div><div class="area-g">{gs}</div></article>'''
-    needs = "".join(f'<tr><td>{E(n)}</td><td><a href="{r}expertise/{s}.html">{E(info[s][1]["title"])} {ARROW}</a></td></tr>' for n, s in NEEDS)
+    for i, pl in enumerate(PILLARS):
+        cards = "".join(f'<a class="card" href="{r}expertise/{x["slug"]}.html"><h3>{E(x["title"])}</h3><p>{E(x["desc"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in pl["items"])
+        areas += f'''<article class="area" id="{pl["slug"]}"><div class="area-h"><span class="st-num">{i+1}</span><div><p class="st-k">{E(pl["title"])} · {E(pl["sub"])}</p><h3>{E(pl["headline"])}</h3><p>{E(pl["tagline"])}</p></div></div><div class="cards4{" c3" if len(pl["items"]) == 3 else ""} pl-cards">{cards}</div></article>'''
+    needs = "".join(f'<tr><td>{E(n)}</td><td><a href="{r}expertise/{s}.html">{E(PAGE[s]["title"])} {ARROW}</a></td></tr>' for n, s in NEEDS)
     steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(dt["approach"]))
     why = [("Independent advice", "Recommendations based on your goals, not on a product I need to sell."), ("AI-first delivery", "I build with AI tools every day, so projects move faster and cost less."), ("GCC focus, global reach", "Built around how Gulf businesses work, with clients worldwide: WhatsApp first, Arabic and English, local payments and rules."), ("Accountable for results", "Every engagement has measures agreed up front: hours saved, response times, revenue.")]
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise",None)])}<p class="kicker">Expertise</p><h1>Digital Transformation Consulting</h1><p class="lead">{E(dt["tagline"])}</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div></div></section>
 <section class="band"><div class="wrap stages ov">
-<div class="st-left"><div><h2>Three stages, one direction</h2><p>Every engagement follows the V in my logo: analyse how your business really runs, automate what slows it down, then grow on platforms that fit. Each stage has its own areas of expertise, with specific services underneath.</p></div>{MINI_V}</div>
+<div class="st-left"><div><h2>Three stages, one direction</h2><p>Every engagement follows the V in my logo: analyze the plan before you build, automate what slows you down, then grow with search, conversion and a clear go-to-market. Each stage has its own specialist services.</p></div>{MINI_V}</div>
 <div class="areas">{areas}</div></div></section>
 <section class="band dark"><div class="wrap split">
 <div><h2>What digital transformation means for your business</h2>{"".join(f'<p class="{"big" if i == 0 else ""}">{E(p)}</p>' for i, p in enumerate(dt["intro"]))}</div>
@@ -516,7 +427,7 @@ def about(r):
 
 def case_page(c):
     def body(r):
-        info = {it["slug"]: it for _, _, it in all_items()}
+        info = PAGE
         svcs = "".join(f'<a href="{r}expertise/{s}.html">{E(info[s]["title"])} {ARROW}</a>' for s in c["services"] if s in info)
         q = f'<blockquote class="cs-q">“{E(c["quote"])}”<cite>{E(c["quote_by"])}</cite></blockquote>' if c.get("quote") else ""
         return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Case Studies","case-studies.html"),(c["client"],None)])}<p class="kicker">{E(c["industry"])}</p><h1>{E(c["result"])}</h1><p class="lead">{E(c["client"])}</p></div></section>
@@ -625,7 +536,7 @@ def article_page(a):
     return body
 
 def book(r):
-    opts = "".join(f'<optgroup label="{E(l1["title"])}">' + "".join(f'<option value="{g["slug"]}">{E(g["title"])}</option>' + "".join(f'<option value="{it["slug"]}">&nbsp;&nbsp;{E(it["title"])}</option>' for it in g["items"]) for g in l1["groups"]) + "</optgroup>" for l1 in EXPERTISE)
+    opts = "".join(f'<optgroup label="{E(pl["title"])}">' + "".join(f'<option value="{x["slug"]}">{E(x["title"])}</option>' for x in pl["items"]) + "</optgroup>" for pl in PILLARS)
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Book a Call",None)])}<h1>Book a Call</h1><p class="lead">Pick a time for a free 30-minute call, or send a short message and I will get back to you.</p><div class="btns"><a class="btn btn-w" href="{SITE["calendly"]}" target="_blank" rel="noopener">Pick a time on Calendly</a><a class="btn btn-o" href="https://wa.me/{SITE["phone_wa"]}">WhatsApp me</a></div></div></section>
 <section class="band"><div class="wrap split">
 <form class="form" data-book novalidate>
@@ -663,10 +574,8 @@ def sitemap_page(r):
     col = lambda title, items, href=None: f'<div class="sm-col"><h2>{f"<a href={chr(34)}{r}{href}{chr(34)}>{E(title)}</a>" if href else E(title)}</h2>{L(items)}</div>'
     main = [("Home", "index.html"), ("Expertise", "expertise.html"), ("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html"), ("Terms of Use", "terms.html")]
     cols = col("Main pages", main)
-    for l1 in EXPERTISE:
-        for g in l1["groups"]:
-            items = [(it["title"], f'expertise/{it["slug"]}.html') for it in g["items"]] or ([("Scope Phasing", "expertise/project-planning.html#scope-phasing")] if g["slug"] == "project-planning" else [(f'{g["title"]} overview', f'expertise/{g["slug"]}.html')])
-            cols += col(f'{l1["title"]} · {g["title"]}', items, f'expertise/{g["slug"]}.html')
+    for pl in PILLARS:
+        cols += col(f'{pl["title"]} · {pl["sub"]}', [(x["title"], f'expertise/{x["slug"]}.html') for x in pl["items"]], f'expertise.html#{pl["slug"]}')
     cols += col("Insights", [(a["title"], f'insights/{a["slug"]}.html') for a in ARTS], "insights.html")
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Sitemap",None)])}<h1>Sitemap</h1><p class="lead">Every page on this website, in one place.</p></div></section>
 <section class="band"><div class="wrap sm-grid">{cols}</div></section>
@@ -698,7 +607,7 @@ def terms(r):
 <p class="small">Last updated November 2026. See also the <a href="{r}privacy.html">Privacy</a> page.</p></div></section>'''
 
 def svc_name(it):
-    return SEO_NAMES.get(it["slug"], it["title"])
+    return it["title"]
 
 def build():
     global ARTS
@@ -711,7 +620,7 @@ def build():
     U = SITE["url"]
     P = {"@id": U + "/#vishal"}
     ARTS = load_articles()
-    SVC.update({it["slug"]: it for _, _, it in all_items()})
+    SVC.update(PAGE)
     biz = {"@type": "ProfessionalService", "@id": U + "/#business", "name": "Vishal Sudhan | Digital Transformation Consulting",
            "description": "AI-first digital transformation consulting in Doha, Qatar, by a consultant with experience across 250+ brands globally: system study, software audits, AI agents, automation, BI dashboards, ERP and CRM implementation, websites, SEO, AEO and GEO.",
            "url": U + "/", "image": U + "/assets/og-image.jpg", "logo": U + "/assets/icon-512.png", "telephone": SITE["phone"], "email": SITE["email"],
@@ -722,23 +631,16 @@ def build():
     home_t = "AI & Digital Transformation Consultant in Doha, Qatar | Vishal Sudhan"
     page("index.html", home_t, "AI-first digital transformation consultant in Doha, Qatar. System studies, software audits, AI agents, automation, BI dashboards, ERP, CRM and websites.",
          home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, business process automation, BI dashboards, ERP and CRM implementation, and SEO and AI search visibility. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-c.jpg")
-    page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Digital transformation consulting in three stages: analyse, automate and grow. Business analysis, audits, AI automation, data, platforms and search for businesses in Qatar and worldwide.",
-         hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyse, automate and grow: business analysis, system audits, project planning, process optimization, AI automation, data and BI, tech advisory, digital platforms and search strategy, designed for how businesses in Qatar work. " + AREAS_TXT),
-         ld=[faq_ld(EXPERTISE_FAQ + DT_OVERVIEW["faq"]), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": a["title"], "url": abs_url(f'expertise/{a["slug"]}.html')} for i, a in enumerate(AREAS)]}, crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html")])], prio="0.9")
-    for a in AREAS:
-        svc = {"@type": "Service", "name": a["h1"], "serviceType": a["title"], "description": a["tagline"], "provider": P,
-               "areaServed": AREA_SERVED, "url": abs_url(f'expertise/{a["slug"]}.html'),
-               "hasOfferCatalog": {"@type": "OfferCatalog", "name": a["title"], "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": it["title"], "url": abs_url(f'expertise/{it["slug"]}.html')}} for it in HUB[a["slug"]]["items"]]}}
-        page(f'expertise/{a["slug"]}.html', f'{a["h1"]} | Vishal Sudhan', (a["tagline"] + " " + a["intro"][0])[:155].rsplit(" ", 1)[0] + "…",
-             area_page(a), "expertise", prio="0.9", seo=(a["h1"], f'{a["title"]} for businesses in Qatar, the GCC and worldwide. {a["tagline"]} ' + AREAS_TXT),
-             ld=[svc, faq_ld(area_faq(a)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (a["title"], f'expertise/{a["slug"]}.html')])])
-    for l1, g, it in all_items():
-        n = svc_name(it)
-        svc = {"@type": "Service", "name": n, "serviceType": it["title"], "description": it["intro"], "provider": P,
-               "areaServed": AREA_SERVED, "url": abs_url(f'expertise/{it["slug"]}.html')}
-        page(f'expertise/{it["slug"]}.html', (f'{n} in Qatar & GCC | Vishal Sudhan' if len(n) < 30 else f'{n} in Qatar | Vishal Sudhan'), (it["tagline"] + " " + it["intro"])[:150].rsplit(" ", 1)[0] + "…",
-             l3_page(l1, g, it), "expertise", prio="0.8", seo=(f"{n} in Qatar", f"Looking for {it['title'].lower() if it['title'][:2] not in ('AI','AE','GE','SE','ER','CR','BI','RF') else it['title']} in Qatar? {it['tagline']} " + AREAS_TXT),
-             ld=[svc, faq_ld(svc_faq(it)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (g["title"], f'expertise/{g["slug"]}.html'), (it["title"], f'expertise/{it["slug"]}.html')])])
+    page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: gap analysis, MVP phasing, tech advisory, UX audits, AI agents, process automation, BI dashboards, AI search visibility, CRO and go-to-market.",
+         hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: requirement gap analysis, MVP phasing, tech stack advisory, UX audits, autonomous AI agents, business process automation, BI dashboards, AI search visibility, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
+         ld=[faq_ld(EXPERTISE_FAQ + DT_OVERVIEW["faq"]), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": x["title"], "url": abs_url(f'expertise/{x["slug"]}.html')} for i, x in enumerate(PAGES)]}, crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html")])], prio="0.9")
+    for it in PAGES:
+        pl = PILLAR[it["pillar"]]
+        svc = {"@type": "Service", "name": it["h1"], "serviceType": it["title"], "description": it["lead"], "provider": P,
+               "areaServed": AREA_SERVED, "url": abs_url(f'expertise/{it["slug"]}.html'), "category": f'{pl["title"]}: {pl["sub"]}'}
+        page(f'expertise/{it["slug"]}.html', it["seo_title"], it["meta"], detail_page(it), "expertise", prio="0.9",
+             seo=(it["h1"], f'{it["title"]} for businesses in Qatar, the GCC and worldwide. {it["lead"]} ' + AREAS_TXT),
+             ld=[svc, faq_ld(svc_faq(it)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (pl["title"], f'expertise.html#{pl["slug"]}'), (it["title"], f'expertise/{it["slug"]}.html')])])
     page("fractional-cdo.html", "Fractional CDO (Chief Digital Officer) in Qatar | Vishal Sudhan", "A part-time Chief Digital Officer for growing businesses in Qatar and the GCC: digital roadmap, vendor management, project oversight and AI adoption.",
          cdo, "fractional-cdo.html", prio="0.9", seo=("Fractional CDO and Virtual CDO services in Qatar", "A Fractional CDO, also called a Virtual CDO, gives growing businesses in Qatar senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Fractional CDO (Fractional Chief Digital Officer)", "alternateName": "Virtual CDO", "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Fractional CDO", "fractional-cdo.html")])])
     for c in CASE_STUDIES:
@@ -774,13 +676,10 @@ def build():
         "".join(f"  <url><loc>{E(u)}</loc><lastmod>{m}</lastmod><priority>{p}</priority></url>\n" for u, m, p in SITEMAP) + "</urlset>\n")
     llms = [f"# {SITE['name']}", "", f"> {SITE['name']} is an AI-first digital transformation consultant based in Doha, Qatar, and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He helps businesses in Qatar, across the GCC and worldwide with system studies, software and platform audits, AI agents and business automation, BI dashboards and data strategy, ERP and CRM implementation, e-commerce, mobile apps, websites, SEO, AEO and GEO. He also offers a Fractional CDO (fractional Chief Digital Officer) service.", "",
             f"Contact: WhatsApp {SITE['phone']}, email {SITE['email']}. Languages: English and Malayalam. Area served: Qatar, Saudi Arabia, UAE, Kuwait, Bahrain, Oman, and clients worldwide (remote).", "", "## Services", ""]
-    llms += [f"Overview: [Digital Transformation Consulting]({abs_url('expertise.html')}), in three stages: Analyse, Automate, Grow.", ""]
-    for l1 in EXPERTISE:
-        llms += [f"### {l1['title']}: {l1['headline']}", ""]
-        for g in l1["groups"]:
-            llms.append(f"- [{g['title']}]({abs_url('expertise/' + g['slug'] + '.html')}): {AINFO[g['slug']]['tagline']}")
-            for it in g["items"]:
-                llms.append(f"  - [{svc_name(it)}]({abs_url('expertise/' + it['slug'] + '.html')}): {it['tagline']}")
+    llms += [f"Overview: [Digital Transformation Consulting]({abs_url('expertise.html')}), in three stages: Analyze, Automate, Grow.", ""]
+    for pl in PILLARS:
+        llms += [f"### {pl['title']} ({pl['sub']})", ""]
+        llms += [f"- [{x['title']}]({abs_url('expertise/' + x['slug'] + '.html')}): {x['lead']}" for x in pl["items"]]
         llms.append("")
     llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
     llms += [f"- [{a['title']}]({abs_url('insights/' + a['slug'] + '.html')}): {a['summary']}" for a in ARTS]
@@ -827,7 +726,7 @@ def industries_hub(r):
 
 def industry_page(d):
     def body(r):
-        info = {it["slug"]: it for _, _, it in all_items()}
+        info = PAGE
         sol = "".join(f'''<a class="card" href="{r}expertise/{s}.html"><h3>{E(info[s]["title"])}</h3><p>{E(t)}</p><span class="more">Learn more {ARROW}</span></a>''' for s, t in d["solutions"] if s in info)
         arts = [a for a in ARTS if d["tag"] in a["industries"]]
         art_sec = f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Insights for {E(d["name"])}</h2></div><a class="link" href="{r}insights.html#{re.sub(r'[^a-z]+','-',d["tag"].lower()).strip('-')}">All {E(d["name"])} insights {ARROW}</a></div><div class="agrid">{"".join(art_card(r, a) for a in arts[:3])}</div></div></section>''' if arts else ""

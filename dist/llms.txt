@@ -6,46 +6,26 @@ Contact: WhatsApp +974 7121 1903, email connect@vishalsudhan.com. Languages: Eng
 
 ## Services
 
-Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise.html), in three stages: Analyse, Automate, Grow.
+Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise.html), in three stages: Analyze, Automate, Grow.
 
-### Analyse: Understand before you spend
+### Analyze (Audit, Scope & Architect)
 
-- [Business Analysis](https://vishalsudhan.com/expertise/business-analysis.html): Turn how your business works into clear requirements, better processes, sound vendor choices and realistic plans.
-  - [System Study](https://vishalsudhan.com/expertise/system-study.html): A clear map of how your business really runs today: people, processes, systems and data.
-  - [Gap Analysis](https://vishalsudhan.com/expertise/gap-analysis.html): See the distance between where your business is and where it needs to be.
-  - [Process Optimization](https://vishalsudhan.com/expertise/process-optimization.html): Remove the delays, duplicate work and hand-offs that slow your team and frustrate your customers.
-  - [RFP Advisory](https://vishalsudhan.com/expertise/rfp-advisory.html): Write the right requirements and choose the right vendor the first time.
-  - [Project Planning](https://vishalsudhan.com/expertise/project-planning.html): Realistic plans, phased scope and budgets that keep digital projects on time and out of trouble.
-- [System Audits](https://vishalsudhan.com/expertise/system-audits.html): An independent health check of your software, website, apps and data, with a clear keep, fix or replace verdict.
-  - [Software Audits](https://vishalsudhan.com/expertise/software-audits.html): An independent check of the software your business depends on.
-  - [Website Audits](https://vishalsudhan.com/expertise/web-audits.html): Make your website work as your best salesperson.
-  - [Mobile App Audits](https://vishalsudhan.com/expertise/app-audits.html): Understand why users install, struggle and leave.
-  - [E-Commerce Audits](https://vishalsudhan.com/expertise/e-commerce-audits.html): Find out why visitors browse but do not buy.
-  - [Legacy Audits](https://vishalsudhan.com/expertise/legacy-audits.html): Decide what to do with old systems safely.
+- [Requirement Gap Analysis](https://vishalsudhan.com/expertise/gap-analysis.html): Find the missing requirements, conflicting assumptions and hidden risks in your project before a single line of code is written.
+- [MVP Phasing Strategy](https://vishalsudhan.com/expertise/mvp-phasing-strategy.html): Turn a long feature wish-list into a lean first release that launches sooner, costs less and proves value before you invest further.
+- [Tech Stack & Architecture Advisory](https://vishalsudhan.com/expertise/tech-advisory.html): Choose technologies that fit your business today and scale with it tomorrow, with a clear blueprint your developers can build on.
+- [UX Audits](https://vishalsudhan.com/expertise/ux-audits.html): Find exactly where visitors and customers get stuck on your website or app, and what to fix first to win more enquiries and sales.
 
-### Automate: Put AI and data to work
+### Automate (AI, Workflows & Data)
 
-- [AI Automation](https://vishalsudhan.com/expertise/ai-automation.html): Find where AI genuinely pays back across calls, WhatsApp, documents and repetitive work, then roll it out safely.
-  - [AI Implementation](https://vishalsudhan.com/expertise/ai-implementation.html): Turn an AI plan into working tools, integrated with your systems and adopted by your team.
-  - [AI Calling & WhatsApp Agents](https://vishalsudhan.com/expertise/ai-agents.html): AI agents that answer calls and messages around the clock, in English and Arabic.
-  - [Business Process Automation](https://vishalsudhan.com/expertise/business-process-automation.html): Let software handle the repetitive work between your tools.
-- [Data & BI](https://vishalsudhan.com/expertise/data-bi.html): Turn scattered data into one trusted view of your business, ready for reporting, decisions and AI.
-  - [BI Dashboards & Reporting](https://vishalsudhan.com/expertise/bi-dashboards.html): One live view of sales, operations and customers.
-  - [Data Strategy](https://vishalsudhan.com/expertise/data-strategy.html): Treat your data as an asset, ready for reporting and AI.
+- [Autonomous AI Agents](https://vishalsudhan.com/expertise/ai-agents.html): AI agents that answer calls and WhatsApp messages around the clock, qualify leads, book appointments and handle routine operations, in English and Arabic.
+- [Business Process Automation](https://vishalsudhan.com/expertise/business-process-automation.html): Remove manual hand-offs, copy-paste and chasing from daily operations, so work flows between people and systems on its own.
+- [Data Analytics & BI Dashboards](https://vishalsudhan.com/expertise/bi-dashboards.html): Live dashboards and automated KPI reports that show leadership exactly how the business is performing, without anyone building spreadsheets.
 
-### Grow: Build and scale on the right platforms
+### Grow (Search, Conversion & Scale)
 
-- [Tech Advisory](https://vishalsudhan.com/expertise/tech-advisory.html): An independent, senior technology voice in your corner when you choose platforms, vendors and budgets.
-- [Digital Platforms](https://vishalsudhan.com/expertise/digital-platforms.html): ERP, CRM, websites, apps and e-commerce, chosen and delivered to fit how your business actually works.
-  - [ERP Implementation](https://vishalsudhan.com/expertise/erp-implementation.html): An ERP your team adopts, delivered without the usual chaos.
-  - [CRM Implementation](https://vishalsudhan.com/expertise/crm-implementation.html): Every lead, customer and conversation in one place.
-  - [Website Development & Implementation](https://vishalsudhan.com/expertise/websites.html): Fast websites that generate enquiries, delivered on time.
-  - [Mobile App Development & Implementation](https://vishalsudhan.com/expertise/mobile-apps.html): Apps your customers keep on their home screen, delivered without the usual risk.
-  - [E-Commerce Development & Implementation](https://vishalsudhan.com/expertise/e-commerce.html): Online stores planned, delivered and launched to sell in the GCC.
-- [Search Strategy](https://vishalsudhan.com/expertise/search-strategy.html): Be found when customers search on Google and when they ask ChatGPT, Gemini or Perplexity for a recommendation.
-  - [SEO Strategy & Consulting](https://vishalsudhan.com/expertise/seo.html): A search strategy that gets you found on Google by the customers who buy.
-  - [AEO Strategy (Answer Engine Optimisation)](https://vishalsudhan.com/expertise/aeo.html): An answer engine optimisation strategy: become the answer, not just a link.
-  - [GEO Strategy (Generative Engine Optimisation)](https://vishalsudhan.com/expertise/geo.html): A generative engine optimisation strategy to get recommended by ChatGPT, Gemini and other AI assistants.
+- [AI Search Visibility (SEO / AEO / GEO)](https://vishalsudhan.com/expertise/ai-search-visibility.html): Be the business customers find on Google, and the one ChatGPT, Gemini and Perplexity recommend when they ask for a provider like you.
+- [Conversion Rate Optimization (CRO)](https://vishalsudhan.com/expertise/conversion-rate-optimization.html): Turn more of the visitors and leads you already have into enquiries, bookings and closed sales, before spending more on traffic.
+- [Go-To-Market Strategy](https://vishalsudhan.com/expertise/go-to-market-strategy.html): A clear plan for launching a new product, service or market: who to target, what to say, which channels to use and how to measure traction.
 
 ## Other pages
 
