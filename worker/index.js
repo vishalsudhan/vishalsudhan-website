@@ -82,6 +82,11 @@ async function contact(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // One canonical host: www -> apex (permanent)
+    if (url.hostname === "www.vishalsudhan.com") {
+      url.hostname = "vishalsudhan.com"; url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/contact") {
       if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
       return contact(request, env);

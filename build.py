@@ -83,7 +83,7 @@ def footer(r):
 {cols}
 <div><p class="fh">Company</p><ul><li><a href="{r}expertise.html">All Expertise</a></li><li><a href="{r}fractional-cdo.html">Fractional CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
 </div>
-<div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
+<div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></span></div>
 </footer>'''
 
 SITEMAP = []
@@ -198,7 +198,7 @@ def cta(r, title="Let's find your first win", text="A free 30-minute call to und
     tone, b1, b2 = ("light", "btn-k", "btn-line") if light else ("dark", "btn-w", "btn-o")
     return f'''<section class="band {tone} cta-band"><div class="wrap cta-in">
 <div><h2>{E(title)}</h2><p>{E(text)}</p></div>
-<div class="btns"><a class="btn {b1}" href="{SITE["calendly"]}" target="_blank" rel="noopener">Book a free call</a><a class="btn {b2}" href="https://wa.me/{SITE["phone_wa"]}">WhatsApp me</a></div>
+<div class="btns"><a class="btn {b1}" href="{r}book-a-call.html#calendar">Book a free call</a><a class="btn {b2}" href="https://wa.me/{SITE["phone_wa"]}">WhatsApp me</a></div>
 </div></section>'''
 
 def crumbs(r, items):
@@ -318,7 +318,7 @@ def detail_page(it):
         ctx = f'<p class="ctx">{E(it["title"])} often goes hand in hand with {lk(rel[0])} and {lk(rel[1])}, and can lead naturally into {lk(rel[2])}.</p>' if len(rel) >= 3 else ""
         reads = [a for a in ARTS if it["slug"] in a["services"]][:3]
         reading = ('<div class="reading"><h3>Further reading</h3><ul>' + "".join(f'<li><a href="{r}insights/{a["slug"]}.html"><span class="tag">{E(a["topic"])}</span>{E(a["title"])}</a></li>' for a in reads) + "</ul></div>") if reads else ""
-        steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(it["steps"]))
+        steps = "".join(f'<li><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(it["steps"]))
         deliver = "".join(f'<div class="card plain"><span class="node sm"></span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for t, d in it["deliver"])
         rel_cards = "".join(f'<a class="card" href="{r}expertise/{x["slug"]}.html"><span class="tag">{E(PILLAR[x["pillar"]]["title"])}</span><h3>{E(x["title"])}</h3><p>{E(x["desc"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in rel)
         others = "".join(f'<a href="{r}expertise/{x["slug"]}.html">{E(x["title"])}</a>' for x in PAGES if x is not it)
@@ -354,7 +354,7 @@ def hub(r):
         cards = "".join(f'<a class="card" href="{r}expertise/{x["slug"]}.html"><h3>{E(x["title"])}</h3><p>{E(x["desc"])}</p><span class="more">Learn more {ARROW}</span></a>' for x in pl["items"])
         areas += f'''<article class="area" id="{pl["slug"]}"><div class="area-h"><span class="st-num">{i+1}</span><div><p class="st-k">{E(pl["title"])} · {E(pl["sub"])}</p><h3>{E(pl["headline"])}</h3><p>{E(pl["tagline"])}</p></div></div><div class="cards4{" c3" if len(pl["items"]) == 3 else ""} pl-cards">{cards}</div></article>'''
     needs = "".join(f'<tr><td>{E(n)}</td><td><a href="{r}expertise/{s}.html">{E(PAGE[s]["title"])} {ARROW}</a></td></tr>' for n, s in NEEDS)
-    steps = "".join(f'<li><b>{i+1}</b><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(dt["approach"]))
+    steps = "".join(f'<li><span><strong>{E(t)}.</strong> {E(d)}</span></li>' for i, (t, d) in enumerate(dt["approach"]))
     why = [("Independent advice", "Recommendations based on your goals, not on a product I need to sell."), ("AI-first delivery", "I build with AI tools every day, so projects move faster and cost less."), ("GCC focus, global reach", "Built around how Gulf businesses work, with clients worldwide: WhatsApp first, Arabic and English, local payments and rules."), ("Accountable for results", "Every engagement has measures agreed up front: hours saved, response times, revenue.")]
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Expertise",None)])}<p class="kicker">Expertise</p><h1>Digital Transformation Consulting</h1><p class="lead">{E(dt["tagline"])}</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div></div></section>
@@ -398,7 +398,7 @@ def cdo(r):
 <div class="scroll"><table class="cmp-t"><thead><tr><th></th><th class="hl">Fractional CDO</th><th>Full-time CDO</th><th>Agency</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>What a Fractional CDO does, month by month</h2></div><div class="cards3">{ph}</div></div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>Three ways to engage</h2><p>Start at the level that fits today and change as you grow.</p></div><div class="tiers">{t}</div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>How it starts</h2></div><ol class="steps"><li><b>1</b><span>Free intro call about your goals</span></li><li><b>2</b><span>Two-week discovery of systems, projects and spend</span></li><li><b>3</b><span>Roadmap and engagement plan agreed</span></li><li><b>4</b><span>Monthly leadership, delivery and reporting</span></li></ol>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>How it starts</h2></div><ol class="steps"><li><span>Free intro call about your goals</span></li><li><span>Two-week discovery of systems, projects and spend</span></li><li><span>Roadmap and engagement plan agreed</span></li><li><span>Monthly leadership, delivery and reporting</span></li></ol>
 <div class="sec-head mt"><h2>Who it is for</h2><p>Owner-led and growing businesses in Qatar and the GCC, typically with several digital projects, systems or vendors to manage.</p></div></div></section>
 {f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>''' if tm else ""}
 <section class="band"><div class="wrap split svc-faq nob"><div><h2>Fractional CDO: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(CDO_FAQ)}</div></div></section>
@@ -536,8 +536,11 @@ def article_page(a):
 
 def book(r):
     opts = "".join(f'<optgroup label="{E(pl["title"])}">' + "".join(f'<option value="{x["slug"]}">{E(x["title"])}</option>' for x in pl["items"]) + "</optgroup>" for pl in PILLARS)
-    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Book a Call",None)])}<h1>Book a Call</h1><p class="lead">Pick a time for a free 30-minute call, or send a short message and I will get back to you.</p><div class="btns"><a class="btn btn-w" href="{SITE["calendly"]}" target="_blank" rel="noopener">Pick a time on Calendly</a><a class="btn btn-o" href="https://wa.me/{SITE["phone_wa"]}">WhatsApp me</a></div></div></section>
-<section class="band"><div class="wrap split">
+    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Book a Call",None)])}<h1>Book a Call</h1><p class="lead">Pick a time for a free 30-minute call, or send a short message and I will get back to you.</p><div class="btns"><a class="btn btn-w" href="#calendar">Pick a time</a><a class="btn btn-o" href="#message">Send a message</a><a class="btn btn-o" href="https://wa.me/{SITE["phone_wa"]}">WhatsApp me</a></div></div></section>
+<section class="band" id="calendar"><div class="wrap"><div class="sec-head"><h2>Pick a time for a free 30-minute call</h2><p>Choose a slot that suits you. You get a calendar invite and a video link straight away.</p></div>
+<div class="cal-embed" data-calendly="{SITE["calendly"]}?hide_gdpr_banner=1&amp;hide_landing_page_details=1"><noscript><a class="btn btn-k" href="{SITE["calendly"]}">Open my calendar</a></noscript><p class="cal-fallback">Calendar not showing? <a href="{SITE["calendly"]}" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
+</div></section>
+<section class="band light" id="message"><div class="wrap"><div class="sec-head"><h2>Or send a message</h2><p>Prefer to write first? Tell me a little about your business and I will reply personally.</p></div><div class="split">
 <form class="form" data-book novalidate action="/api/contact" method="post">
 <div class="f2"><label>Your name<input name="name" required autocomplete="name" maxlength="120"></label><label>Company<input name="company" autocomplete="organization" maxlength="160"></label></div>
 <div class="f2"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="60"></label></div>
@@ -548,10 +551,10 @@ def book(r):
 <div class="btns"><button class="btn btn-k" type="submit" data-send>Send message</button><a class="btn btn-line" data-wa href="https://wa.me/{SITE["phone_wa"]}">Or WhatsApp me</a></div>
 <p class="small">Your message comes straight to my inbox. Add an email or phone number so I can reply.</p>
 </form>
-<div class="panel sent" data-sent hidden tabindex="-1"><h2>Thank you, your message is on its way</h2><p>I will get back to you personally. If it is urgent, message me on <a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp</a>.</p><a class="btn btn-k" href="{SITE["calendly"]}" target="_blank" rel="noopener">Or pick a call time now</a></div>
-<div class="panel"><h3>Book a time directly</h3><p>Choose a slot that suits you for a free 30-minute call.</p><a class="btn btn-k" href="{SITE["calendly"]}" target="_blank" rel="noopener">Open my calendar</a><h3 class="mt">Prefer to reach out directly?</h3><p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a></p><p><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p><p><a href="{SITE["linkedin"]}" rel="noopener" target="_blank">LinkedIn: vishalsudhan</a></p><p>{E(SITE["city"])}</p>
-<h3>What happens next</h3><ol class="mini"><li>I review your message and get back to you</li><li>A 30-minute call at a time that suits you, booked through Calendly</li><li>You get clear next steps, whether we work together or not</li></ol></div>
-</div></section>'''
+<div class="panel sent" data-sent hidden tabindex="-1"><h2>Thank you, your message is on its way</h2><p>I will get back to you personally. If it is urgent, message me on <a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp</a>.</p><a class="btn btn-k" href="#calendar">Or pick a call time now</a></div>
+<div class="panel"><h3>Prefer to reach out directly?</h3><p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a></p><p><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p><p><a href="{SITE["linkedin"]}" rel="noopener" target="_blank">LinkedIn: vishalsudhan</a></p><p>{E(SITE["city"])}</p>
+<h3>What happens next</h3><ol class="mini"><li>I review your message and get back to you</li><li>A 30-minute call at a time that suits you</li><li>You get clear next steps, whether we work together or not</li></ol></div>
+</div></div></section>'''
 
 QUIZ = [("Customer enquiries arrive on phone, WhatsApp, email and web, and are hard to track", "a"),
         ("Staff answer the same customer questions many times a day", "a"),
@@ -567,7 +570,13 @@ def check(r):
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("AI Readiness Check",None)])}<h1>AI Readiness Check</h1><p class="lead">Eight statements, two minutes. See where AI and automation would pay off first in your business.</p></div></section>
 <section class="band"><div class="wrap split">
 <div class="quiz big-quiz" data-check>{qs}</div>
-<div class="panel result" data-result><p class="kicker dk">Your opportunity score</p><p class="score"><b data-score>0</b>/8</p><div class="meter"><span data-bar></span></div><h3 data-title>Tick the statements that apply</h3><p data-text>Your recommendation appears here.</p><a class="btn btn-k" data-cta href="{r}book-a-call.html">Discuss my result</a></div>
+<div class="panel result" data-result><p class="kicker dk">Your opportunity score</p><p class="score"><b data-score>0</b>/8</p><div class="meter"><span data-bar></span></div><h3 data-title>Tick the statements that apply</h3><p data-text>Your recommendation appears here.</p><a class="btn btn-k" data-cta href="{r}book-a-call.html#calendar">Book a call about my result</a>
+<form class="form rc-form" data-rc hidden novalidate><h3>Get your result and next steps by email</h3><p class="small">I will send a short note on where to start, based on your answers. No mailing list.</p>
+<div class="f2"><label>Your name<input name="name" required autocomplete="name" maxlength="120"></label><label>Company<input name="company" autocomplete="organization" maxlength="160"></label></div>
+<div class="f2"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="60"></label></div>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="err" data-rc-err hidden></p><button class="btn btn-line" type="submit">Send me my result</button></form>
+<p class="rc-done" data-rc-done hidden tabindex="-1"><b>Thank you.</b> Your result is with me and I will be in touch personally.</p></div>
 </div></section>'''
 
 def sitemap_page(r):
@@ -586,7 +595,7 @@ def privacy(r):
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Privacy",None)])}<h1>Privacy</h1><p class="lead">How this website handles your information.</p></div></section>
 <section class="band"><div class="wrap prose">
 <h2>What this site collects</h2><p>This is a static website. It does not store the information you type into its forms.</p>
-<h2>Analytics and cookies</h2><p>With your permission, this site uses Google Analytics to understand how visitors use it: which pages are read, how people arrive, and which contact options they use (such as booking a call or opening WhatsApp). Google Analytics sets cookies and processes this data under Google's own privacy policy. IP addresses are anonymised.</p><p>You can turn analytics off at any time with the <a href="#" data-cookie-settings>Cookie settings</a> link at the bottom of every page. Your choice is saved in your browser, and no analytics cookies are set once it is off.</p>
+<h2>Analytics and cookies</h2><p>With your permission, this site uses Google Analytics to understand how visitors use it: which pages are read, how people arrive, and which contact options they use (such as booking a call or opening WhatsApp). Google Analytics sets cookies and processes this data under Google's own privacy policy. IP addresses are anonymised.</p><p>You can turn analytics off at any time with the <button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button> link at the bottom of every page. Your choice is saved in your browser, and no analytics cookies are set once it is off.</p>
 <h2>Forms and messages</h2><p>The Book a Call form and AI readiness check run in your browser. When you choose to send, your own WhatsApp or email app opens with the message ready; nothing is sent until you send it there.</p>
 <h2>Booking a call</h2><p>Call bookings are handled by Calendly, a third-party scheduling service. When you book, Calendly collects the details you enter under its own privacy policy, and shares them with me so I can prepare for the call.</p>
 <h2>Your messages</h2><p>Messages you send are used only to reply to you and discuss your enquiry. They are not sold or shared for marketing.</p>
@@ -667,6 +676,7 @@ def build():
     page("terms.html", "Terms of Use | Vishal Sudhan", "The terms that apply when you use vishalsudhan.com.", terms, prio="0.2")
     page("privacy.html", "Privacy | Vishal Sudhan", "How this website handles your information.", privacy, prio="0.2")
     page("404.html", "Page not found | Vishal Sudhan", "The page you are looking for does not exist.", notfound, index=False)
+    _root404()
     _rd = [("/virtual-cdo.html", "/fractional-cdo.html")] + REDIRECTS
     open(os.path.join(OUT, "_redirects"), "w").write("".join(f"{a} {t} 301\n" + (f"{a[:-5]} {t} 301\n" if a.endswith(".html") else "") for a, t in _rd))
     # robots, sitemap, llms
@@ -685,8 +695,30 @@ def build():
     llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
     llms += [f"- [{a['title']}]({abs_url('insights/' + a['slug'] + '.html')}): {a['summary']}" for a in ARTS]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms) + "\n")
+    clean_urls()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print("built", n, "files")
+
+def _root404():
+    f = os.path.join(OUT, "404.html"); h = open(f).read()
+    h = re.sub(r'((?:href|src)=")(?!https?:|mailto:|tel:|//|#|/|data:)', r'\1/', h)
+    open(f, "w").write(h)
+
+def clean_urls():
+    """Rewrite internal links, canonicals, sitemap, schema and redirects to extensionless URLs."""
+    dom = re.escape(SITE["url"])
+    for root, _, files in os.walk(OUT):
+        for fn in files:
+            if not (fn.endswith((".html", ".xml", ".txt")) or fn == "_redirects"): continue
+            f = os.path.join(root, fn); t = open(f).read()
+            t = re.sub(dom + r'((?:/[\w\-]+)*)/index\.html', lambda m: SITE["url"] + (m.group(1) or "") + "/", t)
+            t = re.sub("(" + dom + r'/[\w\-/]+)\.html\b', r'\1', t)
+            if fn == "_redirects":
+                t = "\n".join((lambda p: p[0] + " " + re.sub(r'\.html(?=$|#)', '', p[1]) + " " + p[2] if len(p) == 3 else " ".join(p))(l.split()) for l in t.strip().splitlines()) + "\n"
+            if fn.endswith(".html"):
+                t = re.sub(r'((?:href|action)=")((?:\.\./)*|/)index\.html', r'\1/', t)
+                t = re.sub(r'((?:href|action)="(?!https?:|mailto:|tel:|//|#|data:)[^"#?]*?)\.html(?=["#?])', r'\1', t)
+            open(f, "w").write(t)
 
 PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'
 
@@ -744,7 +776,7 @@ def industry_page(d):
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>How I help {E(d["name"].lower())} businesses</h2><p>The services that make the biggest difference in your industry.</p></div>
 <div class="cards3">{sol}</div>
 {hook(r, f"Get a roadmap for your {d['name'].lower()} business", "After a short call you receive clear priorities, timelines and costs.", "Request a roadmap", f"{r}book-a-call.html", light=False)}</div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>How we start</h2></div><ol class="steps">{"".join(f"<li><b>{i+1}</b><span>{E(s)}</span></li>" for i, s in enumerate(steps))}</ol>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>How we start</h2></div><ol class="steps">{"".join(f"<li><span>{E(s)}</span></li>" for i, s in enumerate(steps))}</ol>
 <div class="split svc-faq"><div><h2>{E(d["name"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(d["faq"])}</div></div>
 <div class="others"><p class="hook-t">Other industries</p><div class="ind-links">{others}</div></div></div></section>
 {art_sec}

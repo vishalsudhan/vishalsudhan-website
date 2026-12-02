@@ -62,10 +62,10 @@
       if (n) {
         const top = Object.entries(k).sort((a, b) => b[1] - a[1])[0][0];
         const map = {
-          a: ['Start with AI agents', 'Customer conversations are your biggest opportunity. A voice or WhatsApp AI agent on your busiest channel should show results fastest.'],
-          s: ['Start with a system study', 'Manual hand-offs are slowing you down. Map and fix the process, then automate it.'],
-          d: ['Start with BI dashboards', 'Leadership needs live numbers. Connect your data into one dashboard before larger changes.'],
-          g: ['Start with a web audit', 'Your digital presence is not converting. Fix the website and search and AI visibility first.']
+          a: ['Start with Autonomous AI Agents', 'Customer conversations are your biggest opportunity. A voice or WhatsApp AI agent on your busiest channel should show results fastest.'],
+          s: ['Start with Business Process Automation', 'Manual hand-offs are slowing you down. Map and fix the process, then automate it.'],
+          d: ['Start with BI Dashboards', 'Leadership needs live numbers. Connect your data into one dashboard before larger changes.'],
+          g: ['Start with a UX Audit and AI Search Visibility', 'Your digital presence is not converting. Fix the website experience and your visibility on Google and AI assistants first.']
         };
         [title, text] = map[top];
         if (n >= 6) text += ' With this many areas affected, a Fractional CDO roadmap may give the best return.';
@@ -73,11 +73,54 @@
       $('[data-title]', res).textContent = title;
       $('[data-text]', res).textContent = text;
       $('[data-cta]', res).dataset.msg = `My AI readiness score is ${n}/${total}. Recommendation: ${title}.`;
+      res.dataset.score = n; res.dataset.title = title;
+      res.dataset.ticked = on.map((i) => '- ' + i.parentElement.textContent.trim()).join('\n');
+      const rc = $('[data-rc]', res);
+      if (rc && $('[data-rc-done]', res).hidden) rc.hidden = !n;
     };
     chk.addEventListener('change', upd);
-    $('[data-cta]', res).addEventListener('click', (e) => {
-      const m = e.currentTarget.dataset.msg;
-      if (m) { e.preventDefault(); location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Vishal, ' + m + ' I would like to discuss it.'); }
+    const rc = $('[data-rc]', res);
+    if (rc) {
+      const opened = Date.now(), err = $('[data-rc-err]', res), sbtn = $('button[type=submit]', rc);
+      const show = (m) => { err.textContent = m; err.hidden = !m; };
+      rc.addEventListener('input', () => show(''));
+      rc.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = rc.elements;
+        if (!f.name.value.trim()) { show('Please add your name.'); f.name.focus(); return; }
+        if (!f.email.value.trim() && !f.phone.value.trim()) { show('Please add an email or phone number.'); f.email.focus(); return; }
+        if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { show('Please check the email address.'); f.email.focus(); return; }
+        const d = Object.fromEntries(new FormData(rc));
+        d.topic = `AI Readiness Check: ${res.dataset.score}/${total}, ${res.dataset.title}`;
+        d.msg = `Readiness check result\nScore: ${res.dataset.score}/${total}\nRecommendation: ${res.dataset.title}\n\nStatements ticked:\n${res.dataset.ticked}`;
+        d.page = location.href; d.t = opened;
+        sbtn.disabled = true; sbtn.textContent = 'Sending…';
+        try {
+          const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+          rc.hidden = true; const done = $('[data-rc-done]', res); done.hidden = false; done.focus();
+          document.dispatchEvent(new CustomEvent('vs:lead', { detail: { topic: 'readiness_check', method: 'readiness_form' } }));
+        } catch (x) {
+          show('Sorry, that did not send. Please try again, or WhatsApp me.');
+          document.dispatchEvent(new CustomEvent('vs:form_error', { detail: { error: String(x.message || x).slice(0, 40) } }));
+        } finally { sbtn.disabled = false; sbtn.textContent = 'Send me my result'; }
+      });
+    }
+  }
+
+  // Calendly inline embed (book-a-call page)
+  const cal = $('[data-calendly]');
+  if (cal) {
+    const load = () => {
+      if (cal.dataset.loaded) return; cal.dataset.loaded = 1;
+      const w = document.createElement('div'); w.className = 'calendly-inline-widget'; w.dataset.url = cal.dataset.calendly; cal.prepend(w);
+      const sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; document.head.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '400px' }); io.observe(cal); } else load();
+    window.addEventListener('message', (e) => {
+      if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+      if (e.data.event === 'calendly.event_scheduled') document.dispatchEvent(new CustomEvent('vs:lead', { detail: { topic: 'calendly', method: 'calendly_booking' } }));
     });
   }
 
@@ -236,7 +279,7 @@
     banner.className = 'cookie';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie consent');
-    const priv = (document.querySelector('a[href$="privacy.html"]') || {}).getAttribute ? document.querySelector('a[href$="privacy.html"]').getAttribute('href') : 'privacy.html';
+    const priv = (document.querySelector('a[href$="privacy"]') || {}).getAttribute ? document.querySelector('a[href$="privacy"]').getAttribute('href') : '/privacy';
     banner.innerHTML = '<p>This site uses Google Analytics cookies to understand which pages help visitors most. <a href="' + priv + '">Privacy</a></p><div class="cookie-b"><button type="button" class="btn btn-w" data-c="1">Allow analytics</button><button type="button" class="btn btn-o" data-c="0">Turn off</button></div>';
     banner.addEventListener('click', (e) => {
       const b = e.target.closest('[data-c]'); if (!b) return;
@@ -276,8 +319,8 @@
     else if (h.includes('wa.me')) type = 'whatsapp';
     else if (h.startsWith('mailto:')) type = 'email';
     else if (h.startsWith('tel:')) type = 'phone';
-    else if (/book-a-call\.html/.test(h)) type = 'book_call_page';
-    else if (/ai-readiness-check\.html/.test(h)) type = 'readiness_check_page';
+    else if (/book-a-call/.test(h)) type = 'book_call_page';
+    else if (/ai-readiness-check/.test(h)) type = 'readiness_check_page';
     else if (h.includes('linkedin.com')) type = 'linkedin';
     else if (h.includes('webcastle.qa')) type = 'webcastle';
     if (!type) return;
@@ -287,7 +330,7 @@
       book_call_page: 'book_call_click', readiness_check_page: 'readiness_check_click', linkedin: 'linkedin_click', webcastle: 'webcastle_click' }[type];
     track(named, params);                                       // named events for key-event reporting
   });
-  document.addEventListener('vs:lead', (e) => track('generate_lead', { method: 'contact_form', topic: e.detail.topic, page_type: pageType() }));
+  document.addEventListener('vs:lead', (e) => track('generate_lead', { method: e.detail.method || 'contact_form', topic: e.detail.topic, page_type: pageType() }));
   document.addEventListener('vs:form_error', (e) => track('form_error', e.detail));
   document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) { const t = e.target.querySelector('[name=topic]'); track('book_form_send', { method: 'form', topic: t ? t.value || 'not_sure' : '', page_type: pageType() }); } }, true);
 }

@@ -649,3 +649,19 @@ a.ms-l:hover{color:var(--tl)}
 .panel.sent .btn{margin-top:8px}
 button[disabled]{opacity:.6;cursor:wait}
 [hidden]{display:none!important}
+/* Step numbers drawn by CSS so text readers see one number */
+.steps{counter-reset:st}
+.steps li::before{counter-increment:st;content:counter(st);font-family:var(--disp);font-size:28px;font-weight:700;line-height:1}
+/* Footer cookie settings as a button styled like a link */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ft-legal .linkbtn{text-decoration:none}
+.ft-legal .linkbtn:hover{text-decoration:underline}
+/* Calendly embed */
+.cal-embed{background:#fff;border:1px solid var(--line,#e5e5e5);border-radius:6px;overflow:hidden}
+.cal-embed .calendly-inline-widget{min-width:300px;height:720px}
+.cal-fallback{margin:0;padding:12px 20px;font-size:14px;border-top:1px solid var(--line,#e5e5e5)}
+@media (max-width:860px){.cal-embed .calendly-inline-widget{height:1000px}}
+/* Readiness-check lead form */
+.rc-form{margin-top:28px;padding-top:24px;border-top:1px solid rgba(0,0,0,.12)}
+.rc-form h3{margin:0 0 6px}
+.rc-done{margin-top:24px}
