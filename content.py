@@ -220,7 +220,7 @@ RELATED = {
 TESTIMONIALS = [
     {"name": "Arianit Kastrati", "role": "Project Development Manager", "company": "PRO-DON CM",
      "quote": "I met Vishal few months back for a software idea I had and needed to be developed, and Vishal and his team were very professional and eager to help me finalize the idea and come up with a solution. Vishal is a great team player and forward thinking professional. Can't wait to finalize the software with him and WebCastle team!",
-     "photo": "arianit-kastrati.jpg", "audio": "", "source": "LinkedIn recommendation, October 2022"},
+     "photo": "arianit-kastrati.jpg", "audio": "", "source": "LinkedIn recommendation"},
 ]
 
 # Industry landing pages. "keyword" is the main search phrase each page targets.

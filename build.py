@@ -98,7 +98,7 @@ def person_ld():
          "worksFor": {"@type": "Organization", "name": "WebCastle", "url": "https://www.webcastle.qa"},
          "address": {"@type": "PostalAddress", "addressLocality": "Doha", "addressCountry": "QA"},
          "url": SITE["url"] + "/", "image": SITE["url"] + "/assets/vishal-hero-c.jpg",
-         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mahatma Gandhi University, Kerala"}, "knowsLanguage": ["English", "Malayalam"], "knowsAbout": SKILLS}
+         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mahatma Gandhi University, Kerala"}, "knowsLanguage": ["English", "Malayalam"], "knowsAbout": ["Digital Transformation"] + [x["title"] for x in PAGES]}
     if SITE.get("linkedin"): p["sameAs"] = [SITE["linkedin"]]
     return p
 
@@ -406,7 +406,6 @@ def cdo(r):
 
 def about(r):
     tl = "".join(f'<li><span class="tl-p">{fill(p)}</span><div><h3>{fill(ro)}</h3>{f'<p class="tl-o">{fill(o)}</p>' if o else ""}<p>{fill(n)}</p></div></li>' for p, ro, o, n in TIMELINE)
-    areas = "".join(f'<a href="{r}{SKILL_LINKS.get(s, "expertise.html")}">{E(s)}</a>' for s in SKILLS)
     tools = "".join(f"<li>{E(t)}</li>" for t in TOOLS)
     creds = ('<h3>Credentials</h3><ul class="ticks dark-t">' + "".join(f"<li>{E(c)}</li>" for c in CREDENTIALS) + "</ul>") if CREDENTIALS else '<h3>Credentials</h3><p><span class="fill">[Add certifications and education]</span></p>'
     media = "".join(f'<figure class="media"><img class="photo" src="{r}{m[2]}" width="1200" height="900" alt="{E(m[0])}" loading="lazy"><figcaption><b>{E(m[0])}</b><span>{E(m[1])}</span></figcaption></figure>' for m in MEDIA)
@@ -421,7 +420,7 @@ def about(r):
 <div>{media}</div></div></section>
 <section class="band"><div class="wrap split">
 <div><h2>Experience</h2><ol class="timeline">{tl}</ol></div>
-<div><h2>Expertise</h2><div class="ind-links">{areas}</div><a class="link mt2" href="{r}expertise.html">Explore my expertise {ARROW}</a><h3 class="mt3">Tools I build with</h3><ul class="chips-l">{tools}</ul>{creds}</div></div></section>
+<div><h2>Tools I build with</h2><ul class="chips-l">{tools}</ul>{creds}</div></div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>How I work</h2></div><div class="cards4">{"".join(f'<div class="card plain"><h3>{E(a)}</h3><p>{E(c)}</p></div>' for a, c in pr)}</div></div></section>
 {cta(r)}'''
 
