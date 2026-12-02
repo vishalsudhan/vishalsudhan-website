@@ -723,7 +723,12 @@ def build():
         if m: return f"/expertise/{m.group(1)}.html"
         return t
     _rd = [("/virtual-cdo.html", "/fractional-cdo.html")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
-    open(os.path.join(OUT, "_redirects"), "w").write("".join(f"{a} {t} 301\n" + (f"{a[:-5]} {t} 301\n" if a.endswith(".html") else "") for a, t in _rd))
+    _seen, _lines = set(), []
+    for a, t in _rd:
+        for src in ([a, a[:-5]] if a.endswith(".html") else [a]):
+            if src not in _seen and src.rstrip("/") != t.replace(".html", "").rstrip("/"):
+                _seen.add(src); _lines.append(f"{src} {t} 301\n")
+    open(os.path.join(OUT, "_redirects"), "w").write("".join(_lines))
     # robots, sitemap, llms
     open(os.path.join(OUT, "robots.txt"), "w").write(
         "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {a}\nAllow: /\n\n" for a in ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) +
