@@ -2,7 +2,7 @@
 
 > Vishal Sudhan is an AI-first digital transformation consultant based in Doha, Qatar, and Director for Qatar and the GCC at WebCastle, with experience consulting 250+ brands globally. He helps businesses in Qatar, across the GCC and worldwide with system studies, software and platform audits, AI agents and business automation, BI dashboards and data strategy, ERP and CRM implementation, e-commerce, mobile apps, websites, SEO, AEO and GEO. He also offers a Fractional CDO (fractional Chief Digital Officer) service.
 
-Contact: WhatsApp +974 7121 1903, email connect@vishalsudhan.com. Languages: English and Malayalam. Area served: Qatar, Saudi Arabia, UAE, Kuwait, Bahrain, Oman, and clients worldwide (remote).
+Contact: WhatsApp +974 7121 1903, email connect@vishalsudhan.com. Languages: English and Malayalam. Area served: Qatar (on-site, based in Doha), Saudi Arabia, Kuwait, Bahrain and Oman (on-site or remote), and clients worldwide (remote).
 
 ## Services
 
@@ -30,6 +30,9 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 ## Other pages
 
 - [Fractional CDO](https://vishalsudhan.com/fractional-cdo): part-time Chief Digital Officer for growing businesses
+- [Qatar](https://vishalsudhan.com/qatar): digital transformation and AI consulting on-site in Doha and across Qatar
+- [Fractional CDO in Qatar](https://vishalsudhan.com/qatar/fractional-cdo): part-time Chief Digital Officer, on-site in Doha
+- [Worldwide](https://vishalsudhan.com/worldwide): remote engagements for clients worldwide
 - [AI Readiness Check](https://vishalsudhan.com/ai-readiness-check): free two-minute assessment
 - [About](https://vishalsudhan.com/about)
 - [Book a Call](https://vishalsudhan.com/book-a-call)

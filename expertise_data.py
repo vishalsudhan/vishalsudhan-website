@@ -21,7 +21,7 @@ PAGES = [
 "title": "Requirement Analysis",
 "desc": "De-risking scope & catching blind spots before build",
 "h1": "Requirement Analysis for Software & App Projects",
-"seo_title": "Requirement Analysis Consulting in Qatar | Vishal Sudhan",
+"seo_title": "Requirement Analysis Consulting in Qatar & GCC | Vishal Sudhan",
 "meta": "Requirement analysis for software, app and ERP projects in Qatar and the GCC. Find missing requirements and hidden risks before you sign or build.",
 "lead": "Find the missing requirements, conflicting assumptions and hidden risks in your project before a single line of code is written.",
 "intro": [
@@ -53,7 +53,7 @@ PAGES = [
 "title": "MVP Strategy",
 "desc": "Cutting scope bloat into lean, profitable releases",
 "h1": "MVP Strategy for Apps & Software",
-"seo_title": "MVP Strategy for Apps & Software in Qatar | Vishal Sudhan",
+"seo_title": "MVP Strategy for Apps & Software in Qatar & GCC | Vishal Sudhan",
 "meta": "Turn a long feature list into a lean MVP and clear release phases. Launch sooner, spend less up front and prove value before investing further.",
 "lead": "Turn a long feature wish-list into a lean first release that launches sooner, costs less and proves value before you invest further.",
 "intro": [
@@ -85,7 +85,7 @@ PAGES = [
 "title": "Tech Stack Advisory",
 "desc": "Choosing scalable technologies & build blueprints",
 "h1": "Tech Stack Advisory & Architecture",
-"seo_title": "Tech Stack Advisory in Qatar | Vishal Sudhan",
+"seo_title": "Tech Stack Advisory in Qatar & GCC | Vishal Sudhan",
 "meta": "Independent tech stack and architecture advice for businesses in Qatar and the GCC. Choose scalable platforms and get a clear build blueprint.",
 "lead": "Choose technologies that fit your business today and scale with it tomorrow, with a clear blueprint your developers can build on.",
 "intro": [
@@ -117,7 +117,7 @@ PAGES = [
 "title": "UI/UX Audits",
 "desc": "Pinpointing buyer friction & usability bottlenecks",
 "h1": "UI/UX Audits for Websites & Apps",
-"seo_title": "UI/UX Audit for Websites & Apps in Qatar | Vishal Sudhan",
+"seo_title": "UI/UX Audit for Websites & Apps in Qatar & GCC | Vishal Sudhan",
 "meta": "UI/UX audits for websites, e-commerce stores and mobile apps in Qatar and the GCC. Find where buyers get stuck and what to fix first to win more sales.",
 "lead": "Find exactly where visitors and customers get stuck on your website or app, and what to fix first to win more enquiries and sales.",
 "intro": [
@@ -150,7 +150,7 @@ PAGES = [
 "title": "AI Agents",
 "desc": "24/7 AI voice & WhatsApp agents for sales & ops",
 "h1": "AI Agents for Voice & WhatsApp",
-"seo_title": "AI Agents for Voice & WhatsApp in Qatar | Vishal Sudhan",
+"seo_title": "AI Agents for Voice & WhatsApp in Qatar & GCC | Vishal Sudhan",
 "meta": "AI voice and WhatsApp agents for businesses in Qatar and the GCC. Answer every call and message 24/7, qualify leads and book appointments.",
 "lead": "AI agents that answer calls and WhatsApp messages around the clock, qualify leads, book appointments and handle routine operations, in English and Arabic.",
 "intro": [
@@ -182,7 +182,7 @@ PAGES = [
 "title": "Workflow Automation",
 "desc": "Eliminating manual handoffs & repetitive workflows",
 "h1": "Workflow Automation for Business Operations",
-"seo_title": "Workflow Automation in Qatar | Vishal Sudhan",
+"seo_title": "Workflow Automation in Qatar & GCC | Vishal Sudhan",
 "meta": "Workflow automation for companies in Qatar and the GCC. Remove manual hand-offs, re-typing and chasing, and let work flow between systems.",
 "lead": "Remove manual hand-offs, copy-paste and chasing from daily operations, so work flows between people and systems on its own.",
 "intro": [
@@ -214,7 +214,7 @@ PAGES = [
 "title": "Data Analytics & BI",
 "desc": "Automated KPI reporting & executive visibility",
 "h1": "Data Analytics & BI Dashboards",
-"seo_title": "Data Analytics & BI Dashboards in Qatar | Vishal Sudhan",
+"seo_title": "Data Analytics & BI Dashboards in Qatar & GCC | Vishal Sudhan",
 "meta": "Data analytics and BI dashboards for businesses in Qatar and the GCC. Live executive dashboards and automated KPI reports, without manual spreadsheets.",
 "lead": "Live dashboards and automated KPI reports that show leadership exactly how the business is performing, without anyone building spreadsheets.",
 "intro": [
@@ -247,7 +247,7 @@ PAGES = [
 "title": "AI Search & SEO",
 "desc": "Ranking #1 on Google & AI engines",
 "h1": "AI Search & SEO: Google, ChatGPT & Gemini",
-"seo_title": "AI Search & SEO Services in Qatar | Vishal Sudhan",
+"seo_title": "AI Search & SEO Services in Qatar & GCC | Vishal Sudhan",
 "meta": "SEO, AEO and GEO for businesses in Qatar and the GCC. Rank higher on Google and get recommended by ChatGPT, Gemini and Perplexity.",
 "lead": "Be the business customers find on Google, and the one ChatGPT, Gemini and Perplexity recommend when they ask for a provider like you.",
 "intro": [
@@ -279,7 +279,7 @@ PAGES = [
 "title": "Conversion Rate Optimization",
 "desc": "Turning existing traffic & leads into closed revenue",
 "h1": "Conversion Rate Optimization (CRO)",
-"seo_title": "Conversion Rate Optimization (CRO) in Qatar | Vishal Sudhan",
+"seo_title": "Conversion Rate Optimization (CRO) in Qatar & GCC | Vishal Sudhan",
 "meta": "Conversion rate optimization for businesses in Qatar and the GCC. Turn more of your existing traffic and leads into enquiries, bookings and sales.",
 "lead": "Turn more of the visitors and leads you already have into enquiries, bookings and closed sales, before spending more on traffic.",
 "intro": [
