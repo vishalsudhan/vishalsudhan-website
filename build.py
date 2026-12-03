@@ -495,6 +495,13 @@ def load_articles():
             meta[k.strip()] = v.strip().strip('"')
         md = markdown.Markdown(extensions=["tables", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2-3"}})
         html_body = md.convert(body)
+        def _label(m):
+            heads = [__import__("html").unescape(re.sub(r"<[^>]+>", "", h)).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", m.group(0), re.S)]
+            def row(rm):
+                i = iter(heads)
+                return re.sub(r"<td([^>]*)>", lambda c: f'<td{c.group(1)} data-label="{E(next(i, ""))}">', rm.group(0))
+            return '<div class="tbl-wrap">' + re.sub(r"<tr>.*?</tr>", row, m.group(0), flags=re.S) + "</div>"
+        html_body = re.sub(r"<table>.*?</table>", _label, html_body, flags=re.S)
         toc = [(t["id"], t["name"], [(c["id"], c["name"]) for c in t.get("children", [])]) for t in md.toc_tokens]
         words = len(re.sub(r"<[^>]+>", " ", html_body).split())
         d = datetime.date.fromisoformat(meta["date"])
@@ -502,7 +509,8 @@ def load_articles():
         svcs = [x.strip() for x in meta.get("services", "").split(",") if x.strip()]
         arts.append(dict(services=svcs, slug=os.path.basename(f)[:-3], title=meta["title"], seo_title=meta.get("seo_title", ""), summary=meta["summary"], topic=meta["topic"],
                          industries=inds, date=d, date_txt=f"{d.day} {d.strftime('%B %Y')}", mins=max(3, round(words / 200)),
-                         featured=meta.get("featured") == "true", body=html_body, toc=toc))
+                         featured=meta.get("featured") == "true", body=html_body, toc=toc,
+                         faq=[(re.sub(r"<[^>]+>", "", q), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", ans)).strip()) for q, ans in re.findall(r'<h2[^>]*>([^<]*\?)</h2>\s*<p>(.*?)</p>', html_body, re.S)] if meta.get("faq") == "true" else []))
     # Only publish articles whose date has arrived (Qatar time); a daily rebuild publishes the rest on schedule.
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date()
     live = {a["slug"] for a in arts if a["date"] <= today}
@@ -708,7 +716,7 @@ def build():
                "author": P, "publisher": P, "image": U + "/assets/og-image.jpg", "mainEntityOfPage": abs_url(f'insights/{a["slug"]}.html'),
                "articleSection": a["topic"], "keywords": a["topic"], "inLanguage": "en"}
         page(f'insights/{a["slug"]}.html', a["seo_title"] or (a["title"] + ("" if len(a["title"]) > 52 else " | Vishal Sudhan")), a["summary"] if len(a["summary"]) <= 160 else a["summary"][:157].rsplit(" ", 1)[0] + "…", article_page(a), "insights.html", ogtype="article", prio="0.7", lastmod=a["date"].isoformat(),
-             ld=[art, crumbs_ld([("Home", "index.html"), ("Insights", "insights.html"), (a["title"], f'insights/{a["slug"]}.html')])])
+             ld=[art, crumbs_ld([("Home", "index.html"), ("Insights", "insights.html"), (a["title"], f'insights/{a["slug"]}.html')])] + ([faq_ld(a["faq"])] if a["faq"] else []))
     page("testimonials.html", "Client Testimonials | Vishal Sudhan, Doha", "What clients in Qatar and the GCC say about working with Vishal Sudhan on AI, automation, systems and digital growth.",
          testimonials, "testimonials.html", seo=("Client testimonials for digital transformation in Qatar", "What business owners and managers say about working with Vishal Sudhan on software, AI, automation and digital growth. " + AREAS_TXT), ld=[crumbs_ld([("Home", "index.html"), ("Testimonials", "testimonials.html")])], prio="0.7")
     page("about.html", "About Vishal Sudhan | Digital Transformation Consultant, Doha", "Vishal Sudhan is Director for Qatar and the GCC at WebCastle and an AI-first digital transformation consultant based in Doha.",

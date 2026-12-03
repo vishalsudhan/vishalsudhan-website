@@ -716,3 +716,13 @@ a.exp-btn{text-decoration:none}
 .reach a span:last-child{font-weight:600;word-break:break-word}
 .reach li>div span:last-child{font-weight:600}
 .reach a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+/* Article tables: full table on desktop, stacked cards on phones */
+@media (max-width:640px){
+  .prose .tbl-wrap table,.prose .tbl-wrap tbody,.prose .tbl-wrap tr,.prose .tbl-wrap td{display:block;width:100%}
+  .prose .tbl-wrap thead{display:none}
+  .prose .tbl-wrap tr{border:1px solid #e3e3e3;border-radius:6px;padding:14px 16px;margin:0 0 14px;background:#fafaf8}
+  .prose .tbl-wrap td{border:0!important;padding:6px 0!important}
+  .prose .tbl-wrap td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#777;margin-bottom:2px}
+  .prose .tbl-wrap td:first-child{font-size:20px}
+  .prose .tbl-wrap td:first-child::before{display:none}
+}

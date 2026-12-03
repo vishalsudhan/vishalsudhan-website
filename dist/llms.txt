@@ -36,6 +36,7 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 
 ## Insights
 
+- [The “Invisible Business” in the AI Search Era: Why Qatari Companies Must Move From SEO to AEO and GEO](https://vishalsudhan.com/insights/invisible-business-ai-search-qatar): Ranking on Google is no longer enough. Learn how Qatari businesses can use SEO, AEO, and GEO to get recommended by ChatGPT, Gemini, and Perplexity.
 - [What an AI calling agent can and cannot do for a business in Qatar and the GCC](https://vishalsudhan.com/insights/ai-calling-agents-gcc): A practical guide to voice and WhatsApp AI agents for businesses in Qatar and the GCC: where they deliver real value, where they fall short, and how to roll one out without upsetting customers.
 - [Seven signs your website is costing you leads in Qatar](https://vishalsudhan.com/insights/website-costing-leads): Your website may look fine and still be quietly losing enquiries from customers in Qatar and the GCC. Here are seven warning signs and what to do about each one.
 - [WhatsApp automation in Qatar: where to start and what to avoid](https://vishalsudhan.com/insights/whatsapp-automation-start): WhatsApp is the main customer channel for many businesses in Qatar and the GCC. Here is how to automate it sensibly, from quick replies to the WhatsApp Business API and AI agents.

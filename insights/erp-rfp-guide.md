@@ -4,7 +4,7 @@ summary: A clear request for proposal is the cheapest insurance against a failed
 topic: Strategy
 industries: Retail & E-commerce, Trading & Distribution, All industries
 services: tech-stack-advisory, requirement-analysis
-date: 2026-12-28
+date: 2026-12-14
 ---
 
 ## Why the RFP decides the project

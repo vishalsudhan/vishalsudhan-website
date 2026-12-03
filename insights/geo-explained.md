@@ -4,14 +4,14 @@ summary: Generative engine optimisation is about being mentioned and described c
 topic: SEO & AI Search
 industries: Hospitality, Healthcare, All industries
 services: ai-search-seo, ui-ux-audits
-date: 2026-12-14
+date: 2027-01-11
 ---
 
 ## A new place where customers ask for recommendations
 
 People increasingly ask AI assistants questions they used to type into Google: "best dental clinic in Doha", "which exchange house in Qatar has good rates", "a florist that delivers today in West Bay", "an ERP consultant in Riyadh". The assistant replies with a short answer and a handful of names.
 
-If your business is not among those names, or is described incorrectly, you have lost the customer before they ever saw your website. **[Generative engine optimisation (GEO)](../expertise/grow/ai-search-seo.html)** is the practice of improving how AI systems understand, describe and recommend your business.
+If your business is not among those names, or is described incorrectly, you have lost the customer before they ever saw your website. **[Generative engine optimisation (GEO)](../expertise/grow/ai-search-seo.html)** is the practice of improving how AI systems understand, describe and recommend your business. For why a page-one Google ranking is no longer enough on its own, see [the "invisible business" in the AI search era](invisible-business-ai-search-qatar.html).
 
 ## How GEO relates to SEO and AEO
 
