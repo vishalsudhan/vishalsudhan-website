@@ -703,3 +703,16 @@ a.exp-btn{text-decoration:none}
 .pl-svc .card .c-desc{font-weight:600;color:var(--ink,#111)}
 .cards4.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:860px){.pl-row{grid-template-columns:minmax(0,1fr)}.pl-row .pl-box{padding:28px}.pl-row .pl-box h3{font-size:36px}.pl-list{padding:4px 24px}.cards4.c2{grid-template-columns:minmax(0,1fr)}}
+/* Direct-contact list with icons (Book a Call page) */
+.reach{list-style:none;margin:8px 0 28px;padding:0}
+.reach li+li{border-top:1px solid #e2e2df}
+.reach a,.reach li>div{display:flex;align-items:center;gap:14px;padding:14px 0;text-decoration:none;color:inherit}
+.reach .ri{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #ddd;color:var(--ink,#111)}
+.reach .ri.wa,.reach .ri.li{border:0}
+.reach .ri svg{width:20px;height:20px}
+.reach .ri.wa{background:#25d366;color:#fff}
+.reach .ri.li{background:#0a66c2;color:#fff}
+.reach small{display:block;font-size:13px;color:#777;line-height:1.2;margin-bottom:2px}
+.reach a span:last-child{font-weight:600;word-break:break-word}
+.reach li>div span:last-child{font-weight:600}
+.reach a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}

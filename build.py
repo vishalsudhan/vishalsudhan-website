@@ -190,6 +190,8 @@ def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website"
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w").write(link_webcastle(doc))
 
+MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5h18v11H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 7 8.5 6.5L20.5 7"/></svg>'
+PIN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>'
 WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
 def sticky_cta(r):
@@ -584,7 +586,11 @@ def book(r):
 <p class="small">Your message comes straight to my inbox. Add an email or phone number so I can reply.</p>
 </form>
 <div class="panel sent" data-sent hidden tabindex="-1"><h2>Thank you, your message is on its way</h2><p>I will get back to you personally. If it is urgent, message me on <a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp</a>.</p><a class="btn btn-k" href="#calendar">Or pick a call time now</a></div>
-<div class="panel"><h3>Prefer to reach out directly?</h3><p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a></p><p><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p><p><a href="{SITE["linkedin"]}" rel="noopener" target="_blank">LinkedIn: vishalsudhan</a></p><p>{E(SITE["city"])}</p>
+<div class="panel"><h3>Prefer to reach out directly?</h3><ul class="reach">
+<li><a href="https://wa.me/{SITE["phone_wa"]}"><span class="ri wa">{WA_ICON}</span><span><small>WhatsApp</small>{E(SITE["phone"])}</span></a></li>
+<li><a href="mailto:{SITE["email"]}"><span class="ri">{MAIL_ICON}</span><span><small>Email</small>{E(SITE["email"])}</span></a></li>
+<li><a href="{SITE["linkedin"]}" rel="noopener" target="_blank"><span class="ri li">{LI_ICON}</span><span><small>LinkedIn</small>vishalsudhan</span></a></li>
+<li><div><span class="ri">{PIN_ICON}</span><span><small>Based in</small>{E(SITE["city"])}</span></div></li></ul>
 <h3>What happens next</h3><ol class="mini"><li>I review your message and get back to you</li><li>A 30-minute call at a time that suits you</li><li>You get clear next steps, whether we work together or not</li></ol></div>
 </div></div></section>'''
 
