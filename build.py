@@ -160,7 +160,8 @@ def link_webcastle(doc):
             parts[i] = re.sub(r"\bWebCastle\b", f'<a class="wc-link" href="{WC_URL}" target="_blank" rel="noopener">WebCastle</a>', s)
     return head + sep + "".join(parts)
 
-def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website", img="assets/og-image.jpg", prio="0.7", lastmod="2026-11-30", preload=None, sticky=True, index=True):
+def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website", img="assets/og-image.jpg", prio="0.7", lastmod="2026-11-30", preload=None, sticky=True, index=True, social_title=None, social_desc=None):
+    st, sd = social_title or title.replace(" in Qatar & GCC", ""), social_desc or desc
     depth = path.count("/")
     r = "../" * depth
     url = abs_url(path)
@@ -181,14 +182,14 @@ def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website"
 <meta name="ga-id" content="{SITE.get("ga_id", "")}">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="{E(SITE["name"])}">
-<meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
+<meta property="og:title" content="{E(st)}">
+<meta property="og:description" content="{E(sd)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE["url"]}/{img}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{E(title)}">
-<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:title" content="{E(st)}">
+<meta name="twitter:description" content="{E(sd)}">
 <meta name="twitter:image" content="{SITE["url"]}/{img}">
 <link rel="icon" href="{r}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{r}assets/icon-180.png">
@@ -265,7 +266,8 @@ def home(r):
     return f'''
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
-<p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])} · Based in Doha · Consulting worldwide</p>
+<p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])}</p>
+<div class="loc-badges"><a href="{r}qatar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Based in Doha, Qatar</a><a href="{r}worldwide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>Consulting clients worldwide</a></div>
 <h1>Turn your systems, data and AI into measurable growth.</h1>
 <p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
@@ -810,9 +812,9 @@ def build():
            "areaServed": AREA_SERVED, "founder": P, "priceRange": "$$",
            "knowsLanguage": ["en", "ml"]}
     web = {"@type": "WebSite", "@id": U + "/#website", "url": U + "/", "name": SITE["name"], "publisher": P, "inLanguage": "en"}
-    home_t = "AI & Digital Transformation Consultant in Doha, Qatar | Vishal Sudhan"
-    page("index.html", home_t, "AI-first digital transformation consultant in Doha, Qatar. System studies, software audits, AI agents, automation, BI dashboards, ERP, CRM and websites.",
-         home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, workflow automation, BI dashboards, ERP and CRM implementation, and AI search and SEO. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-c.jpg")
+    home_t = "AI & Digital Transformation Consultant, Doha & Worldwide | Vishal Sudhan"
+    page("index.html", home_t, "AI-first digital transformation consultant based in Doha, consulting worldwide. System studies, software audits, AI agents, automation, BI dashboards and Fractional CDO.",
+         home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, workflow automation, BI dashboards, ERP and CRM implementation, and AI search and SEO. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-c.jpg", social_title="Vishal Sudhan | AI-First Digital Transformation Consultant & Fractional CDO", social_desc="Based in Doha, consulting worldwide. I help businesses turn their systems, data and AI into measurable growth: audits, AI agents, automation, BI dashboards and Fractional CDO leadership.")
     page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, CRO and go-to-market.",
          hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
          ld=[faq_ld(EXPERTISE_FAQ + DT_OVERVIEW["faq"]), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": x["title"], "url": abs_url(sp(x["slug"]))} for i, x in enumerate(PAGES)]}, crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html")])], prio="0.9")

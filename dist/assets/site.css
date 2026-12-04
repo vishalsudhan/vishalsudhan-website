@@ -737,3 +737,8 @@ a.exp-btn{text-decoration:none}
 .dark .wiw-p .btn-k{background:#fff;color:#111}
 @media(max-width:860px){.wiw-g{grid-template-columns:minmax(0,1fr)}}
 .wiw-p .tag{justify-self:start}
+.loc-badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.loc-badges a{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:#fff;text-decoration:none;border:1px solid var(--tl);border-radius:4px;padding:8px 14px}
+.loc-badges a:hover{background:var(--tl);color:var(--dk)}
+.loc-badges svg{width:18px;height:18px;color:var(--tl)}
+.loc-badges a:hover svg{color:var(--dk)}
