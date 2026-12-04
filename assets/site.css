@@ -737,10 +737,9 @@ a.exp-btn{text-decoration:none}
 .dark .wiw-p .btn-k{background:#fff;color:#111}
 @media(max-width:860px){.wiw-g{grid-template-columns:minmax(0,1fr)}}
 .wiw-p .tag{justify-self:start}
-.loc-badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
-.loc-badges a{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:#fff;text-decoration:none;border:1px solid var(--tl);border-radius:4px;padding:8px 14px}
-.loc-badges a:hover{background:var(--tl);color:var(--dk)}
-.loc-badges svg{width:18px;height:18px;color:var(--tl)}
-.loc-badges a:hover svg{color:var(--dk)}
-@media(max-width:480px){.loc-badges a{font-size:14px;padding:7px 11px;gap:7px}.loc-badges svg{width:16px;height:16px}}
-@media(max-width:400px){.loc-badges a{font-size:13px;white-space:nowrap;padding:7px 10px}}
+.loc-badges{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 26px}
+.loc-badges a{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:700;color:var(--dk);background:var(--tl);text-decoration:none;border:1px solid var(--tl);border-radius:4px;padding:10px 16px}
+.loc-badges a:hover{background:#fff;border-color:#fff}
+.loc-badges svg{width:20px;height:20px;color:var(--dk)}
+@media(max-width:480px){.loc-badges a{font-size:15px;padding:8px 12px;gap:7px}.loc-badges svg{width:17px;height:17px}}
+@media(max-width:400px){.loc-badges a{font-size:14px;white-space:nowrap;padding:8px 11px}}
