@@ -90,7 +90,7 @@ def where_i_work(r, title="Two ways to work with me"):
         return (f'<div class="panel wiw-p"><span class="tag">{E(k)}</span><h3>{E(h)}</h3><p>{E(t)}</p>'
                 f'<ul class="ticks">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul>'
                 f'<div class="wiw-b"><a class="btn {btn}" href="{r}book-a-call.html#calendar">Book a call</a><a class="link" href="{r}{href}">{E(lab)} {ARROW}</a></div></div>')
-    return (f'<div class="wiw"><div class="sec-head mt"><h2>{E(title)}</h2><p>Based in Doha. Working with clients across Qatar, the GCC and worldwide.</p></div><div class="wiw-g">'
+    return (f'<div class="wiw"><div class="sec-head mt"><h2>{E(title)}</h2><p>Based in Doha · Consulting worldwide. On-site across Qatar, remote across the GCC and the rest of the world.</p></div><div class="wiw-g">'
             + pan("In Doha and across Qatar", "Working with me in Doha", "On-site with your team, so decisions happen in the room.", WIW_DOHA, "Working in Qatar", "qatar.html", "btn-k")
             + pan("Across the GCC and worldwide", "Working with me remotely", "The same senior support, wherever your business is.", WIW_WORLD, "How remote work works", "worldwide.html", "btn-k")
             + '</div></div>')
@@ -265,7 +265,7 @@ def home(r):
     return f'''
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
-<p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])} · Based in Doha, working worldwide</p>
+<p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])} · Based in Doha · Consulting worldwide</p>
 <h1>Turn your systems, data and AI into measurable growth.</h1>
 <p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
