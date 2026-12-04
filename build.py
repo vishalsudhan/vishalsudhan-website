@@ -31,8 +31,6 @@ def mega(r):
         c = f'<div><a class="mh" href="{grp_url(r, pl)}">{E(pl["title"])}{ARROW}</a><p class="mt-s">{E(pl["sub"])}</p><ul class="mx">'
         c += "".join(f'<li><a href="{r}{sp(x["slug"])}"><b>{E(x["title"])}</b><span>{E(x["desc"])}</span></a></li>' for x in pl["items"])
         cols.append(c + "</ul></div>")
-    loc = "".join(f'<li><a href="{r}{h}"><b>{E(t)}</b><span>{E(d)}</span></a></li>' for t, d, h, _ in WHERE if h)
-    cols.append(f'<div class="mega-loc"><p class="mh mh-s">Where I work</p><p class="mt-s">Based in Doha, Qatar</p><ul class="mx">{loc}<li><a href="{r}qatar/fractional-cdo.html"><b>Fractional CDO in Qatar</b><span>Part-time digital leadership, on-site in Doha</span></a></li></ul></div>')
     return "".join(cols)
 
 def mobile_menu(r):
@@ -40,7 +38,6 @@ def mobile_menu(r):
     for pl in PILLARS:
         inner = f'<a class="mm-all" href="{grp_url(r, pl)}">{E(pl["sub"])}</a>' + "".join(f'<a href="{r}{sp(x["slug"])}">{E(x["title"])}</a>' for x in pl["items"])
         acc += f'<details><summary>{E(pl["title"])}</summary><div class="mm-in">{inner}</div></details>'
-    acc += '<details><summary>Where I work</summary><div class="mm-in">' + "".join(f'<a href="{r}{h}">{E(t)}</a>' for t, h in LOCATIONS) + '</div></details>'
     return acc
 
 NAV = [("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Insights", "insights.html"), ("About", "about.html")]
