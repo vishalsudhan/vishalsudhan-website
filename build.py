@@ -74,7 +74,7 @@ AREAS_TXT = "I work on-site with businesses across Qatar, on-site or remotely ac
 
 # ---------- Locations ----------
 # Footer "Locations" block and mega-menu "Where I work" column. Add a country here only once its page exists.
-LOCATIONS = [("Qatar (Doha)", "qatar.html"), ("Fractional CDO in Qatar", "qatar/fractional-cdo.html")]
+LOCATIONS = [("Qatar (Doha)", "qatar.html"), ("Fractional CDO in Qatar", "qatar/fractional-cdo.html"), ("GCC and worldwide", "gcc.html")]
 WHERE = [("Qatar", "On-site in Doha, Lusail and across Qatar", "qatar.html", "On-site"),
          ("GCC", "Saudi Arabia, Kuwait, Bahrain and Oman, on-site or remote", None, "On-site or remote"),
          ("Worldwide", "Remote engagements in your time zone", None, "Remote")]
@@ -89,7 +89,7 @@ def where_i_work(r, title="Two ways to work with me"):
                 f'<div class="wiw-b"><a class="btn {btn}" href="{r}book-a-call.html#calendar">Book a call</a><a class="link" href="{r}{href}">{E(lab)} {ARROW}</a></div></div>')
     return (f'<div class="wiw"><div class="sec-head mt"><h2>{E(title)}</h2><p>Based in Qatar · Consulting across GCC &amp; Worldwide. On-site across Qatar, on-site or remote across the GCC, remote everywhere else.</p></div><div class="wiw-g">'
             + pan("In Doha and across Qatar", "Working with me in Doha", "On-site with your team, so decisions happen in the room.", WIW_DOHA, "Working in Qatar", "qatar.html", "btn-k")
-            + pan("Across the GCC and worldwide", "Working with me remotely", "The same senior support, wherever your business is.", WIW_WORLD, "Pick a time in your time zone", "book-a-call.html#calendar", "btn-k")
+            + pan("Across the GCC and worldwide", "Working with me remotely", "The same senior support, wherever your business is.", WIW_WORLD, "Working across the GCC", "gcc.html", "btn-k")
             + '</div></div>')
 
 def wiw_band(r, dark=False):
@@ -264,7 +264,7 @@ def home(r):
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
 <p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])}</p>
-<div class="loc-badges"><a href="{r}qatar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Based in Qatar</a><a href="{r}book-a-call.html#calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>Consulting across GCC &amp; Worldwide</a></div>
+<div class="loc-badges"><a href="{r}qatar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Based in Qatar</a><a href="{r}gcc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>Consulting across GCC &amp; Worldwide</a></div>
 <h1>Turn your systems, data and AI into measurable growth.</h1>
 <p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
@@ -510,8 +510,46 @@ def qatar(r):
 {delivery(r)}</div></section>
 {f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>''' if tm else ""}
 <section class="band"><div class="wrap"><div class="split svc-faq nob"><div><h2>Working in Qatar: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(QATAR_FAQ)}</div></div>
-<p class="ctx">Outside Qatar? I work remotely with clients across the GCC and worldwide. <a href="{r}book-a-call.html#calendar">Book a call in your time zone</a>.</p></div></section>
+<p class="ctx">Outside Qatar? See how I <a href="{r}gcc.html">work across the GCC and worldwide</a>.</p></div></section>
 {cta(r, "Let's find your first win in Qatar", light=False)}'''
+
+GCC_FAQ = [
+    ("Which GCC countries do you work in?", "I am based in Qatar and work with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, on-site when it adds value and remotely day to day. I also work remotely with clients outside the GCC."),
+    ("Do you travel for workshops and meetings?", "Yes, when being in the room matters, such as a discovery workshop, a leadership session or a vendor review. Most day-to-day work runs on calls, WhatsApp and shared workspaces, which keeps costs down and decisions quick."),
+    ("How do you handle data protection in different GCC countries?", "Each GCC country has its own data protection rules, and Saudi Arabia, Bahrain and Oman each have a dedicated personal data protection law. Projects are planned around the rules that apply to your business, and I work alongside your legal adviser for sign-off."),
+    ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, and which serves clients in more than 20 countries. If you already have a vendor, I am happy to work with them instead."),
+    ("Do you work with clients outside the GCC?", "Yes. Audits, roadmaps, AI and automation projects and Fractional CDO leadership all run remotely, with calls scheduled in your time zone. I am based in Doha (GMT+3), which overlaps with business hours in Europe, Africa and much of Asia."),
+    ("Which language do you work in?", "Engagements and reporting run in English. Customer-facing systems, such as AI agents, WhatsApp flows and websites, can be delivered in Arabic and English."),
+]
+GCC_COUNTRIES = [("Saudi Arabia", "Vision 2030", "Large digital programmes, fast-growing e-commerce and strong demand for AI and automation."),
+                 ("Kuwait", "New Kuwait 2035", "Businesses modernising core systems and moving customer service to digital channels."),
+                 ("Bahrain", "Economic Vision 2030", "A compact, connected market where digital-first service is a real advantage."),
+                 ("Oman", "Vision 2040", "Growing investment in technology as a driver of diversification across sectors.")]
+
+def gcc(r):
+    cards = (f'<a class="card" href="{r}qatar.html"><span class="tag">Home base · On-site</span><h3>Qatar</h3><p>Based in Doha. On-site with your team across Qatar.</p><span class="more">Working in Qatar {ARROW}</span></a>'
+             + "".join(f'<div class="card plain"><span class="tag">{E(v)} · On-site or remote</span><h3>{E(c)}</h3><p>{E(d)}</p></div>' for c, v, d in GCC_COUNTRIES))
+    world = ["Free 30-minute call, scheduled in your time zone", "Remote discovery: system walkthroughs, data review and team interviews", "A roadmap and fixed-scope proposal with timeline and cost", "Delivery with weekly check-ins and a monthly report to leadership"]
+    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("GCC and worldwide",None)])}<p class="kicker">Locations · GCC and worldwide</p><h1>Digital Transformation and AI Consultant for the GCC</h1>
+<p class="lead">Based in Qatar, I work with businesses across Saudi Arabia, Kuwait, Bahrain and Oman, on-site when it matters and remotely day to day, and with clients worldwide. Audits, AI and automation, digital platforms and Fractional CDO leadership, delivered with WebCastle's team.</p>
+<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html#calendar">Book a call in your time zone</a><a class="btn btn-o" href="https://wa.me/{SITE['phone_wa']}">WhatsApp me</a></div></div></section>
+<section class="band"><div class="wrap split">
+<div><h2>One region, different priorities</h2><p class="big">Every GCC country has a national vision that puts digital transformation at its centre. What changes from country to country is the pace, the regulations and what customers expect.</p>
+<p>I help businesses across the region make clear decisions about systems, data and AI: what to fix first, which vendors to trust, and how to turn technology spend into measurable results. The method stays the same. The local context shapes the plan.</p></div>
+<div class="panel"><h3>How I work across the GCC</h3><ul class="ticks dark-t"><li>On-site workshops and leadership sessions when they add value</li><li>Remote day to day: calls, WhatsApp and shared workspaces</li><li>Projects planned around each country's data protection rules</li><li>One senior contact, with WebCastle delivering the build</li></ul><a class="btn btn-k" href="{r}book-a-call.html#calendar">Book a free 30-minute call</a></div>
+</div></section>
+<section class="band dark"><div class="wrap"><div class="sec-head"><h2>Where I work in the GCC</h2><p>Based in Qatar, working on-site or remotely across the region.</p></div>
+<div class="cards4 c3">{cards}</div></div></section>
+<section class="band"><div class="wrap split">
+<div><h2>Working with clients worldwide</h2><p class="big">Outside the GCC, every service and the Fractional CDO engagement run remotely.</p><p>I am based in Doha (GMT+3), which overlaps with business hours in Europe, Africa and much of Asia. For other regions, calls are scheduled around your working day.</p></div>
+<div class="panel"><h3>How a remote engagement works</h3><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in world)}</ul><a class="btn btn-k" href="{r}book-a-call.html#calendar">Book a call in your time zone</a></div>
+</div></section>
+<section class="band dark"><div class="wrap"><div class="sec-head"><h2>What I can help with</h2><p>Three stages: understand first, automate what matters, then grow on solid platforms.</p></div>
+<div class="cards4 c3">{"".join(f'<a class="card" href="{grp_url(r, pl)}"><span class="tag">{E(pl["sub"])}</span><h3>{E(pl["title"])}</h3><p>{E(pl["tagline"])}</p><span class="more">Explore {E(pl["title"])} {ARROW}</span></a>' for pl in PILLARS)}</div>
+{hook(r, "Fractional CDO", "Senior digital leadership a few days a month, on-site in Qatar or remote across the GCC and worldwide.", "Explore Fractional CDO", f"{r}fractional-cdo.html", light=False)}</div></section>
+<section class="band"><div class="wrap"><div class="split svc-faq nob"><div><h2>Working across the GCC: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(GCC_FAQ)}</div></div>
+<p class="ctx">Based in Qatar? See how I <a href="{r}qatar.html">work with businesses in Qatar</a>.</p></div></section>
+{cta(r, "Let's find your first win, wherever you are", light=False)}'''
 
 def qatar_cdo(r):
     how = [("On-site when it matters", "Workshops, steering meetings and vendor reviews at your office in Doha, Lusail or West Bay."),
@@ -532,7 +570,7 @@ def qatar_cdo(r):
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>Who it is for in Qatar</h2><p>Owner-led and growing businesses with several digital projects, systems or vendors to manage, in sectors such as:</p></div>
 <div class="ind-links">{"".join(f"<span>{E(x)}</span>" for x in QA_SECTORS)}</div></div></section>
 <section class="band"><div class="wrap"><div class="split svc-faq nob"><div><h2>Fractional CDO in Qatar: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(QATAR_CDO_FAQ)}</div></div>
-<p class="ctx">Outside Qatar? See the <a href="{r}fractional-cdo.html">Fractional CDO service for clients worldwide</a>. More about <a href="{r}qatar.html">working with businesses in Qatar</a>.</p></div></section>
+<p class="ctx">Outside Qatar? See the <a href="{r}fractional-cdo.html">Fractional CDO service</a> and how I <a href="{r}gcc.html">work across the GCC and worldwide</a>. More about <a href="{r}qatar.html">working with businesses in Qatar</a>.</p></div></section>
 {cta(r, "Is a Fractional CDO right for your business in Qatar?", light=False)}'''
 
 def about(r):
@@ -811,6 +849,9 @@ def build():
     page("qatar.html", "Digital Transformation & AI Consultant in Qatar | Vishal Sudhan", "Doha-based consultant helping businesses in Qatar with system audits, AI agents, automation, BI dashboards, AI search and Fractional CDO leadership. On-site across Qatar.",
          qatar, "qatar.html", prio="0.9", seo=("Digital transformation and AI consulting in Qatar", "Vishal Sudhan works on-site with businesses in Doha, Lusail and across Qatar on system audits, AI agents, workflow automation, BI dashboards, AI search and SEO, and Fractional CDO leadership. " + AREAS_TXT),
          ld=[{"@type": "Service", "name": "Digital transformation and AI consulting in Qatar", "provider": P, "areaServed": {"@type": "Country", "name": "Qatar"}, "url": abs_url("qatar.html")}, faq_ld(QATAR_FAQ), crumbs_ld([("Home", "index.html"), ("Qatar", "qatar.html")])])
+    page("gcc.html", "Digital Transformation & AI Consultant for the GCC | Vishal Sudhan", "Qatar-based consultant working with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, and remotely worldwide: audits, AI agents, automation and Fractional CDO.",
+         gcc, "gcc.html", prio="0.8", seo=("Digital transformation and AI consulting across the GCC", "Vishal Sudhan is based in Qatar and works with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, on-site or remotely, and with clients worldwide, on system audits, AI agents, workflow automation, BI dashboards, AI search and SEO, and Fractional CDO leadership."),
+         ld=[{"@type": "Service", "name": "Digital transformation and AI consulting across the GCC", "provider": P, "areaServed": AREA_SERVED, "url": abs_url("gcc.html")}, faq_ld(GCC_FAQ), crumbs_ld([("Home", "index.html"), ("GCC and worldwide", "gcc.html")])])
     page("qatar/fractional-cdo.html", "Fractional CDO in Qatar: On-Site in Doha | Vishal Sudhan", "A part-time Chief Digital Officer for businesses in Qatar: digital roadmap, vendor management, project oversight and AI adoption, on-site in Doha. Pricing on request.",
          qatar_cdo, "fractional-cdo.html", prio="0.9", seo=("Fractional CDO and Virtual CDO services in Qatar", "A Fractional CDO, also called a Virtual CDO, gives growing businesses in Doha and across Qatar senior digital leadership on a part-time basis, on-site when it matters: digital roadmap, vendor management, project oversight, AI adoption and data governance."),
          ld=[{"@type": "Service", "name": "Fractional CDO in Qatar", "alternateName": "Virtual CDO in Qatar", "serviceType": "Fractional Chief Digital Officer", "provider": P, "areaServed": {"@type": "Country", "name": "Qatar"}, "url": abs_url("qatar/fractional-cdo.html")}, faq_ld(QATAR_CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Qatar", "qatar.html"), ("Fractional CDO in Qatar", "qatar/fractional-cdo.html")])])
@@ -864,7 +905,7 @@ def build():
         llms += [f"### [{pl['title']}]({abs_url('expertise/' + pl['slug'] + '.html')}) ({pl['sub']})", ""]
         llms += [f"- [{x['title']}]({abs_url(sp(x['slug']))}): {x['lead']}" for x in pl["items"]]
         llms.append("")
-    llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [Qatar]({abs_url('qatar.html')}): digital transformation and AI consulting on-site in Doha and across Qatar", f"- [Fractional CDO in Qatar]({abs_url('qatar/fractional-cdo.html')}): part-time Chief Digital Officer, on-site in Doha", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
+    llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [Qatar]({abs_url('qatar.html')}): digital transformation and AI consulting on-site in Doha and across Qatar", f"- [Fractional CDO in Qatar]({abs_url('qatar/fractional-cdo.html')}): part-time Chief Digital Officer, on-site in Doha", f"- [GCC and worldwide]({abs_url('gcc.html')}): working with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, and remotely worldwide", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
     llms += [f"- [{a['title']}]({abs_url('insights/' + a['slug'] + '.html')}): {a['summary']}" for a in ARTS]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms) + "\n")
     clean_urls()
