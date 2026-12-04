@@ -742,3 +742,5 @@ a.exp-btn{text-decoration:none}
 .loc-badges a:hover{background:var(--tl);color:var(--dk)}
 .loc-badges svg{width:18px;height:18px;color:var(--tl)}
 .loc-badges a:hover svg{color:var(--dk)}
+@media(max-width:480px){.loc-badges a{font-size:14px;padding:7px 11px;gap:7px}.loc-badges svg{width:16px;height:16px}}
+@media(max-width:400px){.loc-badges a{font-size:13px;white-space:nowrap;padding:7px 10px}}
