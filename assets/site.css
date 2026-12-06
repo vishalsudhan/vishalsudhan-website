@@ -745,3 +745,4 @@ a.exp-btn{text-decoration:none}
 .ahero-c{margin:0}
 .ahero-c img{display:block;width:100%;height:auto;border-radius:4px}
 @media(max-width:900px){.has-cover .ahero-g{grid-template-columns:minmax(0,1fr);gap:28px}.ahero-c img{aspect-ratio:4/3;object-fit:cover;object-position:60% 50%}}
+.cs-sum .facts li{display:block}.cs-sum .facts li span{display:block;margin-bottom:2px}

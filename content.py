@@ -337,7 +337,27 @@ MEDIA = [("Speaking at a WebCastle event", "Talk on digital transformation and A
 # {"slug": "exchange-house-ai-agent", "client": "A Qatar exchange house", "industry": "Exchange & Remittance",
 #  "services": ["ai-agents", "business-process-automation"], "timeline": "6 weeks", "result": "One-line headline result",
 #  "challenge": "...", "approach": "...", "solution": "...", "results": ["Result 1", "Result 2"], "quote": "", "quote_by": ""}
-CASE_STUDIES = []
+CASE_STUDIES = [
+    {
+        "slug": "private-aviation-premium-brand-lead-generation",
+        "client": "A private jet charter operator in India",
+        "industry": "Private Aviation",
+        "seo_title": "Private Aviation Case Study: Premium Brand & Lead Generation",
+        "meta": "How a private jet charter operator went from an established name to the premium choice, with a new brand and a website built to generate enquiries.",
+        "result": "From an established name to the premium choice in private aviation",
+        "timeline": "Rebrand and website delivered · Advisory ongoing",
+        "services": ["ui-ux-audits", "conversion-rate-optimization", "ai-search-seo", "go-to-market-strategy"],
+        "challenge": "The company already had an established name in private jet and helicopter charter, a niche market with only a handful of serious operators. But its brand and website were not bringing in the quality of enquiries the service deserved. In a market this small, clients compare every operator before they call, and how premium a brand looks is part of what they are buying. The managing director wanted more enquiries from the corporate and VIP travellers the business was built to serve.",
+        "approach": "I worked directly with the managing director. We started with positioning, not design: how the few competitors present themselves, what a high-value charter client needs to see before they enquire, and where the old brand and website were losing that trust. From there we set a clear goal for both: look like the premium choice in the category, and turn interest into an enquiry at every step.",
+        "solution": "First, the brand: a new premium logo designed to stand apart from every competitor in the market. Then the website, rebuilt as a premium experience. It showcases the full range of aircraft the company can offer, from light jets to heavy long-range jets, so clients see the choice before they pick up the phone. Every page is connected through deep internal linking, so services, fleet, destinations and guides all lead to each other and to an enquiry. A quick flight-quote form and a WhatsApp enquiry option sit on every key page. The result is a website that works as a lead-generation engine, not a brochure.",
+        "results": [
+            "A premium brand identity that sets the company apart in a market with very few competitors",
+            "A website that works as a lead-generation engine, with every page leading to a quote request or a WhatsApp enquiry",
+            "The full fleet, from light jets to heavy long-range aircraft, presented in a way that builds trust before the first call",
+            "An ongoing advisory relationship with the managing director on new lead sources and the customer experience",
+        ],
+    },
+]
 
 # ---------- Main expertise pages (hubs, /expertise/<slug>.html); restructured below ----------
 AREAS = [
