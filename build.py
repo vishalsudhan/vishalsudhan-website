@@ -645,7 +645,7 @@ def load_articles():
         d = datetime.date.fromisoformat(meta["date"])
         inds = [x.strip() for x in meta.get("industries", "").split(",") if x.strip()]
         svcs = [x.strip() for x in meta.get("services", "").split(",") if x.strip()]
-        arts.append(dict(image=meta.get("image", ""), services=svcs, slug=os.path.basename(f)[:-3], title=meta["title"], seo_title=meta.get("seo_title", ""), summary=meta["summary"], topic=meta["topic"],
+        arts.append(dict(image=meta.get("image", ""), cover=meta.get("cover", ""), cover_alt=meta.get("cover_alt", ""), services=svcs, slug=os.path.basename(f)[:-3], title=meta["title"], seo_title=meta.get("seo_title", ""), summary=meta["summary"], topic=meta["topic"],
                          industries=inds, date=d, date_txt=f"{d.day} {d.strftime('%B %Y')}", mins=max(3, round(words / 200)),
                          featured=meta.get("featured") == "true", body=html_body, toc=toc,
                          faq=[(re.sub(r"<[^>]+>", "", q), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", ans)).strip()) for q, ans in re.findall(r'<h2[^>]*>([^<]*\?)</h2>\s*<p>(.*?)</p>', html_body, re.S)] if meta.get("faq") == "true" else []))
@@ -698,9 +698,10 @@ def article_page(a):
         toc = "".join(f'<li><a href="#{i}">{E(n)}</a>' + ("<ul>" + "".join(f'<li><a href="#{ci}">{E(cn)}</a></li>' for ci, cn in ch) + "</ul>" if ch else "") + "</li>" for i, n, ch in a["toc"])
         rel = sorted([x for x in ARTS if x is not a], key=lambda x: (x["topic"] != a["topic"], -len(set(x["industries"]) & set(a["industries"]))))[:3]
         return f'''<div class="progress" aria-hidden="true"><span data-progress></span></div>
-<section class="phero dark ahero"><div class="wrap">{crumbs(r,[("Home","index.html"),("Insights","insights.html"),(a["title"],None)])}
-<span class="tag tag-d">{E(a["topic"])}</span><h1>{E(a["title"])}</h1><p class="lead">{E(a["summary"])}</p>
-<div class="byline"><img src="{r}assets/vishal-avatar.jpg" width="96" height="96" alt=""><div><b>Vishal Sudhan</b><span>{a["date_txt"]} · {a["mins"]} min read</span></div></div>
+<section class="phero dark ahero{" has-cover" if a["cover"] else ""}"><div class="wrap">{crumbs(r,[("Home","index.html"),("Insights","insights.html"),(a["title"],None)])}
+<div class="ahero-g"><div class="ahero-t"><span class="tag tag-d">{E(a["topic"])}</span><h1>{E(a["title"])}</h1><p class="lead">{E(a["summary"])}</p>
+<div class="byline"><img src="{r}assets/vishal-avatar.jpg" width="96" height="96" alt=""><div><b>Vishal Sudhan</b><span>{a["date_txt"]} · {a["mins"]} min read</span></div></div></div>
+{f'<figure class="ahero-c"><img src="{r}{a["cover"]}" width="800" height="1000" alt="{E(a["cover_alt"])}" fetchpriority="high"></figure>' if a["cover"] else ""}</div>
 </div></section>
 <section class="band"><div class="wrap art-grid">
 <aside class="toc" aria-label="On this page"><details open><summary><span class="lbl">On this page</span><span class="cur" data-cur></span></summary><ol data-toc>{toc}</ol></details>
