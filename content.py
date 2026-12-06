@@ -329,7 +329,7 @@ TIMELINE = [
     ("2018 – 2020", "Business Analyst", "", "Mapped operational workflows, identified process bottlenecks and translated business needs into functional specifications."),
 ]
 TOOLS = ["Claude", "Replit", "Google Antigravity", "Vercel", "Render", "WhatsApp Business API"]
-CREDENTIALS = ["B.Tech, MG University, Kerala", "MBA, MG University, Kerala"]
+CREDENTIALS = []
 MEDIA = [("Speaking at a WebCastle event", "Talk on digital transformation and AI for businesses", "assets/vishal-speaking.jpg")]
 
 # ---------- Case studies ----------
