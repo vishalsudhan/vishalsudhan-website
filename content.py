@@ -339,6 +339,26 @@ MEDIA = [("Speaking at a WebCastle event", "Talk on digital transformation and A
 #  "challenge": "...", "approach": "...", "solution": "...", "results": ["Result 1", "Result 2"], "quote": "", "quote_by": ""}
 CASE_STUDIES = [
     {
+        "slug": "qatar-facility-management-app-cafm",
+        "client": "A residential property group in Qatar",
+        "industry": "Real Estate & Facility Management",
+        "seo_title": "Facility Management App & CAFM Integration: Qatar Case Study",
+        "meta": "How a residential property group in Qatar brought maintenance requests, bookings, events and updates into one mobile app connected to its CAFM system.",
+        "result": "One app for residents, one tracked workflow for facility management",
+        "timeline": "System study to launch · Native iOS and Android apps",
+        "delivery": "WebCastle",
+        "services": ["requirement-analysis", "tech-stack-advisory", "workflow-automation", "mvp-strategy"],
+        "challenge": "The group manages residential properties in Qatar, with residents and guests who need maintenance, housekeeping and guest services every day. Requests came in through calls and messages, and the operations and facility management teams had to pass each one on, assign it and follow it up by hand. Residents had no easy way to see the status of a request, book a facility, or keep up with events and offers on their property. The business needed one place for residents, and one connected flow for the teams behind it.",
+        "approach": "I led the work from the start: a full system study and requirements gathering with the operations and facility management teams. We mapped how every type of request moved through the business, from the moment a resident asked for help to the moment the job was closed. We agreed how the app would connect to the CAFM (computer-aided facility management) system the teams already used, and set a roadmap that put the most valuable features first.",
+        "solution": "The result was an end-to-end system: native iOS and Android apps for residents, a web admin panel for the property team, and an integration with the CAFM system. Residents can raise maintenance, housekeeping and guest service requests with a photo and a preferred date and time, book facilities and check availability, and see the latest events and offers for their own property. Every request becomes a ticket in the CAFM system, where work is assigned, tracked and closed, and residents get status updates as push notifications. The property team manages events, banners, the community directory and messages from one admin panel.",
+        "results": [
+            "Residents raise and track maintenance, housekeeping and guest service requests from one app, with live status updates",
+            "Every request becomes a CAFM ticket, so work is assigned, tracked and completed in one system instead of by phone",
+            "Facility booking, availability, events and offers in one place, targeted to each resident's property",
+            "Day-to-day operations made easier for the facility management team, through a digital transformation that started with a proper system study",
+        ],
+    },
+    {
         "slug": "private-aviation-premium-brand-lead-generation",
         "client": "A private jet charter operator in India",
         "industry": "Private Aviation",

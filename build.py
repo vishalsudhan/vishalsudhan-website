@@ -600,7 +600,7 @@ def case_page(c):
         svcs = "".join(f'<a href="{r}{sp(s)}">{E(info[s]["title"])} {ARROW}</a>' for s in c["services"] if s in info)
         q = f'<blockquote class="cs-q">“{E(c["quote"])}”<cite>{E(c["quote_by"])}</cite></blockquote>' if c.get("quote") else ""
         return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Case Studies","case-studies.html"),(c["client"],None)])}<p class="kicker">{E(c["industry"])}</p><h1>{E(c["result"])}</h1><p class="lead">{E(c["client"])}</p></div></section>
-<section class="band"><div class="wrap art-grid"><aside class="panel cs-sum"><h3>Summary</h3><ul class="facts"><li><span>Client</span>{E(c["client"])}</li><li><span>Industry</span>{E(c["industry"])}</li><li><span>Timeline</span>{E(c["timeline"])}</li></ul><div class="svc-links">{svcs}</div></aside>
+<section class="band"><div class="wrap art-grid"><aside class="panel cs-sum"><h3>Summary</h3><ul class="facts"><li><span>Client</span>{E(c["client"])}</li><li><span>Industry</span>{E(c["industry"])}</li><li><span>Timeline</span>{E(c["timeline"])}</li>{f'<li><span>Delivery</span>{E(c["delivery"])}</li>' if c.get("delivery") else ""}</ul><div class="svc-links">{svcs}</div></aside>
 <article class="prose art"><h2>The challenge</h2><p>{E(c["challenge"])}</p><h2>The approach</h2><p>{E(c["approach"])}</p><h2>The solution</h2><p>{E(c["solution"])}</p><h2>Results</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in c["results"])}</ul>{q}</article></div></section>
 {wiw_band(r, dark=True)}
 {cta(r, "Want results like these?")}'''
