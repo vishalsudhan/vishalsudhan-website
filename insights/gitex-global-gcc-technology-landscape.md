@@ -8,6 +8,7 @@ services: tech-stack-advisory, ai-agents, data-analytics-bi
 date: 2026-12-06
 featured: true
 faq: true
+image: assets/insights/gitex-global-gcc-technology-landscape.jpg
 ---
 
 Tomorrow, GITEX Global 2026 opens in Dubai, the 46th edition of the show. Our WebCastle team from Dubai will be walking the floor at Expo City this week. I'll be following from Doha. If past years are any guide, the question business owners across the GCC will be asking by Wednesday is simple: *"Did you see this? Should we be doing it too?"*
@@ -62,13 +63,11 @@ For businesses, this matters. A solution that works for a company in Riyadh may 
 
 ## What Have I Learned From WebCastle's Time at GITEX?
 
-[CONFIRM: Which years has WebCastle taken part in GITEX, and what was your role? Example: "I've been part of WebCastle's GITEX presence since 2023, first as VP Sales & Partnerships."]
+WebCastle has exhibited at GITEX Global for the past five years. Each year, the conversations at our stand have told me a lot about where GCC businesses are heading: from websites and apps in the early years to AI agents and automation today.
 
-GITEX Global 2025 was a milestone for us. It was where WebCastle formalised its partnership with EventHex.ai, an AI event management platform, to bring smarter event and audience technology to the UAE.
+GITEX Global 2025 was a milestone. It was where WebCastle formalised its partnership with EventHex.ai, an AI event management platform, to bring smarter event and audience technology to the UAE.
 
 The lesson I took from it is simple: the handshake at the stand is the easy part. The real work starts the week after, when the new technology has to connect to a client's CRM, their WhatsApp channel and their data. The partnerships that last are the ones where someone owns that integration properly.
-
-[ADD YOUR OWN LINE: one opinion or story only you can tell, for example the most common mistake you see GCC businesses make after a big tech event.]
 
 ## What Should GCC Business Leaders Do After GITEX?
 

@@ -645,7 +645,7 @@ def load_articles():
         d = datetime.date.fromisoformat(meta["date"])
         inds = [x.strip() for x in meta.get("industries", "").split(",") if x.strip()]
         svcs = [x.strip() for x in meta.get("services", "").split(",") if x.strip()]
-        arts.append(dict(services=svcs, slug=os.path.basename(f)[:-3], title=meta["title"], seo_title=meta.get("seo_title", ""), summary=meta["summary"], topic=meta["topic"],
+        arts.append(dict(image=meta.get("image", ""), services=svcs, slug=os.path.basename(f)[:-3], title=meta["title"], seo_title=meta.get("seo_title", ""), summary=meta["summary"], topic=meta["topic"],
                          industries=inds, date=d, date_txt=f"{d.day} {d.strftime('%B %Y')}", mins=max(3, round(words / 200)),
                          featured=meta.get("featured") == "true", body=html_body, toc=toc,
                          faq=[(re.sub(r"<[^>]+>", "", q), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", ans)).strip()) for q, ans in re.findall(r'<h2[^>]*>([^<]*\?)</h2>\s*<p>(.*?)</p>', html_body, re.S)] if meta.get("faq") == "true" else []))
@@ -862,9 +862,9 @@ def build():
          insights, "insights.html", seo=("Digital transformation insights for Qatar and GCC businesses", "Practical guides on AI agents, automation, data, ERP, SEO and generative engine optimisation, written for business leaders in Qatar and the GCC. " + AREAS_TXT), ld=[crumbs_ld([("Home", "index.html"), ("Insights", "insights.html")])], prio="0.8")
     for a in ARTS:
         art = {"@type": "BlogPosting", "headline": a["title"], "description": a["summary"], "datePublished": a["date"].isoformat(), "dateModified": a["date"].isoformat(),
-               "author": P, "publisher": P, "image": U + "/assets/og-image.jpg", "mainEntityOfPage": abs_url(f'insights/{a["slug"]}.html'),
+               "author": P, "publisher": P, "image": U + "/" + (a["image"] or "assets/og-image.jpg"), "mainEntityOfPage": abs_url(f'insights/{a["slug"]}.html'),
                "articleSection": a["topic"], "keywords": a["topic"], "inLanguage": "en"}
-        page(f'insights/{a["slug"]}.html', a["seo_title"] or (a["title"] + ("" if len(a["title"]) > 52 else " | Vishal Sudhan")), a["summary"] if len(a["summary"]) <= 160 else a["summary"][:157].rsplit(" ", 1)[0] + "…", article_page(a), "insights.html", ogtype="article", prio="0.7", lastmod=a["date"].isoformat(),
+        page(f'insights/{a["slug"]}.html', a["seo_title"] or (a["title"] + ("" if len(a["title"]) > 52 else " | Vishal Sudhan")), a["summary"] if len(a["summary"]) <= 160 else a["summary"][:157].rsplit(" ", 1)[0] + "…", article_page(a), "insights.html", ogtype="article", img=a["image"] or "assets/og-image.jpg", prio="0.7", lastmod=a["date"].isoformat(),
              ld=[art, crumbs_ld([("Home", "index.html"), ("Insights", "insights.html"), (a["title"], f'insights/{a["slug"]}.html')])] + ([faq_ld(a["faq"])] if a["faq"] else []))
     page("testimonials.html", "Client Testimonials | Vishal Sudhan, Doha", "What clients in Qatar and the GCC say about working with Vishal Sudhan on AI, automation, systems and digital growth.",
          testimonials, "testimonials.html", seo=("Client testimonials for digital transformation in Qatar", "What business owners and managers say about working with Vishal Sudhan on software, AI, automation and digital growth. " + AREAS_TXT), ld=[crumbs_ld([("Home", "index.html"), ("Testimonials", "testimonials.html")])], prio="0.7")
