@@ -370,7 +370,7 @@ def detail_page(it):
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
 <div class="split mt"><div><h2>Results you can expect</h2><ul class="ticks dark-t big-t">{"".join(f"<li>{E(o)}</li>" for o in it["outcomes"])}</ul></div>
 <div><h2>Who it is for</h2><p class="big">{E(it["for_whom"])}</p><a class="link" href="{bk}">Talk about your situation {ARROW}</a></div></div>
-<div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div>{where_i_work(r)}</div></section>
+<div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div>{case_links(r, it["slug"])}{where_i_work(r)}</div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related expertise</h2><p>Services that are often combined with {E(it["title"])}.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div><div class="cards4 c3">{rel_cards}</div>
 <div class="others"><p class="hook-t">Explore other expertise</p><div class="ind-links">{others}</div></div></div></section>
 {cta(r, f"Talk about {it['title']}")}'''
@@ -507,6 +507,7 @@ def qatar(r):
 {hook(r, "Fractional CDO in Qatar", "Senior digital leadership a few days a month, on-site in Doha, for a monthly fee instead of a full-time salary.", "Explore Fractional CDO in Qatar", f"{r}qatar/fractional-cdo.html", light=False)}</div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>Sectors I work with in Qatar</h2><p>The same methods apply to most businesses. These are the sectors where they come up most.</p></div>
 <div class="ind-links">{"".join(f"<span>{E(x)}</span>" for x in QA_SECTORS)}</div>
+{"".join(f'<p class="ctx">Case study: <a href="{r}case-studies/{c["slug"]}.html">{E(c["result"])}</a> ({E(c["client"])})</p>' for c in CASE_STUDIES if "Qatar" in c.get("location", ""))}
 {delivery(r)}</div></section>
 {f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>''' if tm else ""}
 <section class="band"><div class="wrap"><div class="split svc-faq nob"><div><h2>Working in Qatar: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(QATAR_FAQ)}</div></div>
@@ -594,14 +595,34 @@ def about(r):
 {wiw_band(r, dark=True)}
 {cta(r)}'''
 
+def rich(text, r):
+    """Escape text, then turn [label](target) into links. target: svc:<slug>, or a site path like qatar.html."""
+    import re as _re
+    def link(m):
+        label, t = m.group(1), m.group(2)
+        href = r + (sp(t[4:]) if t.startswith("svc:") else t)
+        return f'<a href="{href}">{label}</a>'
+    return _re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, E(text))
+
+def case_links(r, slug=None):
+    """'See it in practice' links to case studies that used a service (or all, if slug is None)."""
+    cs = [c for c in CASE_STUDIES if slug is None or slug in c["services"]]
+    if not cs: return ""
+    items = "".join(f'<a class="card" href="{r}case-studies/{c["slug"]}.html"><span class="tag">Case study · {E(c["industry"])}</span><h3>{E(c["result"])}</h3><p>{E(c["client"])}</p><span class="more">Read case study {ARROW}</span></a>' for c in cs)
+    return f'<div class="cs-rel"><div class="sec-head mt"><h2>See it in practice</h2></div><div class="cards3">{items}</div></div>'
+
 def case_page(c):
     def body(r):
         info = PAGE
         svcs = "".join(f'<a href="{r}{sp(s)}">{E(info[s]["title"])} {ARROW}</a>' for s in c["services"] if s in info)
         q = f'<blockquote class="cs-q">“{E(c["quote"])}”<cite>{E(c["quote_by"])}</cite></blockquote>' if c.get("quote") else ""
+        summ = f'<p class="big cs-lead">{rich(c["summary"], r)}</p>' if c.get("summary") else ""
+        pts = f'<ul class="ticks">{"".join(f"<li>{rich(x, r)}</li>" for x in c["solution_points"])}</ul>' if c.get("solution_points") else ""
+        faq = f'<h2>Frequently asked questions</h2><div class="faqs">{faq_html(c["faq"])}</div>' if c.get("faq") else ""
+        more = f'<p class="ctx">{rich(c["related"], r)}</p>' if c.get("related") else ""
         return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Case Studies","case-studies.html"),(c["client"],None)])}<p class="kicker">{E(c["industry"])}</p><h1>{E(c["result"])}</h1><p class="lead">{E(c["client"])}</p></div></section>
-<section class="band"><div class="wrap art-grid"><aside class="panel cs-sum"><h3>Summary</h3><ul class="facts"><li><span>Client</span>{E(c["client"])}</li><li><span>Industry</span>{E(c["industry"])}</li><li><span>Timeline</span>{E(c["timeline"])}</li>{f'<li><span>Delivery</span>{E(c["delivery"])}</li>' if c.get("delivery") else ""}</ul><div class="svc-links">{svcs}</div></aside>
-<article class="prose art"><h2>The challenge</h2><p>{E(c["challenge"])}</p><h2>The approach</h2><p>{E(c["approach"])}</p><h2>The solution</h2><p>{E(c["solution"])}</p><h2>Results</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in c["results"])}</ul>{q}</article></div></section>
+<section class="band"><div class="wrap art-grid"><aside class="panel cs-sum"><h3>Summary</h3><ul class="facts"><li><span>Client</span>{E(c["client"])}</li><li><span>Industry</span>{E(c["industry"])}</li>{f'<li><span>Location</span>{E(c["location"])}</li>' if c.get("location") else ""}<li><span>Timeline</span>{E(c["timeline"])}</li>{f'<li><span>Delivery</span>{E(c["delivery"])}</li>' if c.get("delivery") else ""}</ul><p class="cs-svh">Services used</p><div class="svc-links">{svcs}</div></aside>
+<article class="prose art">{summ}<h2>The challenge</h2><p>{rich(c["challenge"], r)}</p><h2>The approach</h2><p>{rich(c["approach"], r)}</p><h2>The solution</h2><p>{rich(c["solution"], r)}</p>{pts}<h2>Results</h2><ul>{"".join(f"<li>{rich(x, r)}</li>" for x in c["results"])}</ul>{q}{faq}{more}</article></div></section>
 {wiw_band(r, dark=True)}
 {cta(r, "Want results like these?")}'''
     return body
@@ -858,7 +879,8 @@ def build():
          ld=[{"@type": "Service", "name": "Fractional CDO in Qatar", "alternateName": "Virtual CDO in Qatar", "serviceType": "Fractional Chief Digital Officer", "provider": P, "areaServed": {"@type": "Country", "name": "Qatar"}, "url": abs_url("qatar/fractional-cdo.html")}, faq_ld(QATAR_CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Qatar", "qatar.html"), ("Fractional CDO in Qatar", "qatar/fractional-cdo.html")])])
     for c in CASE_STUDIES:
         page(f'case-studies/{c["slug"]}.html', c.get("seo_title") or f'{c["result"]} | Case Study', c.get("meta") or c["challenge"][:155].rsplit(" ", 1)[0] + "…", case_page(c), "case-studies.html", prio="0.7",
-             ld=[crumbs_ld([("Home", "index.html"), ("Case Studies", "case-studies.html"), (c["client"], f'case-studies/{c["slug"]}.html')])])
+             ld=[{"@type": "Article", "headline": c["result"], "description": c.get("meta", ""), "articleSection": "Case study", "about": c["industry"], "author": P, "publisher": P, "image": U + "/assets/og-image.jpg", "mainEntityOfPage": abs_url(f'case-studies/{c["slug"]}.html'), "inLanguage": "en"},
+                 crumbs_ld([("Home", "index.html"), ("Case Studies", "case-studies.html"), (c["client"], f'case-studies/{c["slug"]}.html')])] + ([faq_ld(c["faq"])] if c.get("faq") else []))
     page("case-studies.html", "Digital Transformation Case Studies in Qatar | Vishal Sudhan", "Digital transformation, AI and automation projects for businesses in Qatar and the GCC by Vishal Sudhan.", cases, seo=("Digital transformation case studies from Qatar", "Real projects in AI agents, automation, systems and digital platforms for businesses in Qatar and the GCC. " + AREAS_TXT), active="case-studies.html", ld=[crumbs_ld([("Home", "index.html"), ("Case Studies", "case-studies.html")])], prio="0.6")
     page("insights.html", "Insights on AI, Data, SEO and Digital Transformation | Vishal Sudhan", "Practical guides on AI agents, automation, data, SEO, GEO, marketing and systems for business leaders in Qatar and the GCC.",
          insights, "insights.html", seo=("Digital transformation insights for Qatar and GCC businesses", "Practical guides on AI agents, automation, data, ERP, SEO and generative engine optimisation, written for business leaders in Qatar and the GCC. " + AREAS_TXT), ld=[crumbs_ld([("Home", "index.html"), ("Insights", "insights.html")])], prio="0.8")
