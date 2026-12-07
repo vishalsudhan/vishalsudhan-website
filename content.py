@@ -221,6 +221,7 @@ TESTIMONIALS = [
     {"name": "Arianit Kastrati", "role": "Project Development Manager", "company": "PRO-DON CM",
      "quote": "I met Vishal few months back for a software idea I had and needed to be developed, and Vishal and his team were very professional and eager to help me finalize the idea and come up with a solution. Vishal is a great team player and forward thinking professional. Can't wait to finalize the software with him and WebCastle team!",
      "photo": "arianit-kastrati.jpg", "audio": ""},
+    {"name": "Mr. Shihab", "role": "Co-Founder", "company": "Difit Lifestyle", "quote": "The WebCastle team, especially Mr. Vishal, has done an amazing job. What we appreciate most is their understanding of project requirements, their ability to identify risks, provide effective strategies, and accommodate our ideas and interests throughout the development process. We are extremely happy with their services and the work delivered for the Difit Lifestyle application. We highly recommend WebCastle to others, as they are among the best in GCC.", "photo": "shihab-difit.jpg", "audio": ""},
 ]
 
 # Industry landing pages. "keyword" is the main search phrase each page targets.
