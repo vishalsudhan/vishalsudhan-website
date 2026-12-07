@@ -770,3 +770,13 @@ a.exp-btn{text-decoration:none}
 .ts-dot.on{background:var(--ink);width:24px;border-radius:4px}
 .dark .ts-btn{background:#171717;border-color:#2C2C2C;color:#fff}
 .dark .ts-dot{background:#444}.dark .ts-dot.on{background:#fff}
+/* Case study: summary card at the top of the story (sidebar holds the section list) */
+.cs-facts{border:1px solid var(--line);border-radius:6px;padding:24px 28px;margin:0 0 32px;background:#fafaf8;scroll-margin-top:110px}
+.cs-facts .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin:0;padding:0;list-style:none}
+.cs-facts .facts li{display:block;margin:0;padding:0}
+.cs-facts .facts li::before{display:none}
+.cs-facts .facts li span{display:block;font-size:13px;color:var(--mid);margin-bottom:2px}
+.cs-facts .cs-svh{margin:20px 0 8px;font-size:13px;color:var(--mid)}
+.prose.art h2[id]{scroll-margin-top:110px}
+.cs-used{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.cs-used h2.h3{font-size:20px;margin:0 0 14px}

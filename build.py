@@ -622,11 +622,14 @@ def case_page(c):
         q = f'<blockquote class="cs-q">“{E(c["quote"])}”<cite>{E(c["quote_by"])}</cite></blockquote>' if c.get("quote") else ""
         summ = f'<p class="big cs-lead">{rich(c["summary"], r)}</p>' if c.get("summary") else ""
         pts = f'<ul class="ticks">{"".join(f"<li>{rich(x, r)}</li>" for x in c["solution_points"])}</ul>' if c.get("solution_points") else ""
-        faq = f'<h2>Frequently asked questions</h2><div class="faqs">{faq_html(c["faq"])}</div>' if c.get("faq") else ""
+        faq = f'<h2 id="faq">Frequently asked questions</h2><div class="faqs">{faq_html(c["faq"])}</div>' if c.get("faq") else ""
+        toc = [("overview", "Overview"), ("challenge", "The challenge"), ("approach", "The approach"), ("solution", "The solution"), ("results", "Results")] + ([("faq", "FAQs")] if c.get("faq") else [])
         more = f'<p class="ctx">{rich(c["related"], r)}</p>' if c.get("related") else ""
         return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Case Studies","case-studies.html"),(c["client"],None)])}<p class="kicker">{E(c["industry"])}</p><h1>{E(c["result"])}</h1><p class="lead">{E(c["client"])}</p></div></section>
-<section class="band"><div class="wrap art-grid"><aside class="panel cs-sum"><h3>Summary</h3><ul class="facts"><li><span>Client</span>{E(c["client"])}</li><li><span>Industry</span>{E(c["industry"])}</li>{f'<li><span>Location</span>{E(c["location"])}</li>' if c.get("location") else ""}<li><span>Timeline</span>{E(c["timeline"])}</li>{f'<li><span>Delivery</span>{E(c["delivery"])}</li>' if c.get("delivery") else ""}</ul><p class="cs-svh">Services used</p><div class="svc-links">{svcs}</div></aside>
-<article class="prose art">{summ}<h2>The challenge</h2><p>{rich(c["challenge"], r)}</p><h2>The approach</h2><p>{rich(c["approach"], r)}</p><h2>The solution</h2><p>{rich(c["solution"], r)}</p>{pts}<h2>Results</h2><ul>{"".join(f"<li>{rich(x, r)}</li>" for x in c["results"])}</ul>{q}{faq}{more}</article></div></section>
+<section class="band"><div class="wrap art-grid"><aside class="toc" aria-label="On this page"><details open><summary><span class="lbl">On this page</span><span class="cur" data-cur></span></summary><ol data-toc>{"".join(f'<li><a href="#{i}">{E(n)}</a></li>' for i, n in toc)}</ol></details>
+<div class="toc-cta"><p>Want results like these?</p><a class="btn btn-k" href="{r}book-a-call.html">Book a Call</a></div></aside>
+<article class="prose art" data-article><div class="cs-facts" id="overview"><ul class="facts"><li><span>Client</span>{E(c["client"])}</li><li><span>Industry</span>{E(c["industry"])}</li>{f'<li><span>Location</span>{E(c["location"])}</li>' if c.get("location") else ""}<li><span>Timeline</span>{E(c["timeline"])}</li>{f'<li><span>Delivery</span>{E(c["delivery"])}</li>' if c.get("delivery") else ""}</ul></div>
+{summ}<h2 id="challenge">The challenge</h2><p>{rich(c["challenge"], r)}</p><h2 id="approach">The approach</h2><p>{rich(c["approach"], r)}</p><h2 id="solution">The solution</h2><p>{rich(c["solution"], r)}</p>{pts}<h2 id="results">Results</h2><ul>{"".join(f"<li>{rich(x, r)}</li>" for x in c["results"])}</ul>{q}{faq}{more}<div class="cs-used"><h2 class="h3">Services used in this project</h2><div class="svc-links">{svcs}</div></div></article></div></section>
 {wiw_band(r, dark=True)}
 {cta(r, "Want results like these?")}'''
     return body
