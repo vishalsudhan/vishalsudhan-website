@@ -249,6 +249,8 @@ def faq_html(items):
     return "".join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in items)
 
 # ---------- Home ----------
+VDRAW = '<svg class="vdraw" viewBox="0 0 320 320" role="img" aria-label="The V from the logo: Analyze, Automate, Grow"><g transform="translate(34 30) scale(3.5)"><path class="vd-hair" d="M10 14 L36 60 L62 14" pathLength="100"/><circle class="vd-ring n0" cx="10" cy="14" r="8" pathLength="100"/><circle class="vd-ring n1" cx="36" cy="60" r="8" pathLength="100"/><circle class="vd-ring n2" cx="62" cy="14" r="8" pathLength="100"/><path class="vd-solid" d="M10 14 L36 60 L62 14"/><circle class="vd-dot n0" cx="10" cy="14" r="8"/><circle class="vd-dot n1" cx="36" cy="60" r="8"/><circle class="vd-dot n2" cx="62" cy="14" r="8"/></g><text class="vd-lb l0" x="69" y="39" text-anchor="middle">Analyze</text><text class="vd-lb l1" x="160" y="298" text-anchor="middle">Automate</text><text class="vd-lb l2" x="251" y="39" text-anchor="middle">Grow</text></svg>'
+
 MINI_V = '''<svg class="mini-v" viewBox="0 0 320 320" role="img" aria-label="Connected V from the logo: Analyze, Automate, Grow">
 <g transform="translate(34 30) scale(3.5)">
 <path class="mv-line" d="M10 14 L36 60 L62 14"/>
@@ -258,12 +260,28 @@ MINI_V = '''<svg class="mini-v" viewBox="0 0 320 320" role="img" aria-label="Con
 <text x="69" y="39" text-anchor="middle">1 Analyze</text><text x="160" y="298" text-anchor="middle">2 Automate</text><text x="251" y="39" text-anchor="middle">3 Grow</text>
 </svg>'''
 
+def reach_section():
+    """Homepage: where I work (Qatar home base, GCC, worldwide)."""
+    pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+    reg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"/></svg>'
+    glb = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+    return f'''<section class="reach" aria-labelledby="reach-h"><div class="wrap">
+<div class="reach-head"><div><p class="reach-k">Where I work</p><h2 id="reach-h">Based in Doha.<br>Working across the GCC and worldwide.</h2></div>
+<p class="reach-sub">On-site with teams in Qatar, on-site or remote across the GCC, and remote for clients everywhere else. 250+ brands consulted globally.</p></div>
+<div class="reach-g">
+<div class="reach-c home"><div class="reach-ic">{pin}</div><p class="reach-t">Home base · On-site</p><h3>Qatar</h3><p>In-person workshops, discovery and reviews with your team in Doha, Lusail and across Qatar.</p></div>
+<div class="reach-c"><div class="reach-ic">{reg}</div><p class="reach-t">On-site or remote</p><h3>GCC</h3><p>Saudi Arabia, UAE, Kuwait, Bahrain and Oman, with on-site visits when they add value.</p></div>
+<div class="reach-c"><div class="reach-ic">{glb}</div><p class="reach-t">Remote</p><h3>Worldwide</h3><p>Europe, North America, Asia and Australia, with calls scheduled in your time zone.</p></div>
+</div></div></section>'''
+
 def home(r):
     stage = ["Analyze", "Automate", "Grow"]
     stages_html = ""
     for i, pl in enumerate(PILLARS):
         groups = " · ".join(f'<a href="{r}{sp(x["slug"])}">{E(x["title"])}</a>' for x in pl["items"])
-        stages_html += f'''<li><span class="st-num">{i+1}</span><div><p class="st-k">{E(pl["title"])} · {E(pl["sub"])}</p><h3><a href="{grp_url(r, pl)}">{E(pl["headline"])}</a></h3><p>{E(pl["tagline"])}</p><p class="st-g">{groups}</p><a class="link" href="{grp_url(r, pl)}">Explore {E(pl["title"])} {ARROW}</a></div></li>'''
+        groups = "".join(f'<li><a href="{r}{sp(x["slug"])}">{E(x["title"])}</a></li>' for x in pl["items"])
+        svc = "".join(f'<li><a href="{r}{sp(x["slug"])}"><b>{E(x["title"])}</b><span>{E(x["desc"])}</span></a></li>' for x in pl["items"])
+        stages_html += f'''<details class="st-acc" name="stages"><summary><span class="st-ttl"><b>{E(pl["title"])}</b><span>{E(pl["sub"])}</span></span><span class="st-hl">{E(pl["headline"])}</span><span class="st-chev" aria-hidden="true"></span></summary><div class="st-body"><p>{E(pl["tagline"])}</p><ul class="st-svc">{svc}</ul><a class="link" href="{grp_url(r, pl)}">Explore {E(pl["title"])} {ARROW}</a></div></details>'''
     featured = ["ai-agents", "requirement-analysis", "ui-ux-audits", "ai-search-seo"]
     feat = "".join(f'''<a class="card" href="{r}{sp(s)}"><span class="tag">{E(PILLAR[PAGE[s]["pillar"]]["title"])}</span><h3>{E(PAGE[s]["title"])}</h3><p>{E(PAGE[s]["desc"])}</p><span class="more">Learn more {ARROW}</span></a>''' for s in featured)
 
@@ -279,33 +297,30 @@ def home(r):
 </div>
 <figure class="hero-photo"><img src="{r}assets/vishal-hero-c.jpg" width="960" height="1200" alt="Vishal Sudhan, AI-first digital transformation consultant in Doha, Qatar" fetchpriority="high"></figure>
 </div></section>
-
-
-<section class="band"><div class="wrap stages">
-<div class="st-left">
-<h2>Three stages, one direction</h2>
-<p>Every engagement follows the same logic as the V in my logo: understand first, automate what matters, then grow on solid platforms.</p>
-{MINI_V}
-</div>
-<ol class="st-list">{stages_html}</ol>
+{reach_section()}
+<section class="band dark"><div class="wrap">
+<div class="st-intro"><h2>Three stages, one direction</h2>
+<p>Every engagement follows the same logic as the V in my logo: understand first, automate what matters, then grow on solid platforms.</p></div>
+<div class="st-wrap"><div class="st-left"><div class="st-v">{VDRAW}</div></div>
+<div class="st-accs">{stages_html}</div></div>
 </div>
 <div class="wrap">{hook(r, "Not sure which stage you are at?", "Answer eight quick questions and get a recommendation in two minutes.", "Take the AI readiness check", f"{r}ai-readiness-check.html")}</div>
 </section>
 
-<section class="band dark"><div class="wrap">
+<section class="band"><div class="wrap">
 <div class="sec-head row"><div><h2>Where clients usually start</h2><p>The services that deliver the fastest, most visible results.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div>
 <div class="cards4">{feat}</div>
 {hook(r, "Your challenge not listed here?", "Tell me what is slowing your business down. I will tell you honestly whether I can help.", "Book a free call", f"{r}book-a-call.html", light=False, second=("WhatsApp me", f"https://wa.me/{SITE['phone_wa']}"))}
 </div></section>
 
-<section class="band"><div class="wrap split">
+<section class="band dark"><div class="wrap split">
 <div><p class="kicker dk">Fractional CDO</p><h2>Senior digital leadership, without a full-time executive.</h2>
 <p>A part-time Chief Digital Officer who sets your digital roadmap, manages vendors and keeps projects delivering, for a monthly fee instead of a C-level salary.</p>
-<div class="btns"><a class="btn btn-k" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-line" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
+<div class="btns"><a class="btn btn-w" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-o" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
 <ul class="ticks big-t"><li>Digital strategy and annual roadmap</li><li>Vendor selection and management</li><li>Project oversight and reporting to leadership</li><li>AI adoption and data governance</li><li>Team coaching and hiring support</li></ul>
-</div><div class="wrap">{where_i_work(r)}</div></section>
+</div></section>
 
-<section class="band dark"><div class="wrap split">
+<section class="band"><div class="wrap split">
 <div><h2>Where would AI pay off first?</h2><p>Tick what sounds like your business. Your score updates as you go.</p>
 <a class="link" href="{r}ai-readiness-check.html">Take the full check {ARROW}</a></div>
 <div class="quiz" data-quiz>
@@ -320,19 +335,19 @@ def home(r):
 
 
 
-<section class="band"><div class="wrap">
+<section class="band dark"><div class="wrap">
 <div class="sec-head row"><div><h2>What clients say</h2><p>Hear it from the business owners and managers I have worked with.</p></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div>
 {t_slider(r, sorted(TESTIMONIALS, key=lambda t: not t["audio"]))}
 <div class="btns t-more"><a class="btn btn-k" href="{r}testimonials.html">Read all testimonials</a></div>
 </div></section>
 
-<section class="band dark"><div class="wrap split">
+<section class="band"><div class="wrap split">
 <div><img class="photo" src="{r}assets/vishal-speaking.jpg" width="1200" height="900" alt="Vishal Sudhan speaking at a WebCastle event" loading="lazy"><h2 class="mt">About Vishal</h2><p>I am Director for Qatar and the GCC at WebCastle, and have consulted for more than 250 brands globally. Originally from Kerala and now based in Doha, I work with owners and managing directors who want change they can measure.</p>
 <a class="link" href="{r}about.html">More about me {ARROW}</a></div>
 <div class="faqs"><h3 class="faq-t">Common questions</h3>{faq_html(FAQ)}<p class="faq-more">Still have a question? <a href="https://wa.me/{SITE['phone_wa']}">Ask me on WhatsApp</a></p></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band band-top"><div class="wrap">
 <div class="sec-head row"><div><h2>Latest insights</h2><p>Practical guides on AI, automation, data and search for business leaders in Qatar and the GCC.</p></div><a class="link" href="{r}insights.html">All insights {ARROW}</a></div>
 <div class="agrid">{"".join(art_card(r, a) for a in sorted(ARTS, key=lambda a: a["date"], reverse=True)[:3])}</div>
 </div></section>

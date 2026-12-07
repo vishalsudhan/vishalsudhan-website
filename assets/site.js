@@ -341,3 +341,12 @@ document.querySelectorAll('[data-ts]').forEach((ts) => {
   ts.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   ts.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
 });
+
+// Homepage V: draw once when it scrolls into view (static for reduced motion)
+document.querySelectorAll('.vdraw').forEach((v) => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (v.getBoundingClientRect().top < innerHeight * 0.8) return;
+  v.classList.add('vd-pre');
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { v.classList.add('go'); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(v);
+});
