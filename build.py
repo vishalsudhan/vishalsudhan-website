@@ -337,7 +337,6 @@ def home(r):
 <section class="band dark"><div class="wrap">
 <div class="sec-head row"><div><h2>What clients say</h2><p>Hear it from the business owners and managers I have worked with.</p></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div>
 {t_slider(r, sorted(TESTIMONIALS, key=lambda t: not t["audio"]))}
-<div class="btns t-more"><a class="btn btn-k" href="{r}testimonials.html">Read all testimonials</a></div>
 </div></section>
 
 <section class="band"><div class="wrap split">

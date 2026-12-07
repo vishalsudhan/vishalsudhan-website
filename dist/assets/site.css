@@ -942,3 +942,6 @@ a.exp-btn{text-decoration:none}
 .dark .st-go:hover .st-chev::before,.dark .st-go:focus-visible .st-chev::before{border-color:var(--dk)}
 .st-go:hover .st-ttl b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 @media(max-width:900px){.st-go,.dark .st-go{padding:20px}}
+
+/* Mobile: centre the V above the stage cards */
+@media(max-width:900px){.st-v{display:flex;justify-content:center}.st-v .vdraw,.st-v .mini-v{margin:0 auto}}
