@@ -748,3 +748,25 @@ a.exp-btn{text-decoration:none}
 .cs-sum .facts li{display:block}.cs-sum .facts li span{display:block;margin-bottom:2px}
 .cs-lead{border-left:3px solid var(--teal);padding-left:18px;margin-bottom:28px}
 .cs-svh{font-size:13px;font-weight:600;margin:18px 0 8px;opacity:.75}
+/* Homepage testimonial slider: one at a time */
+.ts{max-width:920px}
+.ts-track{display:grid}
+.ts-slide{grid-area:1/1;display:flex}
+.ts-slide>.t-card{flex:1}
+.ts-slide.off{visibility:hidden;animation:none}
+.ts-slide .t-card{padding:clamp(28px,4vw,52px);min-height:0}
+.ts-slide blockquote{font-size:clamp(20px,2.1vw,26px);line-height:1.45}
+.ts-slide .t-ph{width:64px;height:64px}
+.ts-slide{animation:tsIn .35s ease}
+@keyframes tsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ts-slide{animation:none}}
+.ts-nav{display:flex;align-items:center;gap:14px;margin-top:22px}
+.ts-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ts-btn svg{width:20px;height:20px}
+.ts-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ts-count{font-weight:600;font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.ts-dots{display:flex;gap:8px;margin-left:auto}
+.ts-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#ccc;cursor:pointer}
+.ts-dot.on{background:var(--ink);width:24px;border-radius:4px}
+.dark .ts-btn{background:#171717;border-color:#2C2C2C;color:#fff}
+.dark .ts-dot{background:#444}.dark .ts-dot.on{background:#fff}

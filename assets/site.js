@@ -320,3 +320,24 @@
   document.addEventListener('vs:form_error', (e) => track('form_error', e.detail));
   document.addEventListener('submit', (e) => { if (e.target.matches('[data-book]')) { const t = e.target.querySelector('[name=topic]'); track('book_form_send', { method: 'form', topic: t ? t.value || 'not_sure' : '', page_type: pageType() }); } }, true);
 }
+
+// Testimonial slider (homepage): one at a time, arrows, dots, keyboard and swipe
+document.querySelectorAll('[data-ts]').forEach((ts) => {
+  const slides = Array.from(ts.querySelectorAll('.ts-slide'));
+  const dots = Array.from(ts.querySelectorAll('.ts-dot'));
+  const count = ts.querySelector('[data-ts-count]');
+  let i = 0;
+  const go = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { const off = k !== i; s.classList.toggle('off', off); s.toggleAttribute('inert', off); if (off) s.setAttribute('aria-hidden', 'true'); else s.removeAttribute('aria-hidden'); });
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+  };
+  ts.querySelector('[data-ts-prev]').addEventListener('click', () => go(i - 1));
+  ts.querySelector('[data-ts-next]').addEventListener('click', () => go(i + 1));
+  dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.tsGo)));
+  ts.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
+  let x0 = null;
+  ts.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  ts.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+});

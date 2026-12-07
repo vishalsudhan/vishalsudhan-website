@@ -322,7 +322,7 @@ def home(r):
 
 <section class="band"><div class="wrap">
 <div class="sec-head row"><div><h2>What clients say</h2><p>Hear it from the business owners and managers I have worked with.</p></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div>
-<div class="t-grid t-home{" t-solo" if len(TESTIMONIALS) == 1 else ""}">{"".join(t_card(r, t) for t in (sorted(TESTIMONIALS, key=lambda t: not t["audio"])[:3]))}</div>
+{t_slider(r, sorted(TESTIMONIALS, key=lambda t: not t["audio"]))}
 <div class="btns t-more"><a class="btn btn-k" href="{r}testimonials.html">Read all testimonials</a></div>
 </div></section>
 
@@ -971,6 +971,17 @@ def t_card(r, t):
 <span class="p-time" data-time>0:00</span></div>
 <blockquote>“{E(t["quote"])}”</blockquote></article>'''
     return f'<article class="t-card">{badge}<blockquote>“{E(t["quote"])}”</blockquote>{who}</article>'
+
+def t_slider(r, items):
+    """One testimonial at a time with previous/next controls (homepage)."""
+    if len(items) < 2:
+        return f'<div class="t-grid t-solo">{"".join(t_card(r, t) for t in items)}</div>'
+    slides = "".join(f'<div class="ts-slide{"" if i == 0 else " off"}" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(items)}"{"" if i == 0 else ' aria-hidden="true" inert'}>{t_card(r, t)}</div>' for i, t in enumerate(items))
+    dots = "".join(f'<button type="button" class="ts-dot{" on" if i == 0 else ""}" aria-label="Show testimonial {i+1}"{" aria-current=\"true\"" if i == 0 else ""} data-ts-go="{i}"></button>' for i in range(len(items)))
+    return f'''<div class="ts" data-ts aria-roledescription="carousel" aria-label="Client testimonials">
+<div class="ts-track" aria-live="polite">{slides}</div>
+<div class="ts-nav"><button type="button" class="ts-btn" data-ts-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><span class="ts-count" data-ts-count>1 / {len(items)}</span><button type="button" class="ts-btn" data-ts-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="ts-dots">{dots}</div></div>
+</div>'''
 
 def testimonials(r):
     aud = [t for t in TESTIMONIALS if t["audio"]]
