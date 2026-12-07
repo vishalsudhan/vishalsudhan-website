@@ -170,13 +170,21 @@ def page(path, title, desc, body, active="", seo=None, ld=None, ogtype="website"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('consent', 'default', {{analytics_storage: (function(){{try{{return localStorage.getItem('vs-consent')==='denied'?'denied':'granted'}}catch(e){{return 'granted'}}}})(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'}});
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDFWWGSM"></script>
+<!-- End Google Tag Manager -->
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="{"index, follow, max-image-preview:large" if index else "noindex, follow"}">
 <link rel="canonical" href="{url}">
 <meta name="author" content="{E(SITE["name"])}">
 <meta name="theme-color" content="#111111">
-<meta name="ga-id" content="{SITE.get("ga_id", "")}">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="{E(SITE["name"])}">
 <meta property="og:title" content="{E(st)}">

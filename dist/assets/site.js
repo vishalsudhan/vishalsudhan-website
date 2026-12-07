@@ -250,31 +250,20 @@
   }
 }
 
-// Google Analytics (GA4), loaded only after consent, plus contact click tracking
+// Analytics through Google Tag Manager (GTM-NDFWWGSM, loaded in <head>), plus contact click tracking.
+// Events go to the dataLayer as {event: name, ...params}; GTM tags decide where they are sent.
 {
-  const id = (document.querySelector('meta[name="ga-id"]') || {}).content;
   const KEY = 'vs-consent';
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const put = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
-  let loaded = false;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  const load = () => {
-    if (loaded || !id) return;
-    loaded = true;
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-    gtag('js', new Date());
-    gtag('config', id, { anonymize_ip: true });
-    const s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-    document.head.appendChild(s);
-  };
-  const track = (name, params) => { if (loaded) gtag('event', name, Object.assign({ page_path: location.pathname }, params || {})); };
+  const track = (name, params) => { window.dataLayer.push(Object.assign({ event: name, page_path: location.pathname }, params || {})); };
 
   let banner;
   const hide = () => { if (banner) { banner.remove(); banner = null; } };
   const show = () => {
-    if (banner || !id) return;
+    if (banner) return;
     banner = document.createElement('div');
     banner.className = 'cookie';
     banner.setAttribute('role', 'dialog');
@@ -283,15 +272,12 @@
     banner.innerHTML = '<p>This site uses Google Analytics cookies to understand which pages help visitors most. <a href="' + priv + '">Privacy</a></p><div class="cookie-b"><button type="button" class="btn btn-w" data-c="1">Allow analytics</button><button type="button" class="btn btn-o" data-c="0">Turn off</button></div>';
     banner.addEventListener('click', (e) => {
       const b = e.target.closest('[data-c]'); if (!b) return;
-      if (b.dataset.c === '1') { put('granted'); load(); }
-      else { put('denied'); if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' }); }
+      const v = b.dataset.c === '1' ? 'granted' : 'denied';
+      put(v); gtag('consent', 'update', { analytics_storage: v }); track('consent_' + v);
       hide();
     });
     document.body.appendChild(banner);
   };
-
-  // Analytics runs by default; visitors can opt out any time via the footer "Cookie settings" link.
-  if (get() !== 'denied') load();
 
   // Where on the page a button sits, so reports can compare placements.
   const PLACES = [
