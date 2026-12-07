@@ -345,11 +345,9 @@ def inds_for(r, slug):
     return '<div class="reading"><h3>Popular with</h3><div class="ind-links">' + "".join(f'<a href="{r}industries/{d["slug"]}.html">{E(d["name"])}</a>' for d in ds) + "</div></div>"
 
 def svc_faq(it):
-    return it["faq"] + [
-        ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
-        (f"Do you offer {it['title']} outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
-        ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
-    ]
+    # Service-specific FAQs only. Shared questions (delivery partner, working outside Qatar,
+    # getting started) live once on the Expertise page so service pages stay distinct.
+    return it["faq"]
 
 def detail_page(it):
     pl = PILLAR[it["pillar"]]
@@ -377,7 +375,7 @@ def detail_page(it):
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it works</h2></div><ol class="steps">{steps}</ol>
 <div class="split mt"><div><h2>Results you can expect</h2><ul class="ticks dark-t big-t">{"".join(f"<li>{E(o)}</li>" for o in it["outcomes"])}</ul></div>
 <div><h2>Who it is for</h2><p class="big">{E(it["for_whom"])}</p><a class="link" href="{bk}">Talk about your situation {ARROW}</a></div></div>
-<div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div>{case_links(r, it["slug"])}{where_i_work(r)}</div></section>
+<div class="split svc-faq"><div><h2>{E(it["title"])}: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(svc_faq(it))}</div></div>{case_links(r, it["slug"])}</div></section>
 <section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>Related expertise</h2><p>Services that are often combined with {E(it["title"])}.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div><div class="cards4 c3">{rel_cards}</div>
 <div class="others"><p class="hook-t">Explore other expertise</p><div class="ind-links">{others}</div></div></div></section>
 {cta(r, f"Talk about {it['title']}")}'''

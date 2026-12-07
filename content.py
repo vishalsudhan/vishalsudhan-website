@@ -316,6 +316,7 @@ EXPERTISE_FAQ = [
     ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
     ("Do you work outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
     ("How long does a typical engagement take?", "Audits and system studies are short, fixed-scope pieces of work. Larger implementations run in phases agreed in the roadmap, so you see results early."),
+    ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
 ]
 
 # ---------- About ----------
