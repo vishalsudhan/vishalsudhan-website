@@ -86,7 +86,7 @@ def where_i_work(r, title="Two ways to work with me"):
     def pan(k, h, t, L, lab, href, btn):
         return (f'<div class="panel wiw-p"><span class="tag">{E(k)}</span><h3>{E(h)}</h3><p>{E(t)}</p>'
                 f'<ul class="ticks">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul>'
-                f'<div class="wiw-b"><a class="btn {btn}" href="{r}book-a-call.html#calendar">Book a call</a><a class="link" href="{r}{href}">{E(lab)} {ARROW}</a></div></div>')
+                f'<div class="wiw-b"><a class="btn {btn}" href="{r}book-a-call.html#calendar">Book a call</a></div></div>')
     return (f'<div class="wiw"><div class="sec-head mt"><h2>{E(title)}</h2><p>Based in Qatar · Consulting across GCC &amp; Worldwide. On-site across Qatar, on-site or remote across the GCC, remote everywhere else.</p></div><div class="wiw-g">'
             + pan("In Doha and across Qatar", "Working with me in Doha", "On-site with your team, so decisions happen in the room.", WIW_DOHA, "Working in Qatar", "qatar.html", "btn-k")
             + pan("Across the GCC and worldwide", "Working with me remotely", "The same senior support, wherever your business is.", WIW_WORLD, "Working across the GCC", "gcc.html", "btn-k")
@@ -112,7 +112,6 @@ def footer(r):
 <p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a><br><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p>
 <a class="li-link" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}Connect on LinkedIn</a></div>
 {cols}
-<div><p class="fh">Locations</p><ul>{"".join(f'<li><a href="{r}{h}">{E(t)}</a></li>' for t, h in LOCATIONS)}</ul></div>
 <div><p class="fh">Company</p><ul><li><a href="{r}expertise.html">All Expertise</a></li><li><a href="{r}fractional-cdo.html">Fractional CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
 </div>
 <div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></span></div>
@@ -272,7 +271,7 @@ def home(r):
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
 <p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])}</p>
-<div class="loc-badges"><a href="{r}qatar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Based in Qatar</a><a href="{r}gcc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>Consulting across GCC &amp; Worldwide</a></div>
+<div class="loc-badges"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Based in Qatar</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>Consulting across GCC &amp; Worldwide</span></div>
 <h1>Turn your systems, data and AI into measurable growth.</h1>
 <p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
@@ -470,7 +469,6 @@ def cdo(r):
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>Three ways to engage</h2><p>Start at the level that fits today and change as you grow.</p></div><div class="tiers">{t}</div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>How it starts</h2></div><ol class="steps"><li><span>Free intro call about your goals</span></li><li><span>Two-week discovery of systems, projects and spend</span></li><li><span>Roadmap and engagement plan agreed</span></li><li><span>Monthly leadership, delivery and reporting</span></li></ol>
 <div class="sec-head mt"><h2>Who it is for</h2><p>Owner-led and growing businesses in Qatar, across the GCC and worldwide, typically with several digital projects, systems or vendors to manage. I work on-site in Doha and remotely everywhere else.</p></div>
-{hook(r, "Based in Qatar?", "See how a Fractional CDO works on-site in Doha, with local context and delivery by WebCastle.", "Fractional CDO in Qatar", f"{r}qatar/fractional-cdo.html")}
 {where_i_work(r)}</div></section>
 {f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>''' if tm else ""}
 <section class="band"><div class="wrap split svc-faq nob"><div><h2>Fractional CDO: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(CDO_FAQ)}</div></div></section>
@@ -801,7 +799,6 @@ def sitemap_page(r):
     cols = col("Main pages", main)
     for pl in PILLARS:
         cols += col(f'{pl["title"]} · {pl["sub"]}', [(x["title"], sp(x["slug"])) for x in pl["items"]], f'expertise/{pl["slug"]}.html')
-    cols += col("Locations", LOCATIONS)
     cols += col("Insights", [(a["title"], f'insights/{a["slug"]}.html') for a in ARTS], "insights.html")
     return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Sitemap",None)])}<h1>Sitemap</h1><p class="lead">Every page on this website, in one place.</p></div></section>
 <section class="band"><div class="wrap sm-grid">{cols}</div></section>
@@ -876,15 +873,6 @@ def build():
              ld=[svc, faq_ld(svc_faq(it)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (pl["title"], f'expertise/{pl["slug"]}.html'), (it["title"], sp(it["slug"]))])])
     page("fractional-cdo.html", "Fractional CDO: Part-Time Chief Digital Officer | Vishal Sudhan", "A part-time Chief Digital Officer for growing businesses: digital roadmap, vendor management, project oversight and AI adoption. On-site in Doha, remote worldwide.",
          cdo, "fractional-cdo.html", prio="0.9", seo=("Fractional CDO and Virtual CDO services", "A Fractional CDO, also called a Virtual CDO, gives growing businesses senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Fractional CDO (Fractional Chief Digital Officer)", "alternateName": "Virtual CDO", "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Fractional CDO", "fractional-cdo.html")])])
-    page("qatar.html", "Digital Transformation & AI Consultant in Qatar | Vishal Sudhan", "Doha-based consultant helping businesses in Qatar with system audits, AI agents, automation, BI dashboards, AI search and Fractional CDO leadership. On-site across Qatar.",
-         qatar, "qatar.html", prio="0.9", seo=("Digital transformation and AI consulting in Qatar", "Vishal Sudhan works on-site with businesses in Doha, Lusail and across Qatar on system audits, AI agents, workflow automation, BI dashboards, AI search and SEO, and Fractional CDO leadership. " + AREAS_TXT),
-         ld=[{"@type": "Service", "name": "Digital transformation and AI consulting in Qatar", "provider": P, "areaServed": {"@type": "Country", "name": "Qatar"}, "url": abs_url("qatar.html")}, faq_ld(QATAR_FAQ), crumbs_ld([("Home", "index.html"), ("Qatar", "qatar.html")])])
-    page("gcc.html", "Digital Transformation & AI Consultant for the GCC | Vishal Sudhan", "Qatar-based consultant working with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, and remotely worldwide: audits, AI agents, automation and Fractional CDO.",
-         gcc, "gcc.html", prio="0.8", seo=("Digital transformation and AI consulting across the GCC", "Vishal Sudhan is based in Qatar and works with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, on-site or remotely, and with clients worldwide, on system audits, AI agents, workflow automation, BI dashboards, AI search and SEO, and Fractional CDO leadership."),
-         ld=[{"@type": "Service", "name": "Digital transformation and AI consulting across the GCC", "provider": P, "areaServed": AREA_SERVED, "url": abs_url("gcc.html")}, faq_ld(GCC_FAQ), crumbs_ld([("Home", "index.html"), ("GCC and worldwide", "gcc.html")])])
-    page("qatar/fractional-cdo.html", "Fractional CDO in Qatar: On-Site in Doha | Vishal Sudhan", "A part-time Chief Digital Officer for businesses in Qatar: digital roadmap, vendor management, project oversight and AI adoption, on-site in Doha. Pricing on request.",
-         qatar_cdo, "fractional-cdo.html", prio="0.9", seo=("Fractional CDO and Virtual CDO services in Qatar", "A Fractional CDO, also called a Virtual CDO, gives growing businesses in Doha and across Qatar senior digital leadership on a part-time basis, on-site when it matters: digital roadmap, vendor management, project oversight, AI adoption and data governance."),
-         ld=[{"@type": "Service", "name": "Fractional CDO in Qatar", "alternateName": "Virtual CDO in Qatar", "serviceType": "Fractional Chief Digital Officer", "provider": P, "areaServed": {"@type": "Country", "name": "Qatar"}, "url": abs_url("qatar/fractional-cdo.html")}, faq_ld(QATAR_CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Qatar", "qatar.html"), ("Fractional CDO in Qatar", "qatar/fractional-cdo.html")])])
     for c in CASE_STUDIES:
         page(f'case-studies/{c["slug"]}.html', c.get("seo_title") or f'{c["result"]} | Case Study', c.get("meta") or c["challenge"][:155].rsplit(" ", 1)[0] + "…", case_page(c), "case-studies.html", prio="0.7",
              ld=[{"@type": "Article", "headline": c["result"], "description": c.get("meta", ""), "articleSection": "Case study", "about": c["industry"], "author": P, "publisher": P, "image": U + "/assets/og-image.jpg", "mainEntityOfPage": abs_url(f'case-studies/{c["slug"]}.html'), "inLanguage": "en"},
@@ -917,7 +905,7 @@ def build():
         m = re.match(r"^/expertise\.html#(analyze|automate|grow)$", t)
         if m: return f"/expertise/{m.group(1)}.html"
         return t
-    _rd = [("/virtual-cdo.html", "/fractional-cdo.html")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
+    _rd = [("/virtual-cdo.html", "/fractional-cdo.html"), ("/qatar/fractional-cdo.html", "/fractional-cdo.html"), ("/qatar.html", "/"), ("/gcc.html", "/")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
     _seen, _lines = set(), []
     for a, t in _rd:
         for src in ([a, a[:-5]] if a.endswith(".html") else [a]):
@@ -937,7 +925,7 @@ def build():
         llms += [f"### [{pl['title']}]({abs_url('expertise/' + pl['slug'] + '.html')}) ({pl['sub']})", ""]
         llms += [f"- [{x['title']}]({abs_url(sp(x['slug']))}): {x['lead']}" for x in pl["items"]]
         llms.append("")
-    llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [Qatar]({abs_url('qatar.html')}): digital transformation and AI consulting on-site in Doha and across Qatar", f"- [Fractional CDO in Qatar]({abs_url('qatar/fractional-cdo.html')}): part-time Chief Digital Officer, on-site in Doha", f"- [GCC and worldwide]({abs_url('gcc.html')}): working with businesses in Saudi Arabia, Kuwait, Bahrain and Oman, and remotely worldwide", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
+    llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
     llms += [f"- [{a['title']}]({abs_url('insights/' + a['slug'] + '.html')}): {a['summary']}" for a in ARTS]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms) + "\n")
     clean_urls()

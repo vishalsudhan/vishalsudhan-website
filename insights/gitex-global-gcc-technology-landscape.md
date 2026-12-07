@@ -59,7 +59,7 @@ GITEX has also grown beyond Dubai, with editions in Morocco, Nigeria, Asia and E
 
 ## Has Every GCC Country Moved at the Same Speed?
 
-No. Digital progress across the GCC is uneven, and the IMF has noted that digital government maturity varies a lot between member states. Each country is modernising at its own pace, with its own priorities and its own rules. In Qatar, for example, the push comes from Qatar National Vision 2030 and a business community that is quick to adopt WhatsApp-first customer service. I work with businesses [in Qatar](../qatar.html) and [across the GCC](../gcc.html), and the starting point is rarely the same twice.
+No. Digital progress across the GCC is uneven, and the IMF has noted that digital government maturity varies a lot between member states. Each country is modernising at its own pace, with its own priorities and its own rules. In Qatar, for example, the push comes from Qatar National Vision 2030 and a business community that is quick to adopt WhatsApp-first customer service. I work with businesses in Qatar and across the GCC, and the starting point is rarely the same twice.
 
 For businesses, this matters. A solution that works for a company in Riyadh may need a different approach in Muscat or Kuwait City: different regulations, different customer expectations, and a different starting point. Copying what you saw at a stand in Dubai is rarely the right plan.
 

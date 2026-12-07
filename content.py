@@ -375,7 +375,7 @@ CASE_STUDIES = [
             ("Can the same approach work for other property types?", "Yes. The same model fits residential compounds, residential towers, serviced apartments, commercial buildings and mixed-use developments: anywhere people need services and a team needs to deliver them."),
             ("Who delivers projects like this?", "I lead the consulting: system study, requirements, integration planning and roadmap. Build and delivery are usually handled by WebCastle, where I am Director for Qatar and the GCC, or by your existing technology partner."),
         ],
-        "related": "Planning a similar project? See how I [work with businesses in Qatar](qatar.html), or how a [Fractional CDO](fractional-cdo.html) can own your digital roadmap from system study to launch.",
+        "related": "Planning a similar project? See how a [Fractional CDO](fractional-cdo.html) can own your digital roadmap from system study to launch.",
     },
     {
         "slug": "private-aviation-premium-brand-lead-generation",
