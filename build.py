@@ -309,20 +309,20 @@ def home(r):
 </section>
 
 <section class="band"><div class="wrap split">
-<div><p class="kicker dk">Fractional CDO</p><h2>Senior digital leadership, without a full-time executive.</h2>
+<div><h2>Fractional CDO: Your <span class="nw">C-Suite</span> Digital Strategist.</h2>
 <p>A part-time Chief Digital Officer who sets your digital roadmap, manages vendors and keeps projects delivering, for a monthly fee instead of a C-level salary.</p>
 <div class="btns"><a class="btn btn-k" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-line" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
 <ul class="ticks big-t"><li>Digital strategy and annual roadmap</li><li>Vendor selection and management</li><li>Project oversight and reporting to leadership</li><li>AI adoption and data governance</li><li>Team coaching and hiring support</li></ul>
 </div></section>
 
 <section class="band dark wcs"><div class="wrap">
-<div class="sec-head row"><div><h2>Where clients usually start</h2><p>The services that deliver the fastest, most visible results.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div>
+<div class="sec-head row"><div><h2>Next Step: Unlock immediate growth.</h2><p>The services that deliver the fastest, most visible results.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div>
 <div class="cards4">{feat}</div>
 {hook(r, "Your challenge not listed here?", "Tell me what is slowing your business down. I will tell you honestly whether I can help.", "Book a free call", f"{r}book-a-call.html", light=False, second=("WhatsApp me", f"https://wa.me/{SITE['phone_wa']}"))}
 </div></section>
 
 <section class="band"><div class="wrap split">
-<div><h2>Where would AI pay off first?</h2><p>Tick what sounds like your business. Your score updates as you go.</p>
+<div><h2>AI Audit: Where are you leaking revenue?</h2><p>Tick what sounds like your business. Your score updates as you go.</p>
 <a class="link" href="{r}ai-readiness-check.html">Take the full check {ARROW}</a></div>
 <div class="quiz" data-quiz>
 <label><input type="checkbox"> Enquiries arrive on phone, WhatsApp and web at the same time</label>

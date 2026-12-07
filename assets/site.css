@@ -945,3 +945,15 @@ a.exp-btn{text-decoration:none}
 
 /* Mobile: centre the V above the stage cards */
 @media(max-width:900px){.st-v{display:flex;justify-content:center}.st-v .vdraw,.st-v .mini-v{margin:0 auto}}
+
+/* Section eyebrows: high-visibility pill labels */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font:700 13px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.eyebrow.on-dk,.dark .sec-head p.eyebrow.on-dk,.dark p.eyebrow.on-dk{background:#fff;color:var(--dk);font:700 13px/1 var(--disp);letter-spacing:.14em;margin:0 0 18px;max-width:none}
+.sec-head p.eyebrow{font:700 13px/1 var(--disp);letter-spacing:.14em;max-width:none}
+@media(max-width:900px){.eyebrow{font-size:12px;padding:7px 14px;margin-bottom:14px}}
+.nw{white-space:nowrap}
+/* AI audit result: WhatsApp button must contrast with the result panel */
+.q-res .q-btn{background:#fff;color:var(--ink);border:1px solid #fff;justify-self:start;font-weight:600}
+.q-res .q-btn:hover{background:#e9e9e9}
+.dark .q-res .q-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
