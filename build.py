@@ -281,7 +281,7 @@ def home(r):
         groups = " · ".join(f'<a href="{r}{sp(x["slug"])}">{E(x["title"])}</a>' for x in pl["items"])
         groups = "".join(f'<li><a href="{r}{sp(x["slug"])}">{E(x["title"])}</a></li>' for x in pl["items"])
         svc = "".join(f'<li><a href="{r}{sp(x["slug"])}"><b>{E(x["title"])}</b><span>{E(x["desc"])}</span></a></li>' for x in pl["items"])
-        stages_html += f'''<details class="st-acc" name="stages"><summary><span class="st-ttl"><b>{E(pl["title"])}</b><span>{E(pl["sub"])}</span></span><span class="st-hl">{E(pl["headline"])}</span><span class="st-chev" aria-hidden="true"></span></summary><div class="st-body"><p>{E(pl["tagline"])}</p><ul class="st-svc">{svc}</ul><a class="link" href="{grp_url(r, pl)}">Explore {E(pl["title"])} {ARROW}</a></div></details>'''
+        stages_html += f'''<a class="st-acc st-go" href="{grp_url(r, pl)}"><span class="st-ttl"><b>{E(pl["title"])}</b><span>{E(pl["sub"])}</span></span><span class="st-hl">{E(pl["headline"])}</span><span class="st-chev" aria-hidden="true"></span></a>'''
     featured = ["ai-agents", "requirement-analysis", "ui-ux-audits", "ai-search-seo"]
     feat = "".join(f'''<a class="card" href="{r}{sp(s)}"><span class="tag">{E(PILLAR[PAGE[s]["pillar"]]["title"])}</span><h3>{E(PAGE[s]["title"])}</h3><p>{E(PAGE[s]["desc"])}</p><span class="more">Learn more {ARROW}</span></a>''' for s in featured)
 
