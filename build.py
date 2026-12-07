@@ -289,15 +289,16 @@ def home(r):
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
 <p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])}</p>
-<div class="loc-badges"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Based in Qatar</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>Consulting across GCC &amp; Worldwide</span></div>
 <h1>Turn your systems, data and AI into measurable growth.</h1>
 <p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
 <p class="trust">250+ brands consulted globally · Free 30-minute call</p>
 </div>
-<figure class="hero-photo"><img src="{r}assets/vishal-hero-c.jpg" width="960" height="1200" alt="Vishal Sudhan, AI-first digital transformation consultant in Doha, Qatar" fetchpriority="high"></figure>
+<figure class="hero-photo"><img src="{r}assets/vishal-hero-blend.jpg" width="960" height="1200" alt="Vishal Sudhan, AI-first digital transformation consultant in Doha, Qatar" fetchpriority="high"></figure>
 </div></section>
+
 {reach_section()}
+
 <section class="band dark"><div class="wrap">
 <div class="st-intro"><h2>Three stages, one direction</h2>
 <p>Every engagement follows the same logic as the V in my logo: understand first, automate what matters, then grow on solid platforms.</p></div>
@@ -307,17 +308,17 @@ def home(r):
 <div class="wrap">{hook(r, "Not sure which stage you are at?", "Answer eight quick questions and get a recommendation in two minutes.", "Take the AI readiness check", f"{r}ai-readiness-check.html")}</div>
 </section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap split">
+<div><p class="kicker dk">Fractional CDO</p><h2>Senior digital leadership, without a full-time executive.</h2>
+<p>A part-time Chief Digital Officer who sets your digital roadmap, manages vendors and keeps projects delivering, for a monthly fee instead of a C-level salary.</p>
+<div class="btns"><a class="btn btn-k" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-line" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
+<ul class="ticks big-t"><li>Digital strategy and annual roadmap</li><li>Vendor selection and management</li><li>Project oversight and reporting to leadership</li><li>AI adoption and data governance</li><li>Team coaching and hiring support</li></ul>
+</div></section>
+
+<section class="band dark wcs"><div class="wrap">
 <div class="sec-head row"><div><h2>Where clients usually start</h2><p>The services that deliver the fastest, most visible results.</p></div><a class="link" href="{r}expertise.html">All expertise {ARROW}</a></div>
 <div class="cards4">{feat}</div>
 {hook(r, "Your challenge not listed here?", "Tell me what is slowing your business down. I will tell you honestly whether I can help.", "Book a free call", f"{r}book-a-call.html", light=False, second=("WhatsApp me", f"https://wa.me/{SITE['phone_wa']}"))}
-</div></section>
-
-<section class="band dark"><div class="wrap split">
-<div><p class="kicker dk">Fractional CDO</p><h2>Senior digital leadership, without a full-time executive.</h2>
-<p>A part-time Chief Digital Officer who sets your digital roadmap, manages vendors and keeps projects delivering, for a monthly fee instead of a C-level salary.</p>
-<div class="btns"><a class="btn btn-w" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-o" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
-<ul class="ticks big-t"><li>Digital strategy and annual roadmap</li><li>Vendor selection and management</li><li>Project oversight and reporting to leadership</li><li>AI adoption and data governance</li><li>Team coaching and hiring support</li></ul>
 </div></section>
 
 <section class="band"><div class="wrap split">
@@ -333,8 +334,6 @@ def home(r):
 </div>
 </div></section>
 
-
-
 <section class="band dark"><div class="wrap">
 <div class="sec-head row"><div><h2>What clients say</h2><p>Hear it from the business owners and managers I have worked with.</p></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div>
 {t_slider(r, sorted(TESTIMONIALS, key=lambda t: not t["audio"]))}
@@ -347,11 +346,12 @@ def home(r):
 <div class="faqs"><h3 class="faq-t">Common questions</h3>{faq_html(FAQ)}<p class="faq-more">Still have a question? <a href="https://wa.me/{SITE['phone_wa']}">Ask me on WhatsApp</a></p></div>
 </div></section>
 
-<section class="band band-top"><div class="wrap">
+<section class="band dark"><div class="wrap">
 <div class="sec-head row"><div><h2>Latest insights</h2><p>Practical guides on AI, automation, data and search for business leaders in Qatar and the GCC.</p></div><a class="link" href="{r}insights.html">All insights {ARROW}</a></div>
 <div class="agrid">{"".join(art_card(r, a) for a in sorted(ARTS, key=lambda a: a["date"], reverse=True)[:3])}</div>
 </div></section>
-{cta(r, light=False)}'''
+
+{cta(r, light=True)}'''
 
 # ---------- Expertise hub, L1, L3 ----------
 def inds_for(r, slug):
@@ -869,7 +869,7 @@ def build():
     web = {"@type": "WebSite", "@id": U + "/#website", "url": U + "/", "name": SITE["name"], "publisher": P, "inLanguage": "en"}
     home_t = "AI & Digital Transformation Consultant in Qatar & GCC | Vishal Sudhan"
     page("index.html", home_t, "AI-first digital transformation consultant. Based in Qatar, consulting across GCC and worldwide. System studies, software audits, AI agents, automation, BI dashboards and Fractional CDO.",
-         home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, workflow automation, BI dashboards, ERP and CRM implementation, and AI search and SEO. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-c.jpg", social_title="Vishal Sudhan | AI-First Digital Transformation Consultant & Fractional CDO", social_desc="Based in Qatar, consulting across GCC and worldwide. I help businesses turn their systems, data and AI into measurable growth: audits, AI agents, automation, BI dashboards and Fractional CDO leadership.")
+         home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, workflow automation, BI dashboards, ERP and CRM implementation, and AI search and SEO. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-blend.jpg", social_title="Vishal Sudhan | AI-First Digital Transformation Consultant & Fractional CDO", social_desc="Based in Qatar, consulting across GCC and worldwide. I help businesses turn their systems, data and AI into measurable growth: audits, AI agents, automation, BI dashboards and Fractional CDO leadership.")
     page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, CRO and go-to-market.",
          hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
          ld=[faq_ld(EXPERTISE_FAQ + DT_OVERVIEW["faq"]), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": x["title"], "url": abs_url(sp(x["slug"]))} for i, x in enumerate(PAGES)]}, crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html")])], prio="0.9")

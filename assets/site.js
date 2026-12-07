@@ -345,8 +345,17 @@ document.querySelectorAll('[data-ts]').forEach((ts) => {
 // Homepage V: draw once when it scrolls into view (static for reduced motion)
 document.querySelectorAll('.vdraw').forEach((v) => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (v.getBoundingClientRect().top < innerHeight * 0.8) return;
+  // Draw the V, hold it, fade it out, then draw it again, for as long as it is on screen.
+  let on = false, t1 = 0, t2 = 0;
+  const DRAW = 3100, HOLD = 2600, FADE = 600;
+  const play = () => {
+    v.classList.remove('go', 'vd-out'); void v.getBoundingClientRect(); v.classList.add('go');
+    t1 = setTimeout(() => { v.classList.add('vd-out'); t2 = setTimeout(() => { if (on) play(); }, FADE + 150); }, DRAW + HOLD);
+  };
   v.classList.add('vd-pre');
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { v.classList.add('go'); io.disconnect(); } }, { threshold: 0.35 });
-  io.observe(v);
+  new IntersectionObserver((es) => {
+    const vis = es.some((e) => e.isIntersecting);
+    if (vis && !on) { on = true; play(); }
+    else if (!vis && on) { on = false; clearTimeout(t1); clearTimeout(t2); }
+  }, { threshold: 0.35 }).observe(v);
 });
