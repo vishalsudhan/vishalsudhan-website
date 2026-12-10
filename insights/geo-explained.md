@@ -1,67 +1,91 @@
 ---
-title: "GEO explained: getting your Qatar business into AI answers"
-summary: Generative engine optimisation is about being mentioned and described correctly by ChatGPT, Gemini and other AI assistants. Here is what it is and how businesses in Qatar and the GCC can start.
+title: "GEO explained: how to get your business into AI answers"
+seo_title: "GEO Explained: How to Get Your Business Into AI Answers"
+summary: Generative engine optimization (GEO) decides whether ChatGPT, Gemini and Perplexity mention your business, and what they say about it. What GEO is, how it differs from SEO, and five steps to start in Qatar, the GCC or anywhere.
 topic: SEO & AI Search
 industries: Hospitality, Healthcare, All industries
 services: ai-search-seo, ui-ux-audits
-date: 2027-01-11
+date: 2026-12-14
+featured: true
+faq: true
+image: assets/insights/geo-explained.jpg
+cover: assets/insights/geo-explained-art.jpg
+cover_alt: 3D illustration of a glowing AI chat bubble shining a teal light on one building in a small city block, representing a business being recommended in AI answers
 ---
 
-## A new place where customers ask for recommendations
+When a buyer wants a recommendation today, they often skip Google and ask ChatGPT, Gemini or Perplexity instead: "best dental clinic in Doha", "a florist that delivers today in West Bay", "an ERP consultant in Riyadh". The assistant answers with a short paragraph and a few names. When I run this check with business owners, the surprise is rarely the answer itself. It is who the AI names, and who it quietly leaves out.
 
-People increasingly ask AI assistants questions they used to type into Google: "best dental clinic in Doha", "which exchange house in Qatar has good rates", "a florist that delivers today in West Bay", "an ERP consultant in Riyadh". The assistant replies with a short answer and a handful of names.
+If you are not one of those names, or the AI describes you wrongly, the customer has already moved on before your website had a chance. That is the problem **generative engine optimization (GEO)** solves. I covered why a page-one Google ranking no longer guarantees visibility in [the "invisible business" in the AI search era](invisible-business-ai-search-qatar.html). This guide is the practical follow-up: what GEO is and how to start.
 
-If your business is not among those names, or is described incorrectly, you have lost the customer before they ever saw your website. **[Generative engine optimisation (GEO)](../expertise/grow/ai-search-seo.html)** is the practice of improving how AI systems understand, describe and recommend your business. For why a page-one Google ranking is no longer enough on its own, see [the "invisible business" in the AI search era](invisible-business-ai-search-qatar.html).
+## What is generative engine optimization (GEO)?
 
-## How GEO relates to SEO and AEO
+Generative engine optimization is the work of making sure AI assistants understand your business, describe it accurately and recommend it when someone asks a relevant question. You will also see it spelt "optimisation". Where SEO aims for a position in a list of links, GEO aims for a mention inside the answer itself, which is often the only thing the buyer reads.
 
-| Approach | Goal |
-|---|---|
-| [SEO](../expertise/grow/ai-search-seo.html) | Rank well in search engine results |
-| [AEO (answer engine optimisation)](../expertise/grow/ai-search-seo.html) | Be quoted directly as the answer to a question, for example in featured snippets or voice search |
-| GEO | Be mentioned, described accurately and recommended in AI-generated answers |
+## GEO vs SEO: what is actually different?
 
-The three overlap, which is why a single [search strategy](../expertise/grow/ai-search-seo.html) should cover all of them. Strong SEO foundations help with GEO, but GEO adds new priorities around clarity, consistency and reputation across the web.
+| | SEO | AEO | GEO |
+|---|---|---|---|
+| Where you appear | A list of search results | A featured snippet or voice answer | Inside an AI-written answer |
+| What wins | Relevance, links, page quality | One clear, quotable answer | Clarity, consistency and reputation across the web |
+| What you measure | Rankings and clicks | Snippets won | Mentions, accuracy and enquiries that say "AI suggested you" |
 
-## What AI assistants pay attention to
+They are not rivals. Good SEO gives AI systems clean, crawlable pages to read, so it remains the foundation. GEO adds a second question on top: when an AI pulls together everything written about you, does the picture make sense?
 
-AI systems build their picture of your business from many sources:
+## Which AI tools should you check?
 
-- **Your own website**, especially clear service pages, FAQs and an about page
-- **Business listings**, such as Google Business Profile and Qatar and GCC business directories
-- **Reviews and mentions** on other sites, news articles and social platforms
-- **Consistency** of your name, address, services and descriptions across all of these
+Start with the five your customers are most likely to use: **ChatGPT**, **Google Gemini**, **Google AI Overviews** (the AI summary at the top of many Google results), **Perplexity** and **Microsoft Copilot**. They draw on different sources, so a business can look strong in one and be missing from another. Checking all five takes about half an hour.
 
-When these sources agree and describe you clearly, assistants are more likely to mention you accurately.
+## What do AI assistants pay attention to?
+
+Each assistant builds its view of your business from several places:
+
+- **Your website**: service pages, FAQs and the about page carry most of the weight
+- **Listings**: Google Business Profile and the main business directories in your market
+- **Other people's words**: reviews, news coverage, partner sites and industry lists
+- **Agreement between all of these**: the same name, services and location wherever you appear
+
+When these sources tell one consistent story, assistants describe you with more confidence. When they contradict each other, the AI either hedges or picks a competitor whose story is easier to read.
 
 ## Five practical steps to start
 
-### 1. Check how AI describes you today
+### 1. Ask the AI about yourself
 
-Ask several assistants about your business and your category in your city, for example "best IT consultant in Doha" or "top clinics in Lusail". Ask in English and in Arabic. Note whether you appear, what they say and which competitors they mention.
+Type the questions your buyers would ask, in English and in Arabic if your market uses both: your category plus your city, and your business name on its own. Write down whether you appear, what is said and which competitors are named. This becomes your baseline.
 
-### 2. Make your website easy to understand
+### 2. Give every service its own clear page
 
-Each service should have its own page that states plainly what it is, who it is for, where you offer it (Doha, Qatar, the wider GCC) and what it costs or how pricing works. Add a short FAQ to each page.
+One page per service, stating plainly what it is, who it is for, where you deliver it and how pricing works. Add a short FAQ to each. Vague "we do everything" pages are hard for an AI to quote.
 
-### 3. Add structured data
+### 3. Label your key facts with structured data
 
-Structured data (schema markup) labels key facts such as your business type, location, opening hours and services in a format machines read easily.
+Schema markup tells machines your business type, location, services and opening hours without guesswork. The [AI Search & SEO](../expertise/grow/ai-search-seo.html) service covers this in detail.
 
-### 4. Make your details consistent everywhere
+### 4. Use one version of your details everywhere
 
-Update your Google Business Profile, directories and social profiles so names, addresses, phone numbers and descriptions match.
+Decide on a single business name, address, phone number and one-line description, then use them word for word on every listing and profile you own. Small differences add up to doubt.
 
-### 5. Earn mentions and reviews
+### 5. Earn mentions, not just links
 
-Encourage happy customers to leave reviews, and look for genuine opportunities to be mentioned in Qatar and GCC media, partner websites and industry lists.
+Reviews from real customers, a quote in a local news story, a listing on a partner's site: these are what assistants treat as independent proof. On a [private aviation brand](../case-studies/private-aviation-premium-brand-lead-generation.html) I advised, clear service pages and one consistent premium story across every channel were the groundwork for better-quality enquiries.
 
-> GEO is not a trick. It rewards businesses that are clear about what they do and that other people talk about positively.
+> GEO is not a trick. It rewards businesses that explain themselves clearly and that other people talk about.
 
-## How to measure progress
+## How do you measure GEO progress?
 
-There is no single GEO ranking. Track it in simple ways: repeat your AI checks monthly, note mentions and accuracy, and watch for enquiries where customers say they "asked ChatGPT" or similar.
+There is no single GEO ranking. Repeat your AI check every month with the same questions and note whether you appear and whether the description is right. Watch your analytics for visits coming from chatgpt.com or perplexity.ai, and ask new enquiries how they found you. "I asked ChatGPT" is becoming a common answer.
+
+## Is GEO replacing SEO?
+
+No. GEO builds on SEO rather than replacing it. AI assistants still rely on well-structured, crawlable websites, and Google's AI Overviews often draw on pages that already rank well. Drop SEO and GEO gets harder, not easier.
+
+## How long does GEO take to show results?
+
+Fixing your website and listings can change how some assistants describe you within weeks, because several of them search the live web when they answer. Building the reviews and outside mentions that make AI confident enough to recommend you usually takes a few months of steady work.
+
+## Can I do GEO myself or do I need help?
+
+Steps 1, 4 and 5 are things most owners can start this week. Structured data, page restructuring and tracking AI visits are more technical, and that is where an outside review saves time. If digital is spread across several vendors with no one owning the whole picture, a [Fractional CDO](../fractional-cdo.html) can keep GEO, SEO and the wider roadmap moving in one direction.
 
 ## Where to begin
 
-For most businesses in Qatar and the GCC, the quickest wins come from fixing website clarity, structured data and listing consistency. A [web audit](../expertise/analyze/ui-ux-audits.html) shows where to start. These help traditional search too, so the effort pays off twice.
+For most businesses in Qatar, the GCC and beyond, the quickest wins are website clarity, structured data and consistent listings. They help traditional search as well, so the effort pays off twice. If you would like a second pair of eyes on how AI sees your business, [book a call](../book-a-call.html) and we can run the check together.
