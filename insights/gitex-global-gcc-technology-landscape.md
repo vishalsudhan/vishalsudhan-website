@@ -13,7 +13,7 @@ cover: assets/insights/gitex-global-gcc-technology-landscape-art.jpg
 cover_alt: 3D illustration of desert sand dunes turning into glowing teal data towers, representing the GCC's technology transformation
 ---
 
-Tomorrow, GITEX Global 2026 opens in Dubai, the 46th edition of the show. Our WebCastle team from Dubai will be walking the floor at Expo City this week. I'll be following from Doha. If past years are any guide, the question business owners across the GCC will be asking by Wednesday is simple: *"Did you see this? Should we be doing it too?"*
+Tomorrow, GITEX Global 2026 opens in Dubai, the 46th edition of the show. I'll be following it from Doha. If past years are any guide, the question business owners across the GCC will be asking by Wednesday is simple: *"Did you see this? Should we be doing it too?"*
 
 That question says a lot about what GITEX has become.
 
