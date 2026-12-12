@@ -36,6 +36,7 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 
 ## Insights
 
+- [GEO explained: how to get your business into AI answers](https://vishalsudhan.com/insights/geo-explained): Most people now read the AI answer, not the 10 links. Generative engine optimization (GEO) decides whether your business is in that answer. What GEO is, how it differs from SEO, and five steps to start in Qatar, the GCC or anywhere.
 - [How GITEX Global Has Changed the GCC Technology Landscape, and What It Means for Your Business](https://vishalsudhan.com/insights/gitex-global-gcc-technology-landscape): GITEX Global 2026 opens in Dubai. How four decades of GITEX reshaped technology in Qatar and the GCC, and what business leaders should do next.
 - [The “Invisible Business” in the AI Search Era: Why Qatari Companies Must Move From SEO to AEO and GEO](https://vishalsudhan.com/insights/invisible-business-ai-search-qatar): Ranking on Google is no longer enough. Learn how Qatari businesses can use SEO, AEO, and GEO to get recommended by ChatGPT, Gemini, and Perplexity.
 - [What an AI calling agent can and cannot do for a business in Qatar and the GCC](https://vishalsudhan.com/insights/ai-calling-agents-gcc): A practical guide to voice and WhatsApp AI agents for businesses in Qatar and the GCC: where they deliver real value, where they fall short, and how to roll one out without upsetting customers.

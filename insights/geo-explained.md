@@ -5,7 +5,7 @@ summary: Most people now read the AI answer, not the 10 links. Generative engine
 topic: SEO & AI Search
 industries: Hospitality, Healthcare, All industries
 services: ai-search-seo, ui-ux-audits
-date: 2026-12-14
+date: 2026-12-13
 featured: true
 faq: true
 image: assets/insights/geo-explained.jpg
