@@ -1,5 +1,5 @@
 ---
-title: "\"We need to automate our business\": what a client taught me about where to start"
+title: “We need to automate our business”: what a client taught me about where to start
 seo_title: "Business Automation: Where to Start (A Client Story)"
 summary: A client wanted to automate their whole business but didn't know where to start. Here's what we suggested first, and why it works for almost any company.
 topic: AI & Automation
