@@ -16,23 +16,31 @@ Ask a business owner what they want to automate and the answer is usually the mo
 
 That second list is where automation pays for itself fastest. Customer-facing channels matter too, and I have written separately about [WhatsApp automation](whatsapp-automation-start.html) and [AI calling agents](ai-calling-agents-gcc.html). This article is about the quieter work behind the scenes.
 
-Most of the automation discussions I've had are with companies that want to automate all the internal activities of the business. But mostly, clients are not particularly sure what to automate. They just tell me they need to automate their business. They don't know what to automate, how to automate it, where they should start, or how it should be divided into phases.
-
 ## What is back-office automation?
 
 Back-office automation means letting software move information and trigger tasks between your internal systems, so people stop copying data, chasing approvals and rebuilding the same reports. It covers finance, operations, HR and administration: the work customers never see but always feel when it goes wrong.
 
-## Where should you start? Internal task automation
+## Where should you start? A recent client story
 
-One of the things we suggest is to start by automating the internal communication between teams. Whichever industry the client is from, how fast the process moves internally has a great impact on how efficient the operations are, and ultimately on the overall productivity of the company.
+Recently, a client came to us with a business automation enquiry. They wanted to automate all the internal activities of the company. And this is very common. Most clients are not really sure what to automate. They just tell me, "We need to automate our business." But what to automate, how to automate, from where they should start, how it should be divided into phases, all these things they don't know.
 
-So we suggest starting with internal task automation. By internal tasks, I mean the task dependencies between different operations teams. The task owner assigns tasks to different team members and gives a deadline. Why do we call it automation? Because when a task is finished, based on the rules or the plan we already created, the follow-up task is automatically prompted to the user. They just need to click and add it.
+So what we suggested to them was to first start by automating the internal communication between the teams. Whichever industry the client is from, how fast the process moves internally has a big impact on how efficient the internal operations are. And that ultimately has a great impact on the overall productivity of the company.
 
-Emails can be integrated too. The AI reads the emails, and if there is a request in an email, the AI assigns a task to the right department.
+### Step one: internal task automation
 
-So the AI takes the role of an admin. It checks what tasks are pending and what needs to be done. If a task is finished, what is the follow-up task, and who should it be assigned to? Reminders, notifications, automated task creation, checklists for a particular set of tasks: all of this can be done.
+Internal task means the task dependency between different operations teams. The task owner assigns tasks to different team members and gives the deadline. Now, why do we call it automation? Because when a task is finished, based on the rules or the plan we already created, the follow-up task will be automatically prompted to the user. They just need to click and add it.
 
-That's why I usually advise bigger organisations to start with internal task automation. It improves communication and operational flow, brings transparency, and brings accountability to the team. On a [facility management app in Qatar](../case-studies/qatar-facility-management-app-cafm.html), automating how tickets were assigned, tracked and closed was central to the whole system.
+Then emails, everything can be integrated. The AI will read the emails, and if there is a request in an email, the AI will read it and the corresponding department will be assigned a task. Nobody has to forward it or remember it.
+
+### The AI as the admin
+
+So the AI takes the role of an admin. It checks what the pending tasks are and what needs to be done. If a task is finished, what is the follow-up task? The follow-up task needs to be assigned to who? Reminders, notifications, automated task creation, checklist creation for a particular set of tasks, all these things can be done.
+
+### Why we start here
+
+This is why I usually advise bigger organisations to start with internal task automation. It improves the communication and the operational flow, it brings transparency, and it brings accountability to the team. Once this is working, the other automations become much easier, because the teams are already used to working this way.
+
+We saw something similar on a [facility management app in Qatar](../case-studies/qatar-facility-management-app-cafm.html), where automating how tickets were assigned, tracked and closed was central to the whole system.
 
 ## Four workflows to automate next
 
