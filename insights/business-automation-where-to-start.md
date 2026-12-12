@@ -1,7 +1,7 @@
 ---
 title: “We need to automate our business”: what a client taught me about where to start
 seo_title: "Business Automation: Where to Start (A Client Story)"
-summary: A client wanted to automate their whole business but didn't know where to start. Here's what we suggested first, and why it works for almost any company.
+summary: A client wanted to automate their whole business but didn't know where to start. Here's the approach I suggest: a system study first, then automating how work moves between teams.
 topic: AI & Automation
 industries: All industries
 services: workflow-automation, ai-agents, requirement-analysis
@@ -17,9 +17,19 @@ The way they put it was simple: "We need to automate our business."
 
 I hear this a lot. Most clients are not really sure what to automate. They know things are slow. They know their team is busy. But what to automate, how to automate, from where they should start, how it should be divided into phases, all these things they don't know. And that's normal. Nobody expects a business owner to have the automation plan ready.
 
-## Where we suggested they start
+## Step 1: start with a system study
 
-So what we suggested was to first start by automating the internal communication between the teams.
+Before automating anything, start with the basics. First, a system study.
+
+Talk with the different departments and find out what issues each of them is facing. Create a report on that. Look at the dependency factors and how they are affecting their daily work. And check one important thing: is the process people dependent or process driven?
+
+If it is people dependent, then when one person takes leave, it affects the overall process. Work waits until that person is back, because the knowledge is in their head and not in the system.
+
+So this detailed system study is what enables a better automation. You understand the real problems first, and then you automate the right things. This is exactly what my [requirement analysis and system study](../expertise/analyze/requirement-analysis.html) work covers.
+
+## Step 2: automate the internal communication between teams
+
+After the system study, what we suggested was to start by automating the internal communication between the teams.
 
 Why there? Whichever industry the client is from, how fast the process moves internally has a big impact on how efficient the internal operations are. And that ultimately has a great impact on the overall productivity of the company.
 
