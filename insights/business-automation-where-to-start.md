@@ -33,7 +33,7 @@ After the system study, what we suggested was to start by automating the interna
 
 Why there? Whichever industry the client is from, how fast the process moves internally has a big impact on how efficient the internal operations are. And that ultimately has a great impact on the overall productivity of the company.
 
-Think about a normal day in most companies. One team finishes its part of the work. The next team needs to know, so someone sends an email, a WhatsApp message, or walks over to their desk. If that person forgets, or is busy, or is on leave, the work just sits there. Now multiply that by every task, every day.
+Think about a normal day in most companies. One team finishes its part of the work. The next team needs to know, so someone sends an email, a [WhatsApp message](whatsapp-automation-start.html), or walks over to their desk. If that person forgets, or is busy, or is on leave, the work just sits there. Now multiply that by every task, every day.
 
 ## What internal task automation means
 
@@ -51,7 +51,7 @@ With automation, the AI will read the emails, and if there is a request in an em
 
 ## The AI as the admin
 
-So the AI takes the role of an admin. It checks what the pending tasks are and what needs to be done. If a task is finished, what is the follow-up task? The follow-up task needs to be assigned to who?
+So the AI takes the role of an admin, like an [AI agent](../expertise/automate/ai-agents.html) working inside your company. It checks what the pending tasks are and what needs to be done. If a task is finished, what is the follow-up task? The follow-up task needs to be assigned to who?
 
 Reminders, notifications, automated task creation, checklist creation for a particular set of tasks, all these things can be done. The people still do the work and make the decisions. The AI just makes sure nothing is forgotten and everything moves to the next person on time.
 
@@ -69,5 +69,7 @@ We saw something similar on a [facility management app in Qatar](../case-studies
 ## If you're in the same situation
 
 If you're also thinking "we need to automate our business", don't start with the biggest or most expensive idea. Start with how work moves between your teams. Once that is running smoothly, it becomes much clearer what to automate next.
+
+For bigger organisations, automation is usually one part of a wider digital plan. That's where a [Fractional CDO](../fractional-cdo.html) helps: a senior person who leads the whole thing, from the system study to the roadmap to delivery, without you hiring a full-time Chief Digital Officer.
 
 If you'd like help working out where to begin, that's exactly how my [workflow automation](../expertise/automate/workflow-automation.html) work starts. Or [book a call](../book-a-call.html) and we can go through it together.
