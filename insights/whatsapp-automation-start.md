@@ -3,7 +3,7 @@ title: "WhatsApp automation in Qatar: where to start and what to avoid"
 summary: WhatsApp is the main customer channel for many businesses in Qatar and the GCC. Here is how to automate it sensibly, from quick replies to the WhatsApp Business API and AI agents.
 topic: Marketing
 industries: Retail & E-commerce, Real Estate, Healthcare
-services: workflow-automation, ai-agents, tech-stack-advisory
+services: workflow-automation, ai-agents, process-digitization
 date: 2026-11-30
 ---
 

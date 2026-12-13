@@ -3,7 +3,7 @@ title: How to write an ERP RFP in Qatar that vendors cannot misread
 summary: A clear request for proposal is the cheapest insurance against a failed ERP project in Qatar and the GCC. This guide walks through what to include, what to avoid and how to compare the answers.
 topic: Strategy
 industries: Retail & E-commerce, Trading & Distribution, All industries
-services: tech-stack-advisory, requirement-analysis
+services: process-digitization, requirement-analysis
 date: 2026-12-22
 ---
 
@@ -35,7 +35,7 @@ Scenarios like this are hard to misread and easy to demonstrate. Ask vendors to 
 
 ### Separate must-haves from nice-to-haves
 
-Label every requirement as **essential**, **important** or **optional**. Without this, vendors either overpromise or overquote. This is also the moment for [scope phasing](../expertise/analyze/mvp-strategy.html): decide what must be live on day one and what can follow in a second phase.
+Label every requirement as **essential**, **important** or **optional**. Without this, vendors either overpromise or overquote. This is also the moment for [scope phasing](../expertise/analyze/requirement-analysis.html): decide what must be live on day one and what can follow in a second phase.
 
 ## Ask for the information you will need to compare
 
@@ -64,4 +64,4 @@ Agree on a scoring model before proposals arrive, so the decision is objective. 
 
 ## Final thought
 
-An RFP takes time to write well, but that time is small compared to the cost of choosing the wrong system. If you are planning an ERP implementation in Qatar or the GCC, independent [tech stack advice](../expertise/analyze/tech-stack-advisory.html) and a short [requirement gap analysis](../expertise/analyze/requirement-analysis.html) usually pay for themselves in clearer quotes and fewer surprises. Good [project planning](../expertise/analyze/mvp-strategy.html) then keeps the chosen vendor on track.
+An RFP takes time to write well, but that time is small compared to the cost of choosing the wrong system. If you are planning an ERP implementation in Qatar or the GCC, independent [advice on choosing and rolling out the system](../expertise/automate/process-digitization.html) and a short [requirement gap analysis](../expertise/analyze/requirement-analysis.html) usually pay for themselves in clearer quotes and fewer surprises. Good [project planning](../expertise/analyze/requirement-analysis.html) then keeps the chosen vendor on track.

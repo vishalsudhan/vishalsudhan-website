@@ -4,7 +4,7 @@ seo_title: GITEX Global 2026: How It Changed the GCC Tech Landscape
 summary: GITEX Global 2026 opens in Dubai. How four decades of GITEX reshaped technology in Qatar and the GCC, and what business leaders should do next.
 topic: Strategy
 industries: All industries
-services: tech-stack-advisory, ai-agents, data-analytics-bi
+services: ai-consulting-strategy, ai-agents, data-analytics-bi
 date: 2026-12-06
 featured: true
 faq: true
@@ -75,9 +75,9 @@ The lesson I took from it is simple: the handshake at the stand is the easy part
 
 Start with what you already have, not with what you saw at a stand. The most common mistake after a big tech event is buying several disconnected tools at once. Three steps help avoid it:
 
-1. **Audit before you automate.** Get an independent view of your current systems through [tech stack advisory](../expertise/analyze/tech-stack-advisory.html), so new AI tools connect to your CRM, ERP and customer channels instead of creating more silos.
+1. **Audit before you automate.** Get an independent view of your current systems through [AI consulting and strategy](../expertise/analyze/ai-consulting-strategy.html), so new AI tools connect to your CRM, ERP and customer channels instead of creating more silos.
 2. **Fix your data first.** AI is only as reliable as the data behind it. Clean, connected reporting through [data analytics and BI](../expertise/automate/data-analytics-bi.html) usually comes before any serious AI rollout.
-3. **Give the roadmap an owner.** Someone senior has to own digital decisions, from vendor selection to team adoption. That can be an internal leader or a [Fractional CDO](../fractional-cdo.html) for a few days a month.
+3. **Give the roadmap an owner.** Someone senior has to own digital decisions, from vendor selection to team adoption. That can be an internal leader or a [Fractional AI Consultant](../fractional-ai-consultant.html) working with you for a set period.
 
 ## Is GITEX Only Relevant to Large Enterprises?
 

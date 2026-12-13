@@ -4,7 +4,7 @@ seo_title: 5 Numbers Every SME Owner in Qatar Should Check Daily
 summary: You do not need a complex BI project to run a business in Qatar or the GCC on data. Start with five numbers, one simple dashboard and a daily habit.
 topic: Data & BI
 industries: Retail & E-commerce, Real Estate, Hospitality
-services: data-analytics-bi, tech-stack-advisory
+services: data-analytics-bi, process-digitization
 date: 2027-01-05
 ---
 
@@ -58,4 +58,4 @@ Once the daily habit is in place, you will naturally ask deeper questions: which
 
 ## The takeaway
 
-Five numbers, seen every morning, change how a business is run. They turn instinct into informed decisions and make problems visible while there is still time to act. If you want help choosing yours, a [Fractional CDO](../fractional-cdo.html) or a short [digital transformation](../expertise.html) roadmap is a good place to start.
+Five numbers, seen every morning, change how a business is run. They turn instinct into informed decisions and make problems visible while there is still time to act. If you want help choosing yours, a [Fractional AI Consultant](../fractional-ai-consultant.html) or a short [digital transformation](../expertise.html) roadmap is a good place to start.

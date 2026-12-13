@@ -174,7 +174,7 @@ FAQ = [
   ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
   ("Can your AI agents speak Arabic?", "Yes. Voice and WhatsApp agents can work in Arabic and English, and switch based on the customer."),
   ("How do engagements usually start?", "With a short call, then a fixed-scope audit or system study. That gives you a clear plan before any larger investment."),
-  ("What is a Fractional CDO?", "A part-time Chief Digital Officer: senior digital leadership for your business without the cost of a full-time executive."),
+  ("What is a Fractional AI Consultant?", "A senior AI and digital lead who works inside your business for 90 days to plan, build and roll out AI and automation, without the cost of a full-time executive."),
 ]
 
 INSIGHTS = [
@@ -288,15 +288,16 @@ INDUSTRY_PAGES = [
            ("Can orders from WhatsApp go straight into our ERP?", "Yes, with the WhatsApp Business API and an integration, orders can be captured and created in your system without re-typing.")]},
 ]
 
-# ---------- Fractional CDO ----------
+# ---------- Fractional AI Consultant (90-day programme) ----------
 CDO_FAQ = [
-    ("What is a Fractional CDO?", "A Fractional CDO, sometimes called a Virtual CDO, is a part-time Chief Digital Officer. You get senior leadership for your digital roadmap, technology vendors, data and AI adoption, without hiring a full-time executive."),
-    ("How is a Fractional CDO different from an IT consultant?", "An IT consultant usually delivers one project. A Fractional CDO owns your digital direction over time: setting priorities, managing vendors, reporting to leadership and making sure projects deliver business results."),
-    ("How much does a Fractional CDO cost?", "It depends on the engagement level and the time involved each month. Pricing is shared after a short call, and is a fraction of the cost of a full-time C-level hire."),
-    ("Do you work on-site or remotely?", "Both. Most work runs remotely, with on-site workshops and leadership meetings in Doha when they add value."),
-    ("Which businesses need a Fractional CDO?", "Growing businesses running several digital projects without one owner, planning an ERP, CRM, app or AI investment, or wanting clearer reporting on digital spend."),
-    ("Can a Fractional CDO help us hire our own digital team?", "Yes. Defining roles, interviewing candidates and handing over to a permanent hire is a common part of the engagement."),
-    ("Do you support Arabic-speaking customers?", "Engagements run in English. Customer-facing systems such as AI agents, WhatsApp flows and websites can be delivered in both Arabic and English."),
+    ("What is a Fractional AI Consultant?", "A Fractional AI Consultant is a senior AI and digital lead who works inside your business part-time, for a fixed period, to plan, build and roll out AI and automation. You get the experience of a C-suite technology leader without hiring one full-time."),
+    ("What happens in the 90 days?", "The first 30 days are spent understanding how your business works and agreeing a ranked AI plan. Days 31 to 60 are spent building two or three automations that save the most time or bring in the most revenue. The last 30 days are spent training your team, measuring results and handing over."),
+    ("How is this different from AI Consulting & Strategy?", "AI Consulting & Strategy gives you a clear plan. The Fractional AI Consultant programme goes further: I stay with you for 90 days, lead the build with WebCastle's engineering team and make sure the automations are working and used by your team before I step back."),
+    ("How much does it cost?", "The programme is priced as a fixed fee agreed before we start, based on the size of your business and how many processes are in scope. It costs a fraction of a full-time senior hire. Pricing is shared after a short call."),
+    ("What do you need from our side?", "A senior sponsor who can make decisions, access to the people who run the processes we are improving, and access to the systems involved. In most businesses this means a few hours a week from the sponsor and short workshops with each team."),
+    ("What happens after the 90 days?", "Your team runs the new automations on its own. Many clients then keep me on a light monthly arrangement to add new automations, review results and guide the next steps. This is optional."),
+    ("Is this the same as a Fractional CDO?", "It is the same idea with a sharper focus. A Fractional CDO, or part-time Chief Digital Officer, owns digital direction in general. The Fractional AI Consultant programme focuses that senior leadership on AI and automation, with a fixed 90-day plan and measurable results."),
+    ("Do you work on-site or remotely?", "Both. I am based in Doha, so workshops and leadership meetings in Qatar can be held at your office. Clients across the GCC and worldwide are supported remotely, with on-site visits where they add value."),
 ]
 
 # ---------- Expertise overview ----------
@@ -350,10 +351,10 @@ CASE_STUDIES = [
         "result": "One tap for residents. Full control for facility teams.",
         "timeline": "System study to launch · Native iOS and Android apps",
         "delivery": "WebCastle",
-        "services": ["requirement-analysis", "tech-stack-advisory", "mvp-strategy", "workflow-automation"],
+        "services": ["requirement-analysis", "process-digitization", "workflow-automation"],
         "summary": "A leading real estate brand, part of an established Qatari conglomerate, wanted residents to request services in seconds and its facility teams to manage every job in one place. I led the system study, requirements and integration planning for a facility management app connected to the group's CAFM system. WebCastle delivered it as native iOS and Android apps with a web admin panel.",
         "challenge": "The brand manages residential properties across Qatar, and its residents and guests rely on the facility team every day for maintenance, housekeeping and guest services. Requests, follow-ups and updates had no single home, so each job depended on people passing it along and chasing it up. Residents also needed a simple way to see the status of a request, book shared facilities, and keep up with events and offers in their community. The goal was clear: one easy channel for residents, and one connected workflow for the operations and facility management teams.",
-        "approach": "I started where every good digital project should: with the people doing the work. Through a full [system study and requirements gathering](svc:requirement-analysis) with the operations and facility management teams, we mapped each type of request from the moment a resident asks for help to the moment the job is closed. We then made the key [technology and integration decisions](svc:tech-stack-advisory), including how the app would talk to the CAFM (computer-aided facility management) system the teams already used. Finally, we agreed a phased roadmap that launched the highest-value features first, following a clear [MVP strategy](svc:mvp-strategy).",
+        "approach": "I started where every good digital project should: with the people doing the work. Through a full [system study and requirements gathering](svc:requirement-analysis) with the operations and facility management teams, we mapped each type of request from the moment a resident asks for help to the moment the job is closed. We then made the key [technology and integration decisions](svc:process-digitization), including how the app would talk to the CAFM (computer-aided facility management) system the teams already used. Finally, we agreed a phased roadmap that launched the highest-value features first, following a clear MVP (minimum viable product) plan.",
         "solution": "The finished product is an end-to-end facility management platform with three connected parts: native iOS and Android apps for residents, a web admin panel for the property team, and a live integration with the CAFM system. What residents and staff can do:",
         "solution_points": [
             "Raise maintenance, housekeeping and guest service requests, with a photo and a preferred date and time",
@@ -376,7 +377,7 @@ CASE_STUDIES = [
             ("Can the same approach work for other property types?", "Yes. The same model fits residential compounds, residential towers, serviced apartments, commercial buildings and mixed-use developments: anywhere people need services and a team needs to deliver them."),
             ("Who delivers projects like this?", "I lead the consulting: system study, requirements, integration planning and roadmap. Build and delivery are usually handled by WebCastle, where I am Director for Qatar and the GCC, or by your existing technology partner."),
         ],
-        "related": "Planning a similar project? See how a [Fractional CDO](fractional-cdo.html) can own your digital roadmap from system study to launch.",
+        "related": "Planning a similar project? See how the [Fractional AI Consultant](fractional-ai-consultant.html) programme takes a business from first study to working automation in 90 days.",
     },
     {
         "slug": "private-aviation-premium-brand-lead-generation",
@@ -403,7 +404,7 @@ CASE_STUDIES = [
             "The full fleet, from light jets to heavy long-range aircraft, presented in a way that builds trust before the first call",
             "An ongoing advisory relationship with the managing director on new lead sources and the customer experience",
         ],
-        "related": "Want your website to bring in better enquiries? See my [AI search and SEO](svc:ai-search-seo) work, or how a [Fractional CDO](fractional-cdo.html) keeps improving results after launch.",
+        "related": "Want your website to bring in better enquiries? See my [AI search and SEO](svc:ai-search-seo) work, or how the [Fractional AI Consultant](fractional-ai-consultant.html) programme puts AI to work across your business.",
     },
 ]
 

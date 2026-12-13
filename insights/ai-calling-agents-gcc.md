@@ -4,7 +4,7 @@ seo_title: AI Calling Agents in Qatar & GCC: What They Can and Can't Do
 summary: A practical guide to voice and WhatsApp AI agents for businesses in Qatar and the GCC: where they deliver real value, where they fall short, and how to roll one out without upsetting customers.
 topic: AI & Automation
 industries: Healthcare, Exchange & Remittance, Hospitality
-services: ai-agents, workflow-automation, tech-stack-advisory
+services: ai-agents, workflow-automation, ai-consulting-strategy
 date: 2026-11-30
 featured: true
 ---

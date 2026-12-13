@@ -957,3 +957,13 @@ a.exp-btn{text-decoration:none}
 .q-res .q-btn{background:#fff;color:var(--ink);border:1px solid #fff;justify-self:start;font-weight:600}
 .q-res .q-btn:hover{background:#e9e9e9}
 .dark .q-res .q-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Five services in a stage: 3 on the first row, 2 wider ones below */
+@media(min-width:901px){.cards4.c5{grid-template-columns:repeat(6,minmax(0,1fr))}.cards4.c5>*{grid-column:span 2}.cards4.c5>*:nth-child(n+4){grid-column:span 3}}
+/* Homepage: 90-day programme mini timeline */
+.fai-mini{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:fai}
+.fai-mini li{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fai-mini b{font-family:var(--disp);font-size:16px;font-weight:600;color:var(--ink)}
+.fai-mini span{color:var(--mid);font-size:15px;line-height:1.5}
+@media(max-width:900px){.fai-mini li{grid-template-columns:1fr;gap:4px;padding:16px 18px}}
+.fai-ph h3{margin:6px 0 14px}

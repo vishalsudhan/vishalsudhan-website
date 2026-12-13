@@ -68,7 +68,7 @@
           g: ['Start with a UI/UX Audit and AI Search & SEO', 'Your digital presence is not converting. Fix the website experience and your visibility on Google and AI assistants first.']
         };
         [title, text] = map[top];
-        if (n >= 6) text += ' With this many areas affected, a Fractional CDO roadmap may give the best return.';
+        if (n >= 6) text += ' With this many areas affected, the 90-day Fractional AI Consultant programme may give the best return.';
       }
       $('[data-title]', res).textContent = title;
       $('[data-text]', res).textContent = text;

@@ -15,7 +15,7 @@ ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h1
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
 # Previous service slugs (Dec 2026 rename) -> current slugs
-RENAMED = {"gap-analysis": "requirement-analysis", "mvp-phasing-strategy": "mvp-strategy", "tech-advisory": "tech-stack-advisory", "ux-audits": "ui-ux-audits",
+RENAMED = {"gap-analysis": "requirement-analysis", "mvp-phasing-strategy": "requirement-analysis", "mvp-strategy": "requirement-analysis", "tech-advisory": "ai-consulting-strategy", "tech-stack-advisory": "ai-consulting-strategy", "ai-implementation-integration": "workflow-automation", "ux-audits": "ui-ux-audits",
            "business-process-automation": "workflow-automation", "bi-dashboards": "data-analytics-bi", "ai-search-visibility": "ai-search-seo"}
 
 def sp(slug):
@@ -40,7 +40,7 @@ def mobile_menu(r):
         acc += f'<details><summary>{E(pl["title"])}</summary><div class="mm-in">{inner}</div></details>'
     return acc
 
-NAV = [("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Insights", "insights.html"), ("About", "about.html")]
+NAV = [("Fractional AI Consultant", "fractional-ai-consultant.html"), ("Case Studies", "case-studies.html"), ("Insights", "insights.html"), ("About", "about.html")]
 
 def header(r, active):
     nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if active==h else ""}>{t}</a>' for t, h in NAV)
@@ -112,7 +112,7 @@ def footer(r):
 <p><a href="https://wa.me/{SITE["phone_wa"]}">WhatsApp {E(SITE["phone"])}</a><br><a href="mailto:{SITE["email"]}">{E(SITE["email"])}</a></p>
 <a class="li-link" href="{SITE["linkedin"]}" rel="me noopener" target="_blank">{LI_ICON}Connect on LinkedIn</a></div>
 {cols}
-<div><p class="fh">Company</p><ul><li><a href="{r}expertise.html">All Expertise</a></li><li><a href="{r}fractional-cdo.html">Fractional CDO</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
+<div><p class="fh">Company</p><ul><li><a href="{r}expertise.html">All Expertise</a></li><li><a href="{r}fractional-ai-consultant.html">Fractional AI Consultant</a></li><li><a href="{r}case-studies.html">Case Studies</a></li><li><a href="{r}testimonials.html">Testimonials</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}ai-readiness-check.html">AI Readiness Check</a></li><li><a href="{r}book-a-call.html">Book a Call</a></li></ul></div>
 </div>
 <div class="wrap ft-base"><span>© 2026 {E(SITE["name"])}</span><span class="ft-legal"><a href="{r}sitemap.html">Sitemap</a><a href="{r}privacy.html">Privacy</a><a href="{r}terms.html">Terms</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></span></div>
 </footer>'''
@@ -309,10 +309,10 @@ def home(r):
 </section>
 
 <section class="band"><div class="wrap split">
-<div><h2>Fractional CDO: Your <span class="nw">C-Suite</span> Digital Strategist.</h2>
-<p>A part-time Chief Digital Officer who sets your digital roadmap, manages vendors and keeps projects delivering, for a monthly fee instead of a C-level salary.</p>
-<div class="btns"><a class="btn btn-k" href="{r}fractional-cdo.html">Explore Fractional CDO</a><a class="btn btn-line" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a></div></div>
-<ul class="ticks big-t"><li>Digital strategy and annual roadmap</li><li>Vendor selection and management</li><li>Project oversight and reporting to leadership</li><li>AI adoption and data governance</li><li>Team coaching and hiring support</li></ul>
+<div><h2>Fractional AI Consultant: Your <span class="nw">90-Day</span> AI Partner.</h2>
+<p>Senior AI leadership inside your business for 90 days. We find where AI pays back, build the automations and train your team to run them.</p>
+<div class="btns"><a class="btn btn-k" href="{r}fractional-ai-consultant.html">Explore the 90-day programme</a><a class="btn btn-line" href="{r}book-a-call.html?topic=fractional-ai-consultant">Book a free intro call</a></div></div>
+<ol class="fai-mini"><li><b>Days 1–30</b><span>Audit &amp; roadmap: AI opportunities ranked and a plan agreed</span></li><li><b>Days 31–60</b><span>Build &amp; automate: two or three automations live in your systems</span></li><li><b>Days 61–90</b><span>Train &amp; embed: team trained, results measured, handover</span></li></ol>
 </div></section>
 
 <section class="band dark wcs"><div class="wrap">
@@ -415,7 +415,7 @@ def pillar_page(pl):
 <div class="panel"><h3>When to start here</h3><ul class="ticks">{"".join(f"<li>{E(x)}</li>" for x in pp["when"])}</ul><a class="btn btn-k" href="{r}book-a-call.html#calendar">Book a free 30-minute call</a></div>
 </div></section>
 <section class="band light"><div class="wrap"><div class="sec-head"><h2>{E(pl["title"])} services</h2><p>{E(pl["sub"])}. Choose a service to see what is included, how it works and what it delivers.</p></div>
-<div class="cards4{" c3" if len(pl["items"]) == 3 else ""} pl-svc">{cards}</div></div></section>
+<div class="cards4{" c3" if len(pl["items"]) == 3 else " c5" if len(pl["items"]) == 5 else ""} pl-svc">{cards}</div></div></section>
 <section class="band dark"><div class="wrap split">
 <div><h2>What you get from this stage</h2><ul class="ticks dark-t big-t">{"".join(f"<li>{E(x)}</li>" for x in pp["outcomes"])}</ul></div>
 <div><h3>Where it leads next</h3><p>{E(pp["next"][1])}</p><a class="link" href="{grp_url(r, nxt)}">Explore {E(nxt["title"])} {ARROW}</a></div>
@@ -448,43 +448,50 @@ def hub(r):
 <section class="band dark"><div class="wrap"><div class="sec-head"><h2>Why work with me</h2></div><div class="cards4">{"".join(f'<div class="card plain"><h3>{E(a)}</h3><p>{E(c)}</p></div>' for a, c in why)}</div></div></section>
 <section class="band"><div class="wrap"><div class="split svc-faq nob"><div><h2>Digital transformation: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(EXPERTISE_FAQ + dt["faq"])}</div></div>{where_i_work(r)}</div></section>{cta(r, light=False)}'''
 
-CDO_TIERS = [("Advisory", "For owners who want a senior sounding board.", ["Monthly strategy session", "Roadmap review and priorities", "Vendor and proposal reviews", "WhatsApp access for quick decisions"]),
-             ("Part-time CDO", "For businesses running several digital projects.", ["Regular days each month on your business", "Owns the digital roadmap and budget plan", "Manages vendors and project delivery", "Monthly report to leadership"]),
-             ("Transformation lead", "For a major change such as ERP, CRM or AI rollout.", ["Leads the programme end to end", "Runs governance and steering meetings", "Change management and training", "Hands over to your team at the end"])]
-
-def cdo_tiers(r):
-    return "".join(f'<div class="tier"><h3>{E(n)}</h3><p>{E(d)}</p><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul><p class="price">Pricing on request</p><a class="btn btn-k" href="{r}book-a-call.html?topic=fractional-cdo">Discuss this option</a></div>' for n, d, L in CDO_TIERS)
+FAI_PHASES = [
+    ("Days 1–30", "Audit & roadmap", ["Interviews with leadership and the teams doing the work", "Workflows, systems and data reviewed", "AI opportunities ranked by value, cost and speed", "A 90-day plan with targets, signed off by you"]),
+    ("Days 31–60", "Build & automate", ["Two or three high-value automations built", "Connected to your ERP, CRM, email and WhatsApp", "Tested on real work with the people who use them", "Delivered with WebCastle's engineering team"]),
+    ("Days 61–90", "Train & embed", ["Your team trained, with simple guides", "Internal AI champions named in each team", "Results measured against the day-one targets", "Handover and a plan for what comes next"]),
+]
 
 def cdo(r):
-    comp = [("Commitment", "Part-time, flexible", "Full-time employment", "Per project"),
-            ("Cost model", "Monthly fee", "Executive salary and benefits", "Project fees, often with upsell"),
+    comp = [("Commitment", "90 days, fixed scope", "Permanent full-time role", "Per project"),
+            ("Cost model", "One agreed fee", "Executive salary and benefits", "Project fees, often with upsell"),
             ("Independence", "Works for you, vendor-neutral", "Works for you", "Sells its own services"),
-            ("Speed to start", "Weeks", "Months of hiring", "Weeks"),
-            ("Owns the roadmap", "Yes", "Yes", "Rarely")]
+            ("Speed to start", "Two weeks", "Months of hiring", "Weeks"),
+            ("Plans, builds and trains", "Yes, end to end", "Plans, then needs a team", "Builds, rarely plans or trains")]
     rows = "".join(f'<tr><td>{E(a)}</td><td class="hl">{E(b_)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>' for a, b_, c, d in comp)
-    phases = [("Month 1", ["Discovery of systems, projects and spend", "Quick wins identified", "Draft digital roadmap"]),
-              ("Months 2 and 3", ["Roadmap and budget agreed with leadership", "Vendor reviews and selection", "First projects started and tracked"]),
-              ("Ongoing", ["Monthly leadership report", "Vendor and project management", "AI adoption and data governance", "Team coaching and hiring support"])]
-    ph = "".join(f'<div class="card plain"><p class="st-k">{E(p)}</p><ul class="ticks dark-t">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul></div>' for p, L in phases)
-    t = cdo_tiers(r)
-    inds = "".join(f'<a href="{r}industries/{d["slug"]}.html">{E(d["name"])}</a>' for d in INDUSTRY_PAGES)
+    ph = "".join(f'<div class="card plain fai-ph"><p class="st-k">{E(d)}</p><h3>{E(t)}</h3><ul class="ticks">{"".join(f"<li>{E(x)}</li>" for x in L)}</ul></div>' for d, t, L in FAI_PHASES)
+    gets = [("A ranked AI plan", "Every opportunity in your business scored, with the first projects chosen and costed."),
+            ("Working automations", "Two or three automations live in your systems, not left as a pilot."),
+            ("A trained team", "Staff who use the new tools every day, with named AI champions."),
+            ("Clear results", "Hours saved, faster responses or extra revenue, measured against day-one targets."),
+            ("Simple AI rules", "Guidance on data, privacy and approved tools for your whole team."),
+            ("A next-step plan", "What to automate next, whether your team runs it or we continue together.")]
+    gc = "".join(f'<div class="card plain"><span class="node sm"></span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in gets)
     tm = TESTIMONIALS[0] if TESTIMONIALS else None
-    return f'''<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Fractional CDO",None)])}<p class="kicker">Fractional Chief Digital Officer (CDO)</p><h1>Fractional CDO</h1><p class="lead">Senior digital leadership for growing businesses, also known as a Virtual CDO, backed by WebCastle's delivery team, without the cost of a full-time executive. On-site in Doha, remote for clients across the GCC and worldwide.</p>
-<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic=fractional-cdo">Book a CDO intro call</a><a class="btn btn-o" href="https://wa.me/{SITE['phone_wa']}">WhatsApp me</a></div></div></section>
-<section class="band"><div class="wrap split">
-<div><h2>What is a Fractional CDO?</h2><p class="big">A Fractional CDO is a part-time Chief Digital Officer. You get an experienced leader who owns your digital roadmap, manages technology vendors, oversees projects and guides AI and data adoption, for a monthly fee instead of a full-time C-level salary.</p></div>
-<div class="panel"><h3>Signs you need a Fractional CDO</h3><ul class="ticks dark-t"><li>Several digital projects run without one owner</li><li>Vendors drive decisions instead of your business goals</li><li>You are planning an ERP, CRM, app or AI investment</li><li>Digital spend keeps growing without clear results</li><li>Leadership wants simple reporting on digital progress</li></ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{r}book-a-call.html?topic=fractional-cdo">Talk it through on a free call</a></div>
-</div></section>
-<section class="band dark"><div class="wrap"><div class="sec-head"><h2>Fractional CDO vs full-time CDO vs agency</h2><p>How the options compare for a growing business.</p></div>
-<div class="scroll"><table class="cmp-t"><thead><tr><th></th><th class="hl">Fractional CDO</th><th>Full-time CDO</th><th>Agency</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>What a Fractional CDO does, month by month</h2></div><div class="cards3">{ph}</div></div></section>
-<section class="band dark"><div class="wrap"><div class="sec-head"><h2>Three ways to engage</h2><p>Start at the level that fits today and change as you grow.</p></div><div class="tiers">{t}</div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>How it starts</h2></div><ol class="steps"><li><span>Free intro call about your goals</span></li><li><span>Two-week discovery of systems, projects and spend</span></li><li><span>Roadmap and engagement plan agreed</span></li><li><span>Monthly leadership, delivery and reporting</span></li></ol>
-<div class="sec-head mt"><h2>Who it is for</h2><p>Owner-led and growing businesses in Qatar, across the GCC and worldwide, typically with several digital projects, systems or vendors to manage. I work on-site in Doha and remotely everywhere else.</p></div>
-{where_i_work(r)}</div></section>
-{f'''<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>''' if tm else ""}
-<section class="band"><div class="wrap split svc-faq nob"><div><h2>Fractional CDO: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{SITE['phone_wa']}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(CDO_FAQ)}</div></div></section>
-{cta(r, "Is a Fractional CDO right for your business?", light=False)}'''
+    quote = f'<section class="band dark"><div class="wrap"><div class="sec-head row"><div><h2>What clients say</h2></div><a class="link" href="{r}testimonials.html">All testimonials {ARROW}</a></div><div class="t-grid t-solo">{t_card(r, tm)}</div></div></section>' if tm else ""
+    wa = SITE['phone_wa']
+    return (f'<section class="phero dark"><div class="wrap">{crumbs(r,[("Home","index.html"),("Fractional AI Consultant",None)])}<p class="kicker">90-day programme &middot; Also known as a Fractional CDO</p><h1>Fractional AI Consultant</h1><p class="lead">Senior, C-suite-level AI leadership inside your business for 90 days: we find where AI pays back, build the automations and train your team to run them. Backed by WebCastle&#39;s engineering team, on-site in Doha and remote across the GCC and worldwide.</p>\n'
+f'<div class="btns"><a class="btn btn-w" href="{r}book-a-call.html?topic=fractional-ai-consultant">Book a free intro call</a><a class="btn btn-o" href="https://wa.me/{wa}">WhatsApp me</a></div></div></section>\n'
+f'<section class="band"><div class="wrap split">\n'
+f'<div><h2>What is a Fractional AI Consultant?</h2><p class="big">A Fractional AI Consultant is a senior AI and digital lead who works inside your business part-time, for a fixed 90 days, to plan, build and roll out AI and automation.</p><p>Most businesses do not need a full-time Chief AI or Digital Officer, and many AI projects stall because nobody senior owns them from plan to daily use. This programme fills that gap. I lead the work from the first workshop to the day your team runs the new automations on its own, and every step is measured against targets we agree at the start.</p></div>\n'
+f'<div class="panel"><h3>Signs this programme fits</h3><ul class="ticks dark-t"><li>You know AI matters but nobody owns it</li><li>Your team loses hours to manual, repetitive work</li><li>AI tools were tried but never reached daily use</li><li>Daily work runs on spreadsheets and WhatsApp groups</li><li>You want results in months, not a long transformation</li></ul><p class="strong">Sound familiar?</p><a class="btn btn-k" href="{r}book-a-call.html?topic=fractional-ai-consultant">Talk it through on a free call</a></div>\n'
+f'</div></section>\n'
+f'<section class="band dark"><div class="wrap"><div class="sec-head"><h2>How the 90 days work</h2><p>Three phases, each with a clear output, so you always know what is happening and what comes next.</p></div><div class="cards4 c3">{ph}</div></div></section>\n'
+f'<section class="band"><div class="wrap"><div class="sec-head"><h2>What you have at the end</h2><p>Practical results your team keeps using, not a slide deck.</p></div><div class="cards4 c3">{gc}</div></div></section>\n'
+f'<section class="band dark"><div class="wrap"><div class="sec-head"><h2>Fractional AI Consultant vs full-time hire vs agency</h2><p>How the options compare for a growing business.</p></div>\n'
+f'<div class="scroll"><table class="cmp-t"><thead><tr><th></th><th class="hl">Fractional AI Consultant</th><th>Full-time hire</th><th>Agency</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>\n'
+f'<section class="band"><div class="wrap split">\n'
+f'<div><h2>After the 90 days</h2><p class="big">Your team runs the new automations on its own. If you want to keep going, I can stay on a light monthly arrangement.</p><p>That usually means adding new automations, reviewing results with leadership and guiding bigger decisions such as an ERP, CRM or app investment. It is optional, with no lock-in.</p></div>\n'
+f'<div><h2>Who it is for</h2><p class="big">Owner-led and growing businesses in Qatar, across the GCC and worldwide.</p><p>Typically companies in services, trading, facilities, hospitality, education and similar sectors, with real day-to-day volume and teams that spend too much time on manual work. I work on-site in Doha and remotely everywhere else.</p></div>\n'
+f'</div>\n'
+f'<div class="wrap"><div class="sec-head mt"><h2>How it starts</h2></div><ol class="steps"><li><span>Free 30-minute call about your goals</span></li><li><span>Short proposal with scope, fee and targets</span></li><li><span>Day 1: kick-off workshop with your leadership</span></li><li><span>Day 90: results reviewed and handed over</span></li></ol>\n'
+f'{where_i_work(r)}</div></section>\n'
+f'{quote}\n'
+f'<section class="band"><div class="wrap split svc-faq nob"><div><h2>Fractional AI Consultant: common questions</h2><p class="faq-more">Have another question? <a href="https://wa.me/{wa}">Ask on WhatsApp</a></p></div><div class="faqs">{faq_html(CDO_FAQ)}</div></div></section>\n'
+f'{cta(r, "Ready to put AI to work in the next 90 days?", light=False)}')
+
 
 # ---------- Location pages ----------
 QATAR_FAQ = [
@@ -768,7 +775,7 @@ def book(r):
 <form class="form" data-book novalidate action="/api/contact" method="post">
 <div class="f2"><label>Your name<input name="name" required autocomplete="name" maxlength="120"></label><label>Company<input name="company" autocomplete="organization" maxlength="160"></label></div>
 <div class="f2"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="60"></label></div>
-<label>What would you like to discuss?<select name="topic"><option value="">Not sure yet</option><option value="fractional-cdo">Fractional CDO</option>{opts}</select></label>
+<label>What would you like to discuss?<select name="topic"><option value="">Not sure yet</option><option value="fractional-ai-consultant">Fractional AI Consultant (90 days)</option>{opts}</select></label>
 <label>Message<textarea name="msg" rows="4" maxlength="4000" placeholder="A few lines about your goals or challenge"></textarea></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="err" data-err hidden></p>
@@ -810,7 +817,7 @@ def check(r):
 def sitemap_page(r):
     L = lambda items: "<ul>" + "".join(f'<li><a href="{r}{u}">{E(t)}</a></li>' for t, u in items) + "</ul>"
     col = lambda title, items, href=None: f'<div class="sm-col"><h2>{f"<a href={chr(34)}{r}{href}{chr(34)}>{E(title)}</a>" if href else E(title)}</h2>{L(items)}</div>'
-    main = [("Home", "index.html"), ("Expertise", "expertise.html"), ("Fractional CDO", "fractional-cdo.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html"), ("Terms of Use", "terms.html")]
+    main = [("Home", "index.html"), ("Expertise", "expertise.html"), ("Fractional AI Consultant", "fractional-ai-consultant.html"), ("Case Studies", "case-studies.html"), ("Testimonials", "testimonials.html"), ("Insights", "insights.html"), ("About", "about.html"), ("AI Readiness Check", "ai-readiness-check.html"), ("Book a Call", "book-a-call.html"), ("Privacy", "privacy.html"), ("Terms of Use", "terms.html")]
     cols = col("Main pages", main)
     for pl in PILLARS:
         cols += col(f'{pl["title"]} · {pl["sub"]}', [(x["title"], sp(x["slug"])) for x in pl["items"]], f'expertise/{pl["slug"]}.html')
@@ -869,8 +876,8 @@ def build():
     home_t = "AI & Digital Transformation Consultant in Qatar & GCC | Vishal Sudhan"
     page("index.html", home_t, "AI-first digital transformation consultant. Based in Qatar, consulting across GCC and worldwide. System studies, software audits, AI agents, automation, BI dashboards and Fractional CDO.",
          home, seo=("AI-first digital transformation consultant in Doha, Qatar", "Vishal Sudhan helps businesses in Qatar with system studies, software audits, AI agents, workflow automation, BI dashboards, ERP and CRM implementation, and AI search and SEO. " + AREAS_TXT), ld=[web, person_ld(), biz, faq_ld(FAQ)], prio="1.0", preload="assets/vishal-hero-blend.jpg", social_title="Vishal Sudhan | AI-First Digital Transformation Consultant & Fractional CDO", social_desc="Based in Qatar, consulting across GCC and worldwide. I help businesses turn their systems, data and AI into measurable growth: audits, AI agents, automation, BI dashboards and Fractional CDO leadership.")
-    page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, CRO and go-to-market.",
-         hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: requirement analysis, MVP strategy, tech stack advisory, UI/UX audits, AI agents, workflow automation, data analytics and BI, AI search and SEO, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
+    page("expertise.html", "Digital Transformation Consulting in Qatar | Vishal Sudhan", "Analyze, automate and grow: AI consulting and strategy, requirement analysis, UI/UX audits, AI automation, process digitization, AI agents, data analytics and BI, AI search and SEO, CRO and go-to-market.",
+         hub, "expertise", seo=("Digital transformation consulting in Qatar", "Analyze, automate and grow: AI consulting and strategy, requirement analysis, UI/UX audits, AI automation, process digitization, AI agents, data analytics and BI, AI search and SEO, conversion rate optimization and go-to-market strategy. " + AREAS_TXT),
          ld=[faq_ld(EXPERTISE_FAQ + DT_OVERVIEW["faq"]), {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "name": x["title"], "url": abs_url(sp(x["slug"]))} for i, x in enumerate(PAGES)]}, crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html")])], prio="0.9")
     for pl in PILLARS:
         pp = PILLAR_PAGES[pl["slug"]]
@@ -886,8 +893,8 @@ def build():
         page(sp(it["slug"]), it["seo_title"], it["meta"], detail_page(it), "expertise", prio="0.9",
              seo=(f'{it["title"]} in Qatar and the GCC', f'{it["title"]} for businesses in Qatar, the GCC and worldwide. {it["lead"]} ' + AREAS_TXT),
              ld=[svc, faq_ld(svc_faq(it)), crumbs_ld([("Home", "index.html"), ("Expertise", "expertise.html"), (pl["title"], f'expertise/{pl["slug"]}.html'), (it["title"], sp(it["slug"]))])])
-    page("fractional-cdo.html", "Fractional CDO: Part-Time Chief Digital Officer | Vishal Sudhan", "A part-time Chief Digital Officer for growing businesses: digital roadmap, vendor management, project oversight and AI adoption. On-site in Doha, remote worldwide.",
-         cdo, "fractional-cdo.html", prio="0.9", seo=("Fractional CDO and Virtual CDO services", "A Fractional CDO, also called a Virtual CDO, gives growing businesses senior digital leadership on a part-time basis: digital roadmap, vendor management, project oversight, AI adoption and data governance. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Fractional CDO (Fractional Chief Digital Officer)", "alternateName": "Virtual CDO", "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Fractional CDO", "fractional-cdo.html")])])
+    page("fractional-ai-consultant.html", "Fractional AI Consultant: 90-Day AI Programme | Vishal Sudhan", "A Fractional AI Consultant for growing businesses: 90 days to find where AI pays back, build the automations and train your team. On-site in Doha, remote worldwide.",
+         cdo, "fractional-ai-consultant.html", prio="0.9", seo=("Fractional AI Consultant: 90-day AI programme", "A Fractional AI Consultant, also known as a Fractional CDO or Fractional Chief AI Officer, gives growing businesses senior AI leadership for 90 days: an AI audit and roadmap, two or three working automations, team training and measured results. " + AREAS_TXT), ld=[{"@type": "Service", "name": "Fractional AI Consultant (90-day AI programme)", "alternateName": ["Fractional CDO", "Fractional Chief AI Officer", "Virtual CDO"], "provider": P, "areaServed": AREA_SERVED}, faq_ld(CDO_FAQ), crumbs_ld([("Home", "index.html"), ("Fractional AI Consultant", "fractional-ai-consultant.html")])])
     for c in CASE_STUDIES:
         page(f'case-studies/{c["slug"]}.html', c.get("seo_title") or f'{c["result"]} | Case Study', c.get("meta") or c["challenge"][:155].rsplit(" ", 1)[0] + "…", case_page(c), "case-studies.html", prio="0.7",
              ld=[{"@type": "Article", "headline": c["result"], "description": c.get("meta", ""), "articleSection": "Case study", "about": c["industry"], "author": P, "publisher": P, "image": U + "/assets/og-image.jpg", "mainEntityOfPage": abs_url(f'case-studies/{c["slug"]}.html'), "inLanguage": "en"},
@@ -920,7 +927,7 @@ def build():
         m = re.match(r"^/expertise\.html#(analyze|automate|grow)$", t)
         if m: return f"/expertise/{m.group(1)}.html"
         return t
-    _rd = [("/virtual-cdo.html", "/fractional-cdo.html"), ("/qatar/fractional-cdo.html", "/fractional-cdo.html"), ("/qatar.html", "/"), ("/gcc.html", "/")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
+    _rd = [("/virtual-cdo.html", "/fractional-ai-consultant.html"), ("/qatar/fractional-cdo.html", "/fractional-ai-consultant.html"), ("/fractional-cdo.html", "/fractional-ai-consultant.html"), ("/qatar.html", "/"), ("/gcc.html", "/")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
     _seen, _lines = set(), []
     for a, t in _rd:
         for src in ([a, a[:-5]] if a.endswith(".html") else [a]):
@@ -940,7 +947,7 @@ def build():
         llms += [f"### [{pl['title']}]({abs_url('expertise/' + pl['slug'] + '.html')}) ({pl['sub']})", ""]
         llms += [f"- [{x['title']}]({abs_url(sp(x['slug']))}): {x['lead']}" for x in pl["items"]]
         llms.append("")
-    llms += ["## Other pages", "", f"- [Fractional CDO]({abs_url('fractional-cdo.html')}): part-time Chief Digital Officer for growing businesses", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
+    llms += ["## Other pages", "", f"- [Fractional AI Consultant]({abs_url('fractional-ai-consultant.html')}): 90-day programme of senior AI leadership to plan, build and roll out automation", f"- [AI Readiness Check]({abs_url('ai-readiness-check.html')}): free two-minute assessment", f"- [About]({abs_url('about.html')})", f"- [Book a Call]({abs_url('book-a-call.html')})", "", "## Insights", ""]
     llms += [f"- [{a['title']}]({abs_url('insights/' + a['slug'] + '.html')}): {a['summary']}" for a in ARTS]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(llms) + "\n")
     clean_urls()

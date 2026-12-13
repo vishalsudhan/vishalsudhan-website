@@ -97,7 +97,7 @@ Some changes show up within weeks, because several AI tools search the live web 
 
 ## Can I do GEO myself or do I need help?
 
-You can start steps 1, 4 and 5 yourself this week. Structured data, restructuring your pages and tracking AI visits are more technical, so that's where some outside help saves time. And if your digital work is split between three or four vendors and nobody owns the whole picture, a [Fractional CDO](../fractional-cdo.html) can make sure GEO, SEO and everything else pull in the same direction.
+You can start steps 1, 4 and 5 yourself this week. Structured data, restructuring your pages and tracking AI visits are more technical, so that's where some outside help saves time. And if your digital work is split between three or four vendors and nobody owns the whole picture, a [Fractional CDO](../fractional-ai-consultant.html) can make sure GEO, SEO and everything else pull in the same direction.
 
 ## Where to begin
 

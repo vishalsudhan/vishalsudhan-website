@@ -8,17 +8,17 @@ Contact: WhatsApp +974 7121 1903, email connect@vishalsudhan.com. Languages: Eng
 
 Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise), in three stages: Analyze, Automate, Grow.
 
-### [Analyze](https://vishalsudhan.com/expertise/analyze) (Audit, Scope & Architect)
+### [Analyze](https://vishalsudhan.com/expertise/analyze) (Audit, Scope & Strategy)
 
-- [Requirement Analysis](https://vishalsudhan.com/expertise/analyze/requirement-analysis): Find the missing requirements, conflicting assumptions and hidden risks in your project before a single line of code is written.
-- [MVP Strategy](https://vishalsudhan.com/expertise/analyze/mvp-strategy): Turn a long feature wish-list into a lean first release that launches sooner, costs less and proves value before you invest further.
-- [Tech Stack Advisory](https://vishalsudhan.com/expertise/analyze/tech-stack-advisory): Choose technologies that fit your business today and scale with it tomorrow, with a clear blueprint your developers can build on.
+- [AI Consulting & Strategy](https://vishalsudhan.com/expertise/analyze/ai-consulting-strategy): Find out where AI will actually save time or bring in revenue for your business, and get a clear plan for what to do first.
+- [Requirement Analysis](https://vishalsudhan.com/expertise/analyze/requirement-analysis): Find the missing requirements and hidden risks in your project, and shape a first release you can launch quickly, before a single line of code is written.
 - [UI/UX Audits](https://vishalsudhan.com/expertise/analyze/ui-ux-audits): Find exactly where visitors and customers get stuck on your website or app, and what to fix first to win more enquiries and sales.
 
-### [Automate](https://vishalsudhan.com/expertise/automate) (AI, Workflows & Data)
+### [Automate](https://vishalsudhan.com/expertise/automate) (AI, Automation & Integration)
 
+- [AI Automation](https://vishalsudhan.com/expertise/automate/workflow-automation): Remove manual hand-offs, copy-paste and chasing from daily operations, and put AI to work inside the systems your team already uses.
+- [Process Digitization](https://vishalsudhan.com/expertise/automate/process-digitization): Replace scattered spreadsheets, paper forms and WhatsApp updates with one connected system your whole team works from.
 - [AI Agents](https://vishalsudhan.com/expertise/automate/ai-agents): AI agents that answer calls and WhatsApp messages around the clock, qualify leads, book appointments and handle routine operations, in English and Arabic.
-- [Workflow Automation](https://vishalsudhan.com/expertise/automate/workflow-automation): Remove manual hand-offs, copy-paste and chasing from daily operations, so work flows between people and systems on its own.
 - [Data Analytics & BI](https://vishalsudhan.com/expertise/automate/data-analytics-bi): Live dashboards and automated KPI reports that show leadership exactly how the business is performing, without anyone building spreadsheets.
 
 ### [Grow](https://vishalsudhan.com/expertise/grow) (Search, Conversion & Scale)
@@ -29,7 +29,7 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 
 ## Other pages
 
-- [Fractional CDO](https://vishalsudhan.com/fractional-cdo): part-time Chief Digital Officer for growing businesses
+- [Fractional AI Consultant](https://vishalsudhan.com/fractional-ai-consultant): 90-day programme of senior AI leadership to plan, build and roll out automation
 - [AI Readiness Check](https://vishalsudhan.com/ai-readiness-check): free two-minute assessment
 - [About](https://vishalsudhan.com/about)
 - [Book a Call](https://vishalsudhan.com/book-a-call)

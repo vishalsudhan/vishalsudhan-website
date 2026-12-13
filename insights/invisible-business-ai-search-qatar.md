@@ -66,4 +66,4 @@ Ensure your company description, service positioning, and executive profiles mat
 
 ## Moving From Invisible to Recommended
 
-Ranking on Google was yesterday's game; being the trusted answer AI recommends is today's. If you want to audit how your business currently shows up across Google Search, ChatGPT, Gemini, and Perplexity, and build a roadmap that turns search visibility into qualified pipeline, explore my [AI Search & SEO framework](../expertise/grow/ai-search-seo.html) or book a strategy session through my [Fractional CDO advisory](../fractional-cdo.html).
+Ranking on Google was yesterday's game; being the trusted answer AI recommends is today's. If you want to audit how your business currently shows up across Google Search, ChatGPT, Gemini, and Perplexity, and build a roadmap that turns search visibility into qualified pipeline, explore my [AI Search & SEO framework](../expertise/grow/ai-search-seo.html) or book a strategy session through my [Fractional AI Consultant programme](../fractional-ai-consultant.html).
