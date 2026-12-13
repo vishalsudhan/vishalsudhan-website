@@ -70,6 +70,6 @@ We saw something similar on a [facility management app in Qatar](../case-studies
 
 If you're also thinking "we need to automate our business", don't start with the biggest or most expensive idea. Start with how work moves between your teams. Once that is running smoothly, it becomes much clearer what to automate next.
 
-For bigger organisations, automation is usually one part of a wider AI and digital plan. That's where working with an [AI consultant](../index.html) helps: someone who looks at the whole business first, from the system study to choosing the right AI tools to the roadmap, before anything gets built. If you want a quick sense of where you stand, try the [AI readiness check](../ai-readiness-check.html).
+For bigger organisations, automation is usually one part of a wider AI and digital plan. That's where a [fractional AI consultant](../fractional-cdo.html) helps: a senior person who works with you part-time and leads the whole thing, from the system study to [choosing the right tools](../expertise/analyze/tech-stack-advisory.html) to the roadmap and delivery, without hiring a full-time Chief Digital Officer. If you want a quick sense of where you stand, try the [AI readiness check](../ai-readiness-check.html).
 
 If you'd like help working out where to begin, that's exactly how my [workflow automation](../expertise/automate/workflow-automation.html) work starts. Or [book a call](../book-a-call.html) and we can go through it together.
