@@ -289,7 +289,7 @@ def home(r):
 <section class="hero dark"><div class="wrap hero-in">
 <div class="hero-txt">
 <p class="kicker">{E(SITE["role"][0].upper()+SITE["role"][1:])}</p>
-<h1>Turn your systems, data and AI into measurable growth.</h1>
+<h1>Put AI to work in your business.</h1>
 <p class="lead">I help businesses across the GCC and around the world see clearly where they stand, automate what slows them down, and build the platforms that grow them.</p>
 <div class="btns"><a class="btn btn-w" href="{r}book-a-call.html">Book a free 30-minute call</a><a class="btn btn-o" href="{r}ai-readiness-check.html">Take the AI readiness check</a></div>
 <p class="trust">250+ brands consulted globally · Free 30-minute call</p>
