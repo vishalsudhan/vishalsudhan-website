@@ -75,7 +75,7 @@ The lesson I took from it is simple: the handshake at the stand is the easy part
 
 Start with what you already have, not with what you saw at a stand. The most common mistake after a big tech event is buying several disconnected tools at once. Three steps help avoid it:
 
-1. **Audit before you automate.** Get an independent view of your current systems through [AI consulting and strategy](../expertise/analyze/ai-consulting-strategy.html), so new AI tools connect to your CRM, ERP and customer channels instead of creating more silos.
+1. **Audit before you automate.** Get an independent view of your current systems through [AI consulting](../expertise/analyze/ai-consulting-strategy.html), so new AI tools connect to your CRM, ERP and customer channels instead of creating more silos.
 2. **Fix your data first.** AI is only as reliable as the data behind it. Clean, connected reporting through [data analytics and BI](../expertise/automate/data-analytics-bi.html) usually comes before any serious AI rollout.
 3. **Give the roadmap an owner.** Someone senior has to own digital decisions, from vendor selection to team adoption. That can be an internal leader or a [Fractional AI Consultant](../fractional-ai-consultant.html) working with you for a set period.
 

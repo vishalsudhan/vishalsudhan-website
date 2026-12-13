@@ -10,7 +10,7 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 
 ### [Analyze](https://vishalsudhan.com/expertise/analyze) (Audit, Scope & Strategy)
 
-- [AI Consulting & Strategy](https://vishalsudhan.com/expertise/analyze/ai-consulting-strategy): Find out where AI will actually save time or bring in revenue for your business, and get a clear plan for what to do first.
+- [AI Consulting](https://vishalsudhan.com/expertise/analyze/ai-consulting-strategy): Find out where AI will actually save time or bring in revenue for your business, and get a clear plan for what to do first.
 - [Requirement Analysis](https://vishalsudhan.com/expertise/analyze/requirement-analysis): Find the missing requirements and hidden risks in your project, and shape a first release you can launch quickly, before a single line of code is written.
 - [UI/UX Audits](https://vishalsudhan.com/expertise/analyze/ui-ux-audits): Find exactly where visitors and customers get stuck on your website or app, and what to fix first to win more enquiries and sales.
 

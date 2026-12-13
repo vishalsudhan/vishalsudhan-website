@@ -18,10 +18,10 @@ PAGES = [
 # ------------------------------------------------------------------ ANALYZE
 {
 "slug": "ai-consulting-strategy", "pillar": "analyze",
-"title": "AI Consulting & Strategy",
+"title": "AI Consulting",
 "desc": "Finding where AI pays back & planning the rollout",
-"h1": "AI Consulting & Strategy for Growing Businesses",
-"seo_title": "AI Consulting & Strategy in Qatar & GCC | Vishal Sudhan",
+"h1": "AI Consulting for Growing Businesses",
+"seo_title": "AI Consulting in Qatar & GCC | Vishal Sudhan",
 "meta": "AI consulting for businesses in Qatar and the GCC. Find where AI will save time or win revenue, rank the options and get a practical rollout plan.",
 "lead": "Find out where AI will actually save time or bring in revenue for your business, and get a clear plan for what to do first.",
 "intro": [
@@ -400,7 +400,7 @@ PILLAR_PAGES = {
     "analyze": {
         "h1": "Analyze: Audit, Scope & Strategy",
         "seo_title": "Analyze: AI Consulting, Requirement Analysis & UI/UX Audits | Vishal Sudhan",
-        "meta": "Get the plan right before you build: AI consulting and strategy, requirement analysis with MVP scoping, and UI/UX audits for businesses in Qatar, the GCC and worldwide.",
+        "meta": "Get the plan right before you build: AI consulting, requirement analysis with MVP scoping, and UI/UX audits for businesses in Qatar, the GCC and worldwide.",
         "intro": [
             "Most technology projects that go over budget were in trouble before any code was written. Requirements were vague, the first release tried to do everything, or the platform was chosen because a vendor recommended it rather than because it fit.",
             "Analyze is the stage where those risks are found and removed. I review what you want to build or fix, compare it with how your business really works, and turn it into a clear scope, a phased plan and a practical view of where AI fits, all of which you can defend to your board.",
@@ -424,7 +424,7 @@ PILLAR_PAGES = {
             ("Why should I pay for analysis before development?", "A few days of analysis usually costs far less than one change request in the middle of a build. It also gives you a scope that several vendors can quote against fairly, so you compare like with like."),
             ("How long does the Analyze stage take?", "Most engagements take one to four weeks, depending on the size of the project and how many people need to be interviewed. You get findings at the end of each week, not only at the end."),
             ("Do you also build the solution?", "The analysis is independent. If you want help with delivery, my usual partner is WebCastle, but you are free to take the documents to any vendor you prefer."),
-            ("Which service in this stage should I start with?", "If you are not sure where AI fits in your business, start with AI consulting and strategy. If you have a software, app or ERP project in mind, or it has grown too big, start with requirement analysis. If you have a live website or app that underperforms, start with a UI/UX audit."),
+            ("Which service in this stage should I start with?", "If you are not sure where AI fits in your business, start with AI consulting. If you have a software, app or ERP project in mind, or it has grown too big, start with requirement analysis. If you have a live website or app that underperforms, start with a UI/UX audit."),
         ],
     },
     "automate": {
