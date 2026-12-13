@@ -3,7 +3,7 @@
    PICTURE hero diagram of the V with a token travelling node to node
    COLOUR sections alternate black and white; teal only on the moving dot, hover and focus
    TYPE Sora 600 display + Inter text
-   LAYOUT dark header and hero, white and grey bands, teal Virtual CDO band, black footer; stacks below 760px */
+   LAYOUT dark header and hero, white and grey bands, teal programme band, black footer; stacks below 760px */
 :root{color-scheme:light;--ink:#111111;--mid:#555555;--line:#E4E4E0;--grey:#F4F4F2;--teal:#0E4D4A;--tl:#6FD1C9;--dk:#0B0B0B;--w:1240px;--disp:'Sora',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}

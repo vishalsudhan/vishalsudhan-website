@@ -457,7 +457,7 @@ PILLAR_PAGES = {
             ("Is AI automation suitable for a small or mid-sized business?", "Yes. The best starting points are usually small and specific, such as answering common WhatsApp questions or sending a daily sales summary. These pay back quickly and do not need a large IT team."),
             ("Will automation replace my staff?", "The aim is to remove repetitive work, not people. Teams usually move to higher-value tasks such as closing sales, serving key customers and solving problems that need judgement."),
             ("Do the AI agents work in Arabic?", "Yes. Voice and WhatsApp agents can be set up in English and Arabic, with escalation to a person whenever a conversation needs one."),
-            ("Which service in this stage should I start with?", "If customers are waiting for replies, start with AI agents. If your team loses time to manual steps or AI tools that do not connect to your systems, start with AI automation. If daily work still runs on spreadsheets and paper, start with process digitization. If leadership lacks visibility, start with BI dashboards."),
+            ("Which service in this stage should I start with?", "If customers are waiting for replies, start with AI agents. If your team loses time to manual steps or AI tools that do not connect to your systems, start with AI automation. If daily work still runs on spreadsheets and paper, start with process digitization. If leadership lacks visibility, start with data analytics and BI."),
         ],
     },
     "grow": {

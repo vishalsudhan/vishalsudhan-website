@@ -173,7 +173,7 @@ FAQ = [
   ("Do you work only in Qatar?", "No. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
   ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
   ("Can your AI agents speak Arabic?", "Yes. Voice and WhatsApp agents can work in Arabic and English, and switch based on the customer."),
-  ("How do engagements usually start?", "With a short call, then a fixed-scope audit or system study. That gives you a clear plan before any larger investment."),
+  ("How do engagements usually start?", "With a short call, then a fixed-scope AI consulting session or audit. That gives you a clear plan before any larger investment."),
   ("What is a Fractional AI Consultant?", "A senior AI and digital lead who works inside your business for 90 days to plan, build and roll out AI and automation, without the cost of a full-time executive."),
 ]
 
@@ -296,7 +296,6 @@ CDO_FAQ = [
     ("How much does it cost?", "The programme is priced as a fixed fee agreed before we start, based on the size of your business and how many processes are in scope. It costs a fraction of a full-time senior hire. Pricing is shared after a short call."),
     ("What do you need from our side?", "A senior sponsor who can make decisions, access to the people who run the processes we are improving, and access to the systems involved. In most businesses this means a few hours a week from the sponsor and short workshops with each team."),
     ("What happens after the 90 days?", "Your team runs the new automations on its own. Many clients then keep me on a light monthly arrangement to add new automations, review results and guide the next steps. This is optional."),
-    ("Is this the same as a Fractional CDO?", "It is the same idea with a sharper focus. A Fractional CDO, or part-time Chief Digital Officer, owns digital direction in general. The Fractional AI Consultant programme focuses that senior leadership on AI and automation, with a fixed 90-day plan and measurable results."),
     ("Do you work on-site or remotely?", "Both. I am based in Doha, so workshops and leadership meetings in Qatar can be held at your office. Clients across the GCC and worldwide are supported remotely, with on-site visits where they add value."),
 ]
 
@@ -313,10 +312,10 @@ NEEDS = [
 ]
 EXPERTISE_FAQ = [
     ("What does digital transformation mean for an SME?", "Using technology to remove manual work, serve customers faster and make better decisions. For most SMEs it starts with understanding current processes, then automating the most painful ones."),
-    ("Where should a business start?", "With a system study or audit. It shows where time and money are being lost, so investment goes to the changes that matter most."),
+    ("Where should a business start?", "With an AI consulting session or audit. It shows where time and money are being lost, so investment goes to the changes that matter most."),
     ("Who delivers the build work?", "My usual delivery partner is WebCastle, where I am Director for Qatar and the GCC, so you get an experienced engineering team with me as your single point of contact. If you already have a vendor, or another team is a better fit for your project, I am happy to work with them instead. My recommendation is always based on what is right for your business."),
     ("Do you work outside Qatar?", "Yes. I am based in Doha and work with clients across Qatar and the GCC, Europe, the US, Canada, Australia and Asia. Most work runs remotely, with calls scheduled around your time zone and on-site workshops where they help. My delivery partner, WebCastle, serves clients in more than 20 countries."),
-    ("How long does a typical engagement take?", "Audits and system studies are short, fixed-scope pieces of work. Larger implementations run in phases agreed in the roadmap, so you see results early."),
+    ("How long does a typical engagement take?", "Audits and AI consulting projects are short, fixed-scope pieces of work. Larger implementations run in phases agreed in the roadmap, so you see results early."),
     ("How do we get started?", "Start with a free 30-minute call. If there is a fit, you receive a fixed-scope proposal with timeline and cost before any work begins."),
 ]
 

@@ -32,7 +32,7 @@
   // Home quick quiz
   const quiz = $('[data-quiz]');
   if (quiz) {
-    const recs = ['Tick the statements that apply.', 'Your basics look solid. A web or software audit will find quick wins.', 'Your basics look solid. A web or software audit will find quick wins.', 'Automate first: one AI agent or workflow on your busiest channel.', 'Automate first: one AI agent or workflow on your busiest channel.', 'Several areas are leaking time and leads. Start with a system study.'];
+    const recs = ['Tick the statements that apply.', 'Your basics look solid. A UI/UX audit or a short AI consulting session will find quick wins.', 'Your basics look solid. A UI/UX audit or a short AI consulting session will find quick wins.', 'Automate first: one AI agent or AI automation on your busiest channel.', 'Automate first: one AI agent or AI automation on your busiest channel.', 'Several areas are leaking time and leads. The 90-day Fractional AI Consultant programme is built for this.'];
     const qb = $('[data-qsend]', quiz);
     const upd = () => {
       const n = $$('input:checked', quiz).length;
@@ -63,7 +63,7 @@
         const top = Object.entries(k).sort((a, b) => b[1] - a[1])[0][0];
         const map = {
           a: ['Start with AI Agents', 'Customer conversations are your biggest opportunity. A voice or WhatsApp AI agent on your busiest channel should show results fastest.'],
-          s: ['Start with Workflow Automation', 'Manual hand-offs are slowing you down. Map and fix the process, then automate it.'],
+          s: ['Start with AI Automation', 'Manual hand-offs are slowing you down. Map and fix the process, then automate it.'],
           d: ['Start with Data Analytics & BI', 'Leadership needs live numbers. Connect your data into one dashboard before larger changes.'],
           g: ['Start with a UI/UX Audit and AI Search & SEO', 'Your digital presence is not converting. Fix the website experience and your visibility on Google and AI assistants first.']
         };
