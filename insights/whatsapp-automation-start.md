@@ -56,3 +56,5 @@ Track first response time, conversations handled per agent, leads created from W
 ## Getting started
 
 Most businesses in Qatar can complete steps one and two within a few weeks. The right moment for an AI agent becomes obvious once you can see your message volumes and most common questions in one place. For a deeper look, read [what an AI calling agent can and cannot do](ai-calling-agents-gcc.html), or see how I approach [AI automation](../expertise/automate/ai-agents.html) for businesses in the GCC.
+
+If you're looking beyond WhatsApp, at automating how work moves across your whole company, read [where business automation should start](business-automation-where-to-start.html).
