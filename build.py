@@ -927,7 +927,7 @@ def build():
         m = re.match(r"^/expertise\.html#(analyze|automate|grow)$", t)
         if m: return f"/expertise/{m.group(1)}.html"
         return t
-    _rd = [("/virtual-cdo.html", "/fractional-ai-consultant.html"), ("/qatar/fractional-cdo.html", "/fractional-ai-consultant.html"), ("/fractional-cdo.html", "/fractional-ai-consultant.html"), ("/qatar.html", "/"), ("/gcc.html", "/")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
+    _rd = [("/virtual-cdo.html", "/fractional-ai-consultant.html"), ("/qatar/fractional-cdo.html", "/fractional-ai-consultant.html"), ("/fractional-cdo.html", "/fractional-ai-consultant.html"), ("/qatar.html", "/"), ("/gcc.html", "/"), ("/insights/back-office-automation-what-to-automate-first.html", "/insights/business-automation-where-to-start.html")] + [(a, _newt(t)) for a, t in REDIRECTS] + [(f"/expertise/{x['slug']}.html", "/" + sp(x["slug"])) for x in PAGES] + [(f"/expertise/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()] + [(f"/expertise/{PAGE[new]['pillar']}/{old}.html", "/" + sp(new)) for old, new in RENAMED.items()]
     _seen, _lines = set(), []
     for a, t in _rd:
         for src in ([a, a[:-5]] if a.endswith(".html") else [a]):

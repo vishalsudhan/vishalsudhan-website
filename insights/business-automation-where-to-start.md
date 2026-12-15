@@ -1,7 +1,7 @@
 ---
 title: Where business automation really starts
 seo_title: "Business Automation: Where to Start (A Client Story)"
-summary: A client wanted to automate their whole business but didn't know where to start. Here's the approach I suggest: a system study first, then automating how work moves between teams.
+summary: A client wanted to automate their whole business but didn't know where to start. Here are the five simple steps I suggest, from the system study to automating how work moves between teams.
 topic: AI & Automation
 industries: All industries
 services: workflow-automation, process-digitization, ai-consulting-strategy, requirement-analysis
@@ -17,6 +17,8 @@ The way they put it was simple: "We need to automate our business."
 
 I hear this a lot. Most clients are not really sure what to automate. They know things are slow. They know their team is busy. But what to automate, how to automate, from where they should start, how it should be divided into phases, all these things they don't know. And that's normal. Nobody expects a business owner to have the automation plan ready.
 
+Here's how I usually break it down for clients. Five simple steps.
+
 ## Step 1: start with a system study
 
 Before automating anything, start with the basics. First, a system study.
@@ -25,35 +27,45 @@ Talk with the different departments and find out what issues each of them is fac
 
 If it is people dependent, then when one person takes leave, it affects the overall process. Work waits until that person is back, because the knowledge is in their head and not in the system. Getting that knowledge out of people's heads and into one system is what [process digitization](../expertise/automate/process-digitization.html) is about.
 
-So this detailed system study is what enables a better automation. You understand the real problems first, and then you automate the right things. This is exactly what my [requirement analysis and system study](../expertise/analyze/requirement-analysis.html) work covers.
+This detailed system study is what enables a better automation. You understand the real problems first, and then you automate the right things. This is exactly what my [requirement analysis and system study](../expertise/analyze/requirement-analysis.html) work covers.
 
-## Step 2: automate the internal communication between teams
+## Step 2: lay out the plan
 
-After the system study, what we suggested was to start by automating the internal communication between the teams.
+Once the system study is done, the next step is to lay out the plan. This covers:
+
+- **Timeline.** What gets done first, and by when.
+- **Development plan.** What needs to be built or set up, phase by phase.
+- **Tools.** Which automation tools and systems will be used, and how they connect to what you already have.
+- **Budget.** What each phase will cost, so there are no surprises.
+- **Desired results.** What you expect to see after the automation. Fewer delays, faster turnaround, less follow-up work.
+
+Writing down the desired results at the start matters, because that's how you'll know later if the automation actually worked.
+
+## Step 3: automate the tasks between teams
+
+With the plan ready, we suggest starting with the internal communication between the teams.
 
 Why there? Whichever industry the client is from, how fast the process moves internally has a big impact on how efficient the internal operations are. And that ultimately has a great impact on the overall productivity of the company.
 
-Think about a normal day in most companies. One team finishes its part of the work. The next team needs to know, so someone sends an email, a [WhatsApp message](whatsapp-automation-start.html), or walks over to their desk. If that person forgets, or is busy, or is on leave, the work just sits there. Now multiply that by every task, every day.
+Think about a normal day in most companies. One team finishes its part of the work. The next team needs to know, so someone sends an email, a [WhatsApp message](whatsapp-automation-start.html), or walks over to their desk. If that person forgets, or is busy, or is on leave, the work just sits there.
 
-## What internal task automation means
-
-Internal task means the task dependency between different operations teams. One team's work depends on another team finishing theirs.
-
-The task owner assigns tasks to different team members and gives the deadline. Now, why do we call it automation? Because when a task is finished, based on the rules or the plan we already created, the follow-up task will be automatically prompted to the user. They just need to click and add it.
+Internal task automation fixes this. Internal task means the task dependency between different operations teams. The task owner assigns tasks to different team members and gives the deadline. Now, why do we call it automation? Because when a task is finished, based on the rules or the plan we already created, the follow-up task will be automatically prompted to the user. They just need to click and add it.
 
 For example, when the sales team closes an order, the operations team gets the next task to prepare it. When operations marks it done, the accounts team gets the task to raise the invoice. Nobody has to remember to tell the next person.
 
-## Bringing emails into it
+## Step 4: bring emails into it
 
 Then emails, everything can be integrated. A lot of work in any company starts with an email: a customer request, a supplier query, an internal request from another department.
 
 With automation, the AI will read the emails, and if there is a request in an email, the AI will read it and the corresponding department will be assigned a task. The request doesn't get lost in someone's inbox.
 
-## The AI as the admin
+## Step 5: let the AI act as the admin
 
 So the AI takes the role of an admin, like an [AI agent](../expertise/automate/ai-agents.html) working inside your company. It checks what the pending tasks are and what needs to be done. If a task is finished, what is the follow-up task? The follow-up task needs to be assigned to who?
 
 Reminders, notifications, automated task creation, checklist creation for a particular set of tasks, all these things can be done. The people still do the work and make the decisions. The AI just makes sure nothing is forgotten and everything moves to the next person on time.
+
+Then check back against the desired results you wrote down in Step 2.
 
 ## Why I recommend starting here
 
