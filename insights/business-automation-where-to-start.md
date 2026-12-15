@@ -9,7 +9,7 @@ date: 2026-12-15
 faq: true
 image: assets/insights/business-automation-where-to-start.jpg
 cover: assets/insights/business-automation-where-to-start-art.jpg
-cover_alt: 3D illustration of task cards moving along a teal conveyor through glowing glass gates into a finished stack, representing automated work moving between teams
+cover_alt: 3D illustration of cream task cards moving along a navy conveyor through glowing electric-blue glass gates into a finished tray, representing automated work moving between teams
 ---
 
 Recently, a client came to us with a business automation enquiry. They wanted to automate all the internal activities of the company.
