@@ -1,5 +1,5 @@
 ---
-title: “We need to automate our business”: what a client taught me about where to start
+title: Where business automation really starts
 seo_title: "Business Automation: Where to Start (A Client Story)"
 summary: A client wanted to automate their whole business but didn't know where to start. Here's the approach I suggest: a system study first, then automating how work moves between teams.
 topic: AI & Automation
