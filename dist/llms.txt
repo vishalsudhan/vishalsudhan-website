@@ -36,6 +36,7 @@ Overview: [Digital Transformation Consulting](https://vishalsudhan.com/expertise
 
 ## Insights
 
+- [Claude Duet: what an AI that messages you first means for business owners](https://vishalsudhan.com/insights/claude-duet-for-business): Claude Duet is an AI agent that works in the background and messages you when something needs attention. Here is what it can do for a business, where it falls short, and who should try it now.
 - [Where business automation really starts](https://vishalsudhan.com/insights/business-automation-where-to-start): A client wanted to automate their whole business but didn't know where to start. Here are the six simple steps I suggest, from the system study to automating how work moves between teams.
 - [GEO explained: how to get your business into AI answers](https://vishalsudhan.com/insights/geo-explained): Most people now read the AI answer, not the 10 links. Generative engine optimization (GEO) decides whether your business is in that answer. What GEO is, how it differs from SEO, and five steps to start in Qatar, the GCC or anywhere.
 - [How GITEX Global Has Changed the GCC Technology Landscape, and What It Means for Your Business](https://vishalsudhan.com/insights/gitex-global-gcc-technology-landscape): GITEX Global 2026 opens in Dubai. How four decades of GITEX reshaped technology in Qatar and the GCC, and what business leaders should do next.
